@@ -107,6 +107,9 @@ transition:opacity.6s ease,transform.6s ease;word-break:break-all;font-weight:70
 .aline.small{font-size:1.25rem;color:#d8dcea;font-weight:600}
 .aline.pos{font-size:1.5rem;color:var(--gold2)}
 .aline.pos .pos-label{display:block;font-size:.8rem;letter-spacing:.3em;color:var(--muted);font-weight:600;margin-bottom:8px}
+/* ポジション名は声で読み上げる瞬間まで隠す（「ポジション」の後の溜めで先に見せない） */
+.aline.pos .pos-name{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity.5s ease,transform.5s ease}
+.aline.pos .pos-name.reveal{opacity:1;transform:none}
 /* 読み上げ中の行は淡く光らせ、声と画面を同期させる */
 .aline.speaking{text-shadow:0 0 22px rgba(243,217,123,.45)}
 .aline.name.speaking{text-shadow:0 0 30px rgba(243,217,123,.65)}
@@ -163,6 +166,33 @@ background:#1c2a55;color:var(--white);border:1px solid var(--line);border-radius
 padding:10px 20px;font-size:.9rem;pointer-events:none;transition:.3s;z-index:50;white-space:nowrap;
 }
 .toast.show{opacity:1;transform:translateX(-50%)}
+/* ---------- 声の設定 ---------- */
+.voiceset{margin-top:22px;border:1px solid #22305a;border-radius:10px;background:var(--card);text-align:left}
+.voiceset summary{cursor:pointer;padding:13px 16px;font-size:.92rem;font-weight:700;color:var(--gold2);min-height:2.75rem;display:flex;align-items:center}
+.voiceset .vs-body{padding:2px 16px 16px}
+.voiceset .vs-lead{font-size:.82rem;color:var(--muted);line-height:1.7;margin:0 0 12px}
+.vs-row{margin-bottom:16px}
+.vs-row label.vs-label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}
+.vs-row label.vs-label .vs-val{color:var(--gold2);font-weight:700;margin-left:8px;font-size:.85rem}
+.vs-row select{
+width:100%;background:#0b142e;border:1px solid #2a3a66;border-radius:8px;color:var(--white);
+font-size:1rem;padding:10px 12px;outline:none;min-height:2.75rem;
+}
+.vs-row select:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.25)}
+.vs-row input[type="range"]{width:100%;accent-color:var(--gold);height:2.75rem;cursor:pointer;margin:0}
+.vs-scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:-4px}
+.vs-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.vs-chip{
+border:1px solid #2c3d70;background:#16224a;color:var(--white);border-radius:999px;
+font-size:.85rem;font-weight:700;padding:9px 14px;cursor:pointer;min-height:2.75rem;
+}
+.vs-chip.active{border-color:var(--gold);background:#2a2110;color:var(--gold2)}
+.vs-chip:active{transform:translateY(1px)}
+.vs-actions{display:grid;gap:10px;margin-top:4px}
+.vs-test{background:linear-gradient(180deg,#e7c65a,#b8912a);color:#191104;border:none}
+.vs-note{font-size:.75rem;color:var(--muted);line-height:1.7;margin:12px 0 0}
+.vs-current{font-size:.8rem;color:#d8dcea;line-height:1.6;margin:6px 0 0;word-break:break-all}
+.vs-current strong{color:var(--gold2)}
 /* ---------- history ---------- */
 .history-entry{margin-top:18px}
 .history-entry .abtn{background:transparent}
@@ -210,6 +240,26 @@ padding:12px;text-align:center;overflow:hidden;
 .pubguide code{background:#0b142e;border:1px solid #2a3a66;border-radius:4px;padding:1px 6px;font-size:.8rem;color:var(--gold2);word-break:break-all}
 .pubguide .pub-url{word-break:break-all;color:var(--gold2)}
 .pubguide p{margin:8px 0 0;color:var(--muted);font-size:.8rem}
+/* ---------- ファイル一式ダウンロード ---------- */
+.dlcard{margin-top:22px;border:1.5px solid var(--gold);border-radius:12px;background:#101a38;text-align:left;padding:18px 16px 16px;box-shadow:0 8px 28px rgba(201,162,39,.18)}
+.dlcard .dl-eyebrow{margin:0 0 6px;font-size:.7rem;letter-spacing:.22em;color:var(--gold2);font-weight:700}
+.dlcard h2{margin:0 0 8px;font-size:1.25rem;line-height:1.35;color:var(--white)}
+.dlcard .dl-lead{margin:0 0 14px;font-size:.88rem;line-height:1.75;color:#d8dcea}
+.dlbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:3.4rem;border-radius:10px;background:linear-gradient(180deg,#e7c65a,#b8912a);color:#191104;font-size:1.05rem;font-weight:800;letter-spacing:.04em;text-decoration:none;padding:14px 12px;text-align:center;box-shadow:0 6px 24px rgba(201,162,39,.35)}
+.dlbtn:active{transform:translateY(1px)}
+.dlcard .dl-meta{margin:10px 0 0;font-size:.75rem;color:var(--muted);line-height:1.6;text-align:center}
+.filelist{list-style:none;margin:14px 0 0;padding:12px 12px 10px;background:#0b142e;border:1px solid #2a3a66;border-radius:8px}
+.filelist li{font-size:.83rem;line-height:1.6;color:#d8dcea;padding:3px 0 3px 18px;position:relative;word-break:break-all}
+.filelist li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--gold)}
+.filelist code{background:transparent;border:none;padding:0;color:var(--gold2);font-size:.83rem}
+.filelist .fdesc{color:var(--muted);font-size:.78rem}
+.dl-steps{margin-top:16px;border-top:1px solid #22305a;padding-top:12px}
+.dl-steps h3{margin:0 0 8px;font-size:.92rem;color:var(--gold2)}
+.dl-steps ol{margin:0;padding-left:1.35em;font-size:.85rem;line-height:1.8;color:#d8dcea}
+.dl-steps li{margin-bottom:6px}
+.dl-steps code{background:#0b142e;border:1px solid #2a3a66;border-radius:4px;padding:1px 6px;font-size:.8rem;color:var(--gold2);word-break:break-all}
+.dl-steps .pub-url{color:var(--gold2);word-break:break-all}
+@media (hover:hover){.dlbtn:hover{filter:brightness(1.07)}}
 footer{margin-top:34px;text-align:center;font-size:.72rem;color:#66739a;line-height:1.8}
 @media (min-width:640px){.hero h1{font-size:3.2rem}.result-card.rank{font-size:5.6rem}}
 /* ---------- パソコン（広い画面）向けレイアウト ---------- */
@@ -242,7 +292,6 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 .rc-rankbox{flex-basis:150px}
 .rc-rankbox .rank{font-size:4.4rem}
 .actions{grid-template-columns:1fr 1fr}
-.actions .abtn:last-child{grid-column:1/-1}
 /* 履歴は2カラム */
 .history-list{grid-template-columns:1fr 1fr}
 .hall{padding-top:14dvh}
@@ -289,6 +338,71 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 <p class="hint" style="text-align:center;margin-top:10px">同じ名前では、いつ挑戦しても同じ結果になります。<br />入力した内容はこの端末の中だけで使われ、外部に送信されることはありません。</p>
 </form>
 
+<details class="voiceset" id="voiceSettings" open>
+<summary>声の設定 ― アナウンスの声を調整する</summary>
+<div class="vs-body">
+<p class="vs-lead">指名アナウンスの声は、端末の読み上げ機能を使っています。声の種類・高さ・速さを変えて、「テスト再生」で聞き比べながら調整できます。設定はこの端末にだけ保存されます。</p>
+
+<div class="vs-row">
+<label class="vs-label" for="vs-voice-select">声の種類</label>
+<select id="vs-voice-select" aria-label="声の種類">
+<option value="">おまかせ（男性の声を優先）</option>
+</select>
+<p class="vs-current" id="vs-current-voice">現在使われる声：<strong>読み込み中…</strong></p>
+<p class="hint">選べる声は端末とブラウザによって変わります。男性の声が入っていない端末では、女性の声がそのまま使われます（その場合は下の「高さ」を下げると男性アナウンサー寄りに聞こえます）。</p>
+</div>
+
+<div class="vs-row">
+<label class="vs-label" id="vs-preset-label">かんたんプリセット</label>
+<div class="vs-presets" role="group" aria-labelledby="vs-preset-label">
+<button type="button" class="vs-chip" data-preset="auto">おまかせ</button>
+<button type="button" class="vs-chip" data-preset="male">男性アナウンサー風</button>
+<button type="button" class="vs-chip" data-preset="female">女性アナウンサー風</button>
+<button type="button" class="vs-chip" data-preset="slow">ゆっくり・はっきり</button>
+</div>
+</div>
+
+<div class="vs-row">
+<label class="vs-label" for="vs-pitch">声の高さ<span class="vs-val" id="vs-pitch-val">1.00</span></label>
+<input type="range" id="vs-pitch" min="0.60" max="1.40" step="0.05" value="1.00" aria-label="声の高さ" />
+<div class="vs-scale"><span>低い（0.60）</span><span>標準（1.00）</span><span>高い（1.40）</span></div>
+</div>
+
+<div class="vs-row">
+<label class="vs-label" for="vs-rate">話す速さ<span class="vs-val" id="vs-rate-val">0.92</span></label>
+<input type="range" id="vs-rate" min="0.70" max="1.20" step="0.02" value="0.92" aria-label="話す速さ" />
+<div class="vs-scale"><span>ゆっくり（0.70）</span><span>標準（0.92）</span><span>速い（1.20）</span></div>
+</div>
+
+<div class="vs-row">
+<label class="vs-label" for="vs-pause">読み上げの間（ま）<span class="vs-val" id="vs-pause-val">標準</span></label>
+<input type="range" id="vs-pause" min="200" max="900" step="50" value="450" aria-label="読み上げの間" />
+<div class="vs-scale"><span>短い</span><span>標準</span><span>長い（緊張感）</span></div>
+</div>
+
+<div class="vs-row">
+<label class="vs-label" for="vs-volume">音量<span class="vs-val" id="vs-volume-val">100%</span></label>
+<input type="range" id="vs-volume" min="0.30" max="1.00" step="0.05" value="1.00" aria-label="音量" />
+<div class="vs-scale"><span>小さい</span><span>標準（100%）</span></div>
+</div>
+
+<div class="vs-row">
+<label class="vs-label" for="vs-enabled">音声アナウンス</label>
+<select id="vs-enabled" aria-label="音声アナウンスのオン・オフ">
+<option value="on">オン（声で発表する）</option>
+<option value="off">オフ（画面表示のみ）</option>
+</select>
+</div>
+
+<div class="vs-actions">
+<button type="button" class="abtn vs-test" id="btn-voice-test">テスト再生 ― サンプルを聞く</button>
+<button type="button" class="abtn" id="btn-voice-stop" hidden>再生を止める</button>
+<button type="button" class="abtn" id="btn-voice-reset">声の設定をリセット</button>
+</div>
+<p class="vs-note">テスト再生の文は「ドラフト1位、やまだたろう。ポジション……守備の要。」です。名前を入力済みの場合は、その名前でテスト再生します。声が出ないときは、端末の音量とマナーモードをご確認ください。</p>
+</div>
+</details>
+
 <div class="history-entry" id="historyEntryInput" hidden>
 <button class="abtn" id="btn-history-from-input" type="button">過去の履歴を見る（<span id="historyCountInput">0</span>件）</button>
 <p class="hint" style="text-align:center;margin-top:8px">履歴はこの端末の中だけに保存されます。</p>
@@ -303,10 +417,36 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 
 <p class="note">本アプリはエンターテインメントを目的とした非公式のゲームです。指名結果は実際の能力や評価とは一切関係ありません。登場するチームはすべて架空のものです。</p>
 
+<div class="dlcard" id="downloadSection">
+<p class="dl-eyebrow">PCからアップロードする用</p>
+<h2 class="serif">ゲームのファイル一式をダウンロード</h2>
+<p class="dl-lead">GitHub Pages公開用のファイルが全部入ったZIPです。PCでこのページを開いてダウンロードし、解凍してGitHubにアップロードするだけで公開できます。</p>
+<a class="dlbtn" href="assets/unmei-draft-shimei.zip" download="unmei-draft-shimei.zip">ファイル一式をダウンロード（ZIP）</a>
+<p class="dl-meta">ファイル名：unmei-draft-shimei.zip<br />スマホでもダウンロードできますが、解凍とアップロードはPCが一番簡単です。</p>
+<ul class="filelist" aria-label="ZIPの中身">
+<li><code>index.html</code> <span class="fdesc">— ゲーム本体（トップページ）</span></li>
+<li><code>assets/icon-180.png / icon-192.png / icon-512.png</code> <span class="fdesc">— アイコン</span></li>
+<li><code>assets/manifest.webmanifest</code> <span class="fdesc">— PWA設定</span></li>
+<li><code>.nojekyll</code> <span class="fdesc">— GitHub Pages用（空ファイル）</span></li>
+<li><code>README.md</code> <span class="fdesc">— 公開手順の説明</span></li>
+</ul>
+<div class="dl-steps">
+<h3>PCでのアップロード手順</h3>
+<ol>
+<li>上のボタンでZIPをダウンロードし、PCで解凍（右クリック → すべて展開）する。</li>
+<li>PCでGitHubにGoogleログインし、リポジトリ <code>unmei-draft-shimei</code> を新規作成する（Public）。</li>
+<li>リポジトリ画面で <strong>Add file → Upload files</strong> を選び、解凍した中身を全部ドラッグ＆ドロップする。<code>index.html</code> と <code>.nojekyll</code> と <code>README.md</code> は直下に、<code>assets</code> フォルダはフォルダごと入れる。下の「Commit changes」で確定する。</li>
+<li><strong>Settings → Pages</strong> で Source を <strong>Deploy from a branch</strong>、Branch を <code>main</code> / <code>/ (root)</code> にして Save。</li>
+<li>数分後に公開されます：<span class="pub-url">https://flfuji2-web.github.io/unmei-draft-shimei/</span></li>
+</ol>
+</div>
+</div>
+
 <details class="pubguide">
 <summary>GitHub Pagesで公開する手順</summary>
 <div class="pub-body">
 <ol>
+<li>上の「ファイル一式をダウンロード（ZIP）」からZIPを落として、PCで解凍する。</li>
 <li>GitHubでリポジトリ <code>unmei-draft-shimei</code> を作成する（Public）。</li>
 <li>解凍したファイルをすべてアップロードする：<code>index.html</code>、<code>assets</code>フォルダ（アイコンと manifest.webmanifest）、<code>.nojekyll</code>、<code>README.md</code>。すべてリポジトリの直下に置く。</li>
 <li>リポジトリの <strong>Settings → Pages</strong> を開き、Build and deployment の Source で <strong>Deploy from a branch</strong> を選び、Branch は <code>main</code> / <code>/ (root)</code> にして Save。</li>
@@ -376,6 +516,7 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 
 <div class="actions">
 <button class="abtn" id="btn-replay" type="button">指名アナウンスをもう一度聞く</button>
+<button class="abtn" id="btn-voice-from-result" type="button">声を調整する（入力画面へ）</button>
 <button class="abtn gold" id="btn-share" type="button">結果を共有する</button>
 <button class="abtn" id="btn-save" type="button">結果画像を保存する</button>
 <button class="abtn" id="btn-history-from-result" type="button">過去の履歴を見る</button>
@@ -1135,11 +1276,42 @@ tone(1318, 1.4, 0.035, "sine", 0.36);
 名前・所属先・ポジション・職種）を、項目ごとに間を空けて読み上げます。
 機械的に聞こえにくくするため、ピッチは端末本来の高さ（ほぼ等倍）に
 保ち、速度も自然な話速に寄せます。名前の後に「選手」は付けません。
-ポジション・職種は「ポジション・職種は〇〇です」とは言わず、
-名前とまったく同じ声（速さ・高さ・音量）で職種名だけを読み上げます。
+ポジション・職種は、まず「ポジション」と言って少し間を空けてから、
+名前とまったく同じ声（速さ・高さ・音量）で職種名を読み上げます。
 名前の直前にはドラムロール、1位ではファンファーレを重ねます。
 ================================================================ */
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms);});}
+/* ================================================================
+声の設定（ユーザーが調整可能）— この端末の中だけに保存します。
+voiceURI が空のときは自動選択（男性の日本語音声を優先）。
+pitch / rate / pauseMs / volume はスライダーで調整でき、
+プリセットを選ぶとまとめて切り替わります。
+================================================================ */
+var VOICE_KEY = "unmei-draft-voice-v1";
+var VOICE_DEFAULTS = { voiceURI:"", preset:"auto", pitch:1.0, rate:0.92, pauseMs:450, volume:1.0, enabled:true };
+var voiceSettings = (function(){
+var s = {};
+for (var k in VOICE_DEFAULTS) s[k] = VOICE_DEFAULTS[k];
+try{
+var raw = localStorage.getItem(VOICE_KEY);
+if (raw){
+var parsed = JSON.parse(raw);
+if (parsed && typeof parsed === "object"){
+if (typeof parsed.voiceURI === "string") s.voiceURI = parsed.voiceURI;
+if (typeof parsed.preset === "string") s.preset = parsed.preset;
+if (typeof parsed.pitch === "number" && isFinite(parsed.pitch)) s.pitch = Math.min(1.4, Math.max(0.6, parsed.pitch));
+if (typeof parsed.rate === "number" && isFinite(parsed.rate)) s.rate = Math.min(1.2, Math.max(0.7, parsed.rate));
+if (typeof parsed.pauseMs === "number" && isFinite(parsed.pauseMs)) s.pauseMs = Math.min(900, Math.max(200, parsed.pauseMs));
+if (typeof parsed.volume === "number" && isFinite(parsed.volume)) s.volume = Math.min(1, Math.max(0.3, parsed.volume));
+if (typeof parsed.enabled === "boolean") s.enabled = parsed.enabled;
+}
+}
+}catch(e){ /* 読めない環境では初期値で続行 */}
+return s;
+})();
+function saveVoiceSettings(){
+try{ localStorage.setItem(VOICE_KEY, JSON.stringify(voiceSettings));}catch(e){ /* 保存できなくても調整はその場で効く */}
+}
 var cachedVoice = null;
 /* 声の優先順位（スコア制）：
    前回は Natural/Google 等の高音質マーカーを最優先したため、
@@ -1194,8 +1366,52 @@ if (s > bestScore){ bestScore = s; best = voices[i];}
 cachedVoice = best;
 return cachedVoice;
 }
+/* 女性の日本語音声を優先して選ぶ（女性プリセット用） */
+function pickFemaleJaVoice(){
+if (!("speechSynthesis" in window)) return null;
+var voices = window.speechSynthesis.getVoices() || [];
+var best = null, bestScore = -Infinity;
+for (var i = 0; i < voices.length; i++){
+var v = voices[i];
+var n = (v.name || "").toLowerCase();
+var lang = (v.lang || "").toLowerCase().replace("_", "-");
+var score = 0;
+if (lang.indexOf("ja") === 0) score += 200;
+else if (lang.indexOf("ja") >= 0) score += 80;
+else score -= 300;
+if (isFemaleVoice(v)) score += 1000;
+else if (isMaleVoice(v)) score -= 1000;
+if (n.indexOf("natural") >= 0) score += 30;
+if (n.indexOf("neural") >= 0) score += 25;
+if (n.indexOf("premium") >= 0) score += 20;
+if (n.indexOf("enhanced") >= 0) score += 15;
+if (score > bestScore){ bestScore = score; best = v;}
+}
+return best;
+}
+/* 設定に従って、今回の読み上げで使う声を決める */
+function pickConfiguredVoice(){
+if (!("speechSynthesis" in window)) return null;
+var voices = window.speechSynthesis.getVoices() || [];
+// ユーザーが一覧から明示的に選んだ声があれば、それを最優先する
+if (voiceSettings.voiceURI){
+for (var i = 0; i < voices.length; i++){
+if (voices[i].voiceURI === voiceSettings.voiceURI) return voices[i];
+}
+}
+if (voiceSettings.preset === "female") return pickFemaleJaVoice() || pickMaleJaVoice();
+return pickMaleJaVoice();
+}
+function describeCurrentVoice(){
+var v = pickConfiguredVoice();
+if (!v) return "（この端末では音声が利用できません）";
+var label = v.name + (v.lang ? "（" + v.lang + "）" : "");
+if (isMaleVoice(v)) label += " ・ 男性の声";
+else if (isFemaleVoice(v)) label += " ・ 女性の声";
+return label;
+}
 if ("speechSynthesis" in window){
-try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ cachedVoice = null; pickMaleJaVoice();};}catch(e){}
+try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ cachedVoice = null; pickMaleJaVoice(); refreshVoiceUI();};}catch(e){}
 }
 function stopSpeech(){
 try{ if ("speechSynthesis" in window) window.speechSynthesis.cancel();}catch(e){}
@@ -1203,13 +1419,21 @@ try{ if ("speechSynthesis" in window) window.speechSynthesis.cancel();}catch(e){
 /* opts: {rate, pitch, volume} — 行ごとの声の表情。省略時は CONFIG の基準値 */
 function speak(text, opts){
 return new Promise(function(resolve){
-if (!text || !("speechSynthesis" in window)){ resolve(); return;}
+if (!text || !("speechSynthesis" in window) || !voiceSettings.enabled){ resolve(); return;}
 opts = opts || {};
-var rate = (typeof opts.rate === "number") ? opts.rate : CONFIG.speechRate;
+// 行ごとの声は「基準値からの差分」として解釈し、ユーザーが調整した
+// 基準（高さ・速さ・音量）に差し替える。これで発表中の行ごとの
+// 表情（名前は少しゆっくり等）を保ったまま、全体の声を調整できる。
+var lineRate = (typeof opts.rate === "number") ? opts.rate : CONFIG.speechRate;
+var rate = voiceSettings.rate + (lineRate - CONFIG.speechRate);
+rate = Math.min(1.4, Math.max(0.5, rate));
 // 長い文はわずかに速くして、間延びと読み飛ばしを防ぐ
 if (text.length > 16) rate = Math.min(1.05, rate * 1.07);
-var pitch = (typeof opts.pitch === "number") ? opts.pitch : CONFIG.speechPitch;
-var volume = (typeof opts.volume === "number") ? opts.volume : 1;
+var linePitch = (typeof opts.pitch === "number") ? opts.pitch : CONFIG.speechPitch;
+var pitch = voiceSettings.pitch * (linePitch / (CONFIG.speechPitch || 1));
+pitch = Math.min(2, Math.max(0, pitch));
+var lineVolume = (typeof opts.volume === "number") ? opts.volume : 1;
+var volume = Math.min(1, Math.max(0, voiceSettings.volume * lineVolume));
 var done = false, resumeIv = null;
 function finish(){
 if (done) return; done = true;
@@ -1217,10 +1441,13 @@ if (resumeIv) clearInterval(resumeIv);
 resolve();
 }
 try{
-var v = pickMaleJaVoice();
-// 男性音声が無く女性音声で代用する場合のみ、ピッチを少し下げて男性寄りにする
+var v = pickConfiguredVoice();
+// 男性音声が無く女性音声で代用する場合のみ、ピッチを少し下げて男性寄りにする。
+// ただし、ユーザーが声を明示的に選んだ場合や女性プリセットの場合は下げない
+// （ユーザーの調整を優先する）。
 var effPitch = pitch;
-if (v && isFemaleVoice(v) && !isMaleVoice(v)) effPitch = Math.max(0.7, pitch * 0.85);
+var userPickedVoice = !!voiceSettings.voiceURI;
+if (!userPickedVoice && voiceSettings.preset !== "female" && v && isFemaleVoice(v) && !isMaleVoice(v)) effPitch = Math.max(0.7, pitch * 0.85);
 var u = new SpeechSynthesisUtterance(text);
 u.lang = "ja-JP";
 u.rate = rate;
@@ -1295,10 +1522,15 @@ voice: nameVoice, pauseAfter: 680}
 ];
 if (p.affil) lines.push({ disp: p.affil, cls: "aline small", speak: (p.affilReading || p.affil) + "。",
 voice: { rate: 0.95, pitch: 1.0, volume: 0.98}, pauseAfter: 460});
-// ポジション・職種：前置きや「です」は付けず、名前と同じ声で職種名だけを言う
+// ポジション・職種：まず「ポジション」と言って少し間を空け、
+// 名前と同じ声でポジション・職種名を読み上げる（このゲームではポジションも見せ場）。
+// 表示も声に合わせる：行が出る時点ではラベルだけ見せ、ポジション名そのものは
+// 溜めが終わって声で読み上げ始める瞬間に初めて表示する（deferDisp）。
 lines.push({ disp: r.positionName, cls: "aline pos",
-speak: (r.positionReading || r.positionName) + "。",
+speakParts: ["ポジション。", (r.positionReading || r.positionName) + "。"],
+partPause: 600,
 label: "ポジション・職種",
+deferDisp: true,
 voice: nameVoice, pauseAfter: 500});
 return lines;
 }
@@ -1315,7 +1547,14 @@ if (L.label){
 var lab = document.createElement("span");
 lab.className = "pos-label"; lab.textContent = L.label;
 d.appendChild(lab);
+if (L.deferDisp){
+// 名前部分は隠した状態で置き、声で読み上げる瞬間に .reveal で出す
+var nm = document.createElement("span");
+nm.className = "pos-name"; nm.textContent = L.disp;
+d.appendChild(nm);
+} else {
 d.appendChild(document.createTextNode(L.disp));
+}
 } else {
 d.textContent = L.disp;
 }
@@ -1338,14 +1577,36 @@ if (seq!== state.seq) return false;
 }
 els[i].classList.add("show");
 if (i === 1) sfxReveal();
-if (lines[i].speak){
+if (lines[i].speak || lines[i].speakParts){
 // 表示と同時に、その行専用の声（速さ・高さ・音量）で読み上げ、
 // 読み終わるまで待ってから行ごとの間を空ける
 els[i].classList.add("speaking");
+if (lines[i].speakParts){
+// 複数パート（例：「ポジション。」→少し間→ポジション名）を、
+// パートの間に間を空けながら同じ行のまま続けて読み上げる。
+// 隠しておいた名前部分（.pos-name）は、溜めが終わって次のパートを
+// 声で読み上げ始める瞬間に合わせて表示する
+var partScale = voiceSettings.pauseMs / (CONFIG.speechPauseMs || 450);
+var deferredName = els[i].querySelector ? els[i].querySelector(".pos-name") : null;
+for (var pi = 0; pi < lines[i].speakParts.length; pi++){
+if (pi > 0){
+await sleep(Math.round((lines[i].partPause || 600) * partScale));
+if (seq!== state.seq) return false;
+if (deferredName) deferredName.classList.add("reveal");
+}
+await speak(lines[i].speakParts[pi], lines[i].voice);
+if (seq!== state.seq) return false;
+}
+if (deferredName) deferredName.classList.add("reveal");
+} else {
 await speak(lines[i].speak, lines[i].voice);
+}
 els[i].classList.remove("speaking");
 if (seq!== state.seq) return false;
-await sleep(typeof lines[i].pauseAfter === "number" ? lines[i].pauseAfter : CONFIG.speechPauseMs);
+// 「読み上げの間」の設定で、行ごとの間をまとめて伸縮させる
+var basePause = (typeof lines[i].pauseAfter === "number" ? lines[i].pauseAfter : CONFIG.speechPauseMs);
+var pauseScale = voiceSettings.pauseMs / (CONFIG.speechPauseMs || 450);
+await sleep(Math.round(basePause * pauseScale));
 } else {
 // スポーツ名は表示のみ：短い間だけ空ける
 await sleep(typeof lines[i].pauseAfter === "number" ? lines[i].pauseAfter : 650);
@@ -1636,6 +1897,231 @@ box.appendChild(ins);
 try{ (window.adsbygoogle = window.adsbygoogle || []).push({});}catch(e){ /* 広告が表示されなくてもゲームは続行 */}
 });
 }
+/* ================================================================
+声の設定 UI（スライダー・声の選択・プリセット・テスト再生）
+================================================================ */
+var voiceTestToken = 0;
+function pauseLabel(ms){
+if (ms <= 300) return "短め（" + ms + "）";
+if (ms <= 550) return "標準（" + ms + "）";
+return "長め（" + ms + "）";
+}
+function refreshVoiceUI(){
+var sel = $("vs-voice-select");
+if (!sel) return;
+// 声の一覧を再構築する（日本語の声を先に、その他の声を後に）
+if ("speechSynthesis" in window){
+var voices = window.speechSynthesis.getVoices() || [];
+var ja = [], other = [];
+voices.forEach(function(v){
+var lang = (v.lang || "").toLowerCase().replace("_", "-");
+if (lang.indexOf("ja") === 0) ja.push(v); else other.push(v);
+});
+var current = voiceSettings.voiceURI;
+sel.innerHTML = "";
+var autoOpt = document.createElement("option");
+autoOpt.value = "";
+autoOpt.textContent = voiceSettings.preset === "female" ? "おまかせ（女性の声を優先）" : "おまかせ（男性の声を優先）";
+sel.appendChild(autoOpt);
+function addGroup(label, list){
+if (!list.length) return;
+var g = document.createElement("optgroup");
+g.label = label;
+list.forEach(function(v){
+var o = document.createElement("option");
+o.value = v.voiceURI;
+var tag = isMaleVoice(v) ? "（男性）" : (isFemaleVoice(v) ? "（女性）" : "");
+o.textContent = v.name + tag + (v.lang ? " ― " + v.lang : "");
+g.appendChild(o);
+});
+sel.appendChild(g);
+}
+addGroup("日本語の声", ja);
+addGroup("その他の声", other);
+sel.value = current;
+// 保存済みの声が端末に無い場合は「おまかせ」に戻す
+// （声リストがまだ読み込まれていない段階では消さない）
+if (voices.length && sel.value !== current){ voiceSettings.voiceURI = ""; sel.value = "";}
+}
+sel.value = voiceSettings.voiceURI || "";
+var pitchEl = $("vs-pitch"), rateEl = $("vs-rate"), pauseEl = $("vs-pause"), volEl = $("vs-volume");
+if (pitchEl) pitchEl.value = voiceSettings.pitch;
+if (rateEl) rateEl.value = voiceSettings.rate;
+if (pauseEl) pauseEl.value = voiceSettings.pauseMs;
+if (volEl) volEl.value = voiceSettings.volume;
+var pv = $("vs-pitch-val"); if (pv) pv.textContent = Number(voiceSettings.pitch).toFixed(2);
+var rv = $("vs-rate-val"); if (rv) rv.textContent = Number(voiceSettings.rate).toFixed(2);
+var pav = $("vs-pause-val"); if (pav) pav.textContent = pauseLabel(voiceSettings.pauseMs);
+var vv = $("vs-volume-val"); if (vv) vv.textContent = Math.round(voiceSettings.volume * 100) + "%";
+var en = $("vs-enabled"); if (en) en.value = voiceSettings.enabled ? "on" : "off";
+var cur = $("vs-current-voice");
+if (cur){
+if (!voiceSettings.enabled) cur.innerHTML = "現在使われる声：<strong>オフ（音声なし）</strong>";
+else cur.innerHTML = "現在使われる声：<strong></strong>";
+if (voiceSettings.enabled){ var st = cur.querySelector("strong"); if (st) st.textContent = describeCurrentVoice();}
+}
+var chips = document.querySelectorAll(".vs-chip[data-preset]");
+for (var i = 0; i < chips.length; i++){
+chips[i].classList.toggle("active", chips[i].getAttribute("data-preset") === voiceSettings.preset);
+}
+}
+function markVoiceCustom(){
+voiceSettings.preset = "custom";
+saveVoiceSettings();
+refreshVoiceUI();
+}
+function applyVoicePreset(name){
+if (name === "auto"){
+voiceSettings.preset = "auto"; voiceSettings.voiceURI = "";
+voiceSettings.pitch = 1.0; voiceSettings.rate = 0.92; voiceSettings.pauseMs = 450; voiceSettings.volume = 1.0;
+} else if (name === "male"){
+voiceSettings.preset = "male"; voiceSettings.voiceURI = "";
+voiceSettings.pitch = 0.85; voiceSettings.rate = 0.90; voiceSettings.pauseMs = 500; voiceSettings.volume = 1.0;
+} else if (name === "female"){
+voiceSettings.preset = "female"; voiceSettings.voiceURI = "";
+voiceSettings.pitch = 1.05; voiceSettings.rate = 0.95; voiceSettings.pauseMs = 450; voiceSettings.volume = 1.0;
+} else if (name === "slow"){
+voiceSettings.preset = "slow";
+voiceSettings.rate = 0.78; voiceSettings.pauseMs = 600;
+} else { return;}
+voiceSettings.enabled = true;
+saveVoiceSettings();
+refreshVoiceUI();
+}
+async function playVoiceTest(){
+if (!("speechSynthesis" in window)){ toast("この端末では音声が利用できません"); return;}
+if (!voiceSettings.enabled){ toast("音声アナウンスがオフになっています"); return;}
+stopSpeech();
+voiceTestToken++;
+var token = voiceTestToken;
+var testBtn = $("btn-voice-test"), stopBtn = $("btn-voice-stop");
+if (testBtn) testBtn.textContent = "再生中…";
+if (stopBtn) stopBtn.hidden = false;
+// 入力済みの名前があればそれで、なければサンプル名でテストする
+var nameEl = $("f-name"), readingEl = $("f-name-reading");
+var spokenName = "やまだたろう";
+var displayName = "山田太郎";
+if (nameEl && nameEl.value.trim()){
+displayName = nameEl.value.trim();
+spokenName = (readingEl && readingEl.value.trim()) ? readingEl.value.trim() : displayName;
+}
+try{ ensureAudio();}catch(e){}
+// speak() は opts 省略時に声の設定をそのまま使うため、テストでも本番と同じ声になる
+await speak("ドラフト、1位。");
+if (token !== voiceTestToken) return;
+await sleep(Math.round(300 * (voiceSettings.pauseMs / 450)));
+if (token !== voiceTestToken) return;
+await speak(spokenName + "。");
+if (token !== voiceTestToken) return;
+await sleep(Math.round(350 * (voiceSettings.pauseMs / 450)));
+if (token !== voiceTestToken) return;
+// 本番と同じく、「ポジション」と言って少し間を空けてからポジション名を読む
+await speak("ポジション。");
+if (token !== voiceTestToken) return;
+await sleep(Math.round(600 * (voiceSettings.pauseMs / 450)));
+if (token !== voiceTestToken) return;
+await speak("しゅびのかなめ。");
+if (token !== voiceTestToken) return;
+if (testBtn) testBtn.textContent = "テスト再生 ― サンプルを聞く";
+if (stopBtn) stopBtn.hidden = true;
+toast(displayName + " の声でテスト再生しました");
+}
+(function initVoiceUI(){
+var sel = $("vs-voice-select");
+if (!sel) return;
+sel.addEventListener("change", function(){
+voiceSettings.voiceURI = sel.value || "";
+// 明示的に声を選んだら、その声を尊重する（性別プリセットの自動選択より優先）
+saveVoiceSettings();
+refreshVoiceUI();
+});
+var pitchEl = $("vs-pitch");
+if (pitchEl) pitchEl.addEventListener("input", function(){
+voiceSettings.pitch = parseFloat(pitchEl.value);
+var pv = $("vs-pitch-val"); if (pv) pv.textContent = Number(voiceSettings.pitch).toFixed(2);
+voiceSettings.preset = "custom"; saveVoiceSettings();
+var chips = document.querySelectorAll(".vs-chip[data-preset]");
+for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
+var cur = $("vs-current-voice");
+if (cur && voiceSettings.enabled){ var st = cur.querySelector("strong"); if (st) st.textContent = describeCurrentVoice();}
+});
+var rateEl = $("vs-rate");
+if (rateEl) rateEl.addEventListener("input", function(){
+voiceSettings.rate = parseFloat(rateEl.value);
+var rv = $("vs-rate-val"); if (rv) rv.textContent = Number(voiceSettings.rate).toFixed(2);
+voiceSettings.preset = "custom"; saveVoiceSettings();
+var chips = document.querySelectorAll(".vs-chip[data-preset]");
+for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
+});
+var pauseEl = $("vs-pause");
+if (pauseEl) pauseEl.addEventListener("input", function(){
+voiceSettings.pauseMs = parseInt(pauseEl.value, 10);
+var pav = $("vs-pause-val"); if (pav) pav.textContent = pauseLabel(voiceSettings.pauseMs);
+voiceSettings.preset = "custom"; saveVoiceSettings();
+var chips = document.querySelectorAll(".vs-chip[data-preset]");
+for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
+});
+var volEl = $("vs-volume");
+if (volEl) volEl.addEventListener("input", function(){
+voiceSettings.volume = parseFloat(volEl.value);
+var vv = $("vs-volume-val"); if (vv) vv.textContent = Math.round(voiceSettings.volume * 100) + "%";
+voiceSettings.preset = "custom"; saveVoiceSettings();
+var chips = document.querySelectorAll(".vs-chip[data-preset]");
+for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
+});
+var en = $("vs-enabled");
+if (en) en.addEventListener("change", function(){
+voiceSettings.enabled = (en.value === "on");
+saveVoiceSettings();
+refreshVoiceUI();
+});
+var chips = document.querySelectorAll(".vs-chip[data-preset]");
+for (var i = 0; i < chips.length; i++){
+(function(chip){
+chip.addEventListener("click", function(){ applyVoicePreset(chip.getAttribute("data-preset"));});
+})(chips[i]);
+}
+var testBtn = $("btn-voice-test");
+if (testBtn) testBtn.addEventListener("click", playVoiceTest);
+var stopBtn = $("btn-voice-stop");
+if (stopBtn) stopBtn.addEventListener("click", function(){
+voiceTestToken++;
+stopSpeech();
+stopBtn.hidden = true;
+var tb = $("btn-voice-test"); if (tb) tb.textContent = "テスト再生 ― サンプルを聞く";
+});
+var resetBtn = $("btn-voice-reset");
+if (resetBtn) resetBtn.addEventListener("click", function(){
+voiceTestToken++;
+stopSpeech();
+for (var k in VOICE_DEFAULTS) voiceSettings[k] = VOICE_DEFAULTS[k];
+saveVoiceSettings();
+refreshVoiceUI();
+var sb = $("btn-voice-stop"); if (sb) sb.hidden = true;
+var tb2 = $("btn-voice-test"); if (tb2) tb2.textContent = "テスト再生 ― サンプルを聞く";
+toast("声の設定をリセットしました");
+});
+var fromResult = $("btn-voice-from-result");
+if (fromResult) fromResult.addEventListener("click", function(){
+stopSpeech();
+state.seq++;
+state.suppressHistorySave = false;
+refreshHistoryUI();
+show("scr-input");
+var det = $("voiceSettings");
+if (det){
+det.open = true;
+setTimeout(function(){
+try{ det.scrollIntoView({ behavior: "smooth", block: "start" });}catch(e){ det.scrollIntoView();}
+}, 60);
+}
+});
+refreshVoiceUI();
+// 声リストは非同期で届く端末が多いため、少し遅れて再描画する
+setTimeout(refreshVoiceUI, 600);
+setTimeout(refreshVoiceUI, 1800);
+})();
+
 initAds();
 refreshHistoryUI();
 /* パソコン（マウス＋キーボード環境）では、開いてすぐ名前入力にフォーカスして
