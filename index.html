@@ -11,13 +11,6 @@
 <meta property="og:description" content="名前を入力すると、架空のチームからドラフト何位で指名されるかが発表されるエンターテインメントゲーム。7秒後に君の将来が決まる？" />
 <meta property="og:image" content="assets/icon-512.png" />
 <meta name="twitter:card" content="summary" />
-<!--
-  GitHub Pages 公開用メモ
-  ・このページは index.html と assets/ フォルダだけで動きます（相対パス指定のため、
-    https://アカウント名.github.io/リポジトリ名/ のようなサブパス公開でも動作します）。
-  ・公開手順は入力画面下部の「GitHub Pagesで公開する手順」と、同梱の README.md を参照してください。
-  ・.nojekyll をリポジトリ直下に置くと、Jekyll処理を経ずにファイルがそのまま配信されます。
--->
 <link rel="manifest" href="assets/manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -247,35 +240,6 @@ padding:12px;text-align:center;overflow:hidden;
 .adslot .adslot-body{font-size:.8rem;color:#66739a;margin:0}
 .adslot ins.adsbygoogle{display:block;width:100%}
 .adslot-wait{margin-top:30px;max-width:480px;margin-left:auto;margin-right:auto}
-/* ---------- GitHub Pages 公開ガイド ---------- */
-.pubguide{margin-top:22px;border:1px solid #22305a;border-radius:10px;background:var(--card);text-align:left}
-.pubguide summary{cursor:pointer;padding:13px 16px;font-size:.92rem;font-weight:700;color:var(--gold2);min-height:2.75rem;display:flex;align-items:center}
-.pubguide .pub-body{padding:0 16px 14px;font-size:.85rem;color:#d8dcea;line-height:1.8}
-.pubguide ol{margin:6px 0 10px;padding-left:1.4em}
-.pubguide li{margin-bottom:8px}
-.pubguide code{background:#0b142e;border:1px solid #2a3a66;border-radius:4px;padding:1px 6px;font-size:.8rem;color:var(--gold2);word-break:break-all}
-.pubguide .pub-url{word-break:break-all;color:var(--gold2)}
-.pubguide p{margin:8px 0 0;color:var(--muted);font-size:.8rem}
-/* ---------- ファイル一式ダウンロード ---------- */
-.dlcard{margin-top:22px;border:1.5px solid var(--gold);border-radius:12px;background:#101a38;text-align:left;padding:18px 16px 16px;box-shadow:0 8px 28px rgba(201,162,39,.18)}
-.dlcard .dl-eyebrow{margin:0 0 6px;font-size:.7rem;letter-spacing:.22em;color:var(--gold2);font-weight:700}
-.dlcard h2{margin:0 0 8px;font-size:1.25rem;line-height:1.35;color:var(--white)}
-.dlcard .dl-lead{margin:0 0 14px;font-size:.88rem;line-height:1.75;color:#d8dcea}
-.dlbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:3.4rem;border-radius:10px;background:linear-gradient(180deg,#e7c65a,#b8912a);color:#191104;font-size:1.05rem;font-weight:800;letter-spacing:.04em;text-decoration:none;padding:14px 12px;text-align:center;box-shadow:0 6px 24px rgba(201,162,39,.35)}
-.dlbtn:active{transform:translateY(1px)}
-.dlcard .dl-meta{margin:10px 0 0;font-size:.75rem;color:var(--muted);line-height:1.6;text-align:center}
-.filelist{list-style:none;margin:14px 0 0;padding:12px 12px 10px;background:#0b142e;border:1px solid #2a3a66;border-radius:8px}
-.filelist li{font-size:.83rem;line-height:1.6;color:#d8dcea;padding:3px 0 3px 18px;position:relative;word-break:break-all}
-.filelist li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--gold)}
-.filelist code{background:transparent;border:none;padding:0;color:var(--gold2);font-size:.83rem}
-.filelist .fdesc{color:var(--muted);font-size:.78rem}
-.dl-steps{margin-top:16px;border-top:1px solid #22305a;padding-top:12px}
-.dl-steps h3{margin:0 0 8px;font-size:.92rem;color:var(--gold2)}
-.dl-steps ol{margin:0;padding-left:1.35em;font-size:.85rem;line-height:1.8;color:#d8dcea}
-.dl-steps li{margin-bottom:6px}
-.dl-steps code{background:#0b142e;border:1px solid #2a3a66;border-radius:4px;padding:1px 6px;font-size:.8rem;color:var(--gold2);word-break:break-all}
-.dl-steps .pub-url{color:var(--gold2);word-break:break-all}
-@media (hover:hover){.dlbtn:hover{filter:brightness(1.07)}}
 footer{margin-top:34px;text-align:center;font-size:.72rem;color:#66739a;line-height:1.8}
 @media (min-width:640px){.hero h1{font-size:3.2rem}.result-card.rank{font-size:5.6rem}}
 /* ---------- パソコン（広い画面）向けレイアウト ---------- */
@@ -284,7 +248,6 @@ footer{margin-top:34px;text-align:center;font-size:.72rem;color:#66739a;line-hei
 .abtn:hover{border-color:var(--gold);background:#1b2a55}
 .abtn.gold:hover{background:linear-gradient(180deg,#e7c65a,#b8912a);filter:brightness(1.07)}
 .hist-item:hover{outline:2px solid var(--gold);outline-offset:-2px}
-.pubguide summary:hover{color:var(--gold)}
 }
 button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 @media (min-width:900px){
@@ -433,45 +396,6 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 
 <p class="note">本アプリはエンターテインメントを目的とした非公式のゲームです。指名結果は実際の能力や評価とは一切関係ありません。登場するチームはすべて架空のものです。</p>
 
-<div class="dlcard" id="downloadSection">
-<p class="dl-eyebrow">PCからアップロードする用</p>
-<h2 class="serif">ゲームのファイル一式をダウンロード</h2>
-<p class="dl-lead">GitHub Pages公開用のファイルが全部入ったZIPです。PCでこのページを開いてダウンロードし、解凍してGitHubにアップロードするだけで公開できます。</p>
-<a class="dlbtn" href="assets/unmei-draft-shimei.zip" download="unmei-draft-shimei.zip">ファイル一式をダウンロード（ZIP）</a>
-<p class="dl-meta">ファイル名：unmei-draft-shimei.zip<br />スマホでもダウンロードできますが、解凍とアップロードはPCが一番簡単です。</p>
-<ul class="filelist" aria-label="ZIPの中身">
-<li><code>index.html</code> <span class="fdesc">— ゲーム本体（トップページ）</span></li>
-<li><code>assets/icon-180.png / icon-192.png / icon-512.png</code> <span class="fdesc">— アイコン</span></li>
-<li><code>assets/manifest.webmanifest</code> <span class="fdesc">— PWA設定</span></li>
-<li><code>.nojekyll</code> <span class="fdesc">— GitHub Pages用（空ファイル）</span></li>
-<li><code>README.md</code> <span class="fdesc">— 公開手順の説明</span></li>
-</ul>
-<div class="dl-steps">
-<h3>PCでのアップロード手順</h3>
-<ol>
-<li>上のボタンでZIPをダウンロードし、PCで解凍（右クリック → すべて展開）する。</li>
-<li>PCでGitHubにGoogleログインし、リポジトリ <code>unmei-draft-shimei</code> を新規作成する（Public）。</li>
-<li>リポジトリ画面で <strong>Add file → Upload files</strong> を選び、解凍した中身を全部ドラッグ＆ドロップする。<code>index.html</code> と <code>.nojekyll</code> と <code>README.md</code> は直下に、<code>assets</code> フォルダはフォルダごと入れる。下の「Commit changes」で確定する。</li>
-<li><strong>Settings → Pages</strong> で Source を <strong>Deploy from a branch</strong>、Branch を <code>main</code> / <code>/ (root)</code> にして Save。</li>
-<li>数分後に公開されます：<span class="pub-url">https://flfuji2-web.github.io/unmei-draft-shimei/</span></li>
-</ol>
-</div>
-</div>
-
-<details class="pubguide">
-<summary>GitHub Pagesで公開する手順</summary>
-<div class="pub-body">
-<ol>
-<li>上の「ファイル一式をダウンロード（ZIP）」からZIPを落として、PCで解凍する。</li>
-<li>GitHubでリポジトリ <code>unmei-draft-shimei</code> を作成する（Public）。</li>
-<li>解凍したファイルをすべてアップロードする：<code>index.html</code>、<code>assets</code>フォルダ（アイコンと manifest.webmanifest）、<code>.nojekyll</code>、<code>README.md</code>。すべてリポジトリの直下に置く。</li>
-<li>リポジトリの <strong>Settings → Pages</strong> を開き、Build and deployment の Source で <strong>Deploy from a branch</strong> を選び、Branch は <code>main</code> / <code>/ (root)</code> にして Save。</li>
-<li>数分待つと公開URLが表示される：<span class="pub-url">https://flfuji2-web.github.io/unmei-draft-shimei/</span></li>
-<li>公開できたら、そのURLを Google AdSense に「サイト」として追加申請する（審査が通ったら、発行されたIDをこのページの広告設定に入れると広告枠に実広告が出ます）。Google Play へのアプリ化（TWA）も、この公開URLが土台になります。</li>
-</ol>
-<p>更新したいときは、GitHub上で index.html を差し替えるだけでOKです（数分で自動反映されます）。</p>
-</div>
-</details>
 </section>
 
 <!-- 履歴 -->
