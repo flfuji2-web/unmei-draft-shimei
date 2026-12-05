@@ -1,0 +1,1652 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a1128" />
+<meta name="description" content="名前を入力すると、架空のチームからドラフト何位で指名されるかが発表されるエンターテインメントゲームです。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="運命のドラフト指名" />
+<meta property="og:description" content="名前を入力すると、架空のチームからドラフト何位で指名されるかが発表されるエンターテインメントゲーム。7秒後に君の将来が決まる？" />
+<meta property="og:image" content="assets/icon-512.png" />
+<meta name="twitter:card" content="summary" />
+<!--
+  GitHub Pages 公開用メモ
+  ・このページは index.html と assets/ フォルダだけで動きます（相対パス指定のため、
+    https://アカウント名.github.io/リポジトリ名/ のようなサブパス公開でも動作します）。
+  ・公開手順は入力画面下部の「GitHub Pagesで公開する手順」と、同梱の README.md を参照してください。
+  ・.nojekyll をリポジトリ直下に置くと、Jekyll処理を経ずにファイルがそのまま配信されます。
+-->
+<link rel="manifest" href="assets/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ドラフト指名" />
+<link rel="apple-touch-icon" href="assets/icon-180.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<title>運命のドラフト指名</title>
+<style>
+:root{
+--navy:#0a1128; --navy2:#101c3f; --black:#05070f; --gold:#c9a227; --gold2:#f3d97b;
+--white:#f5f2e8; --muted:#a9b2c8; --line:rgba(201,162,39,.45); --card:#0e1730;
+--danger:#e8b4b4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+background:
+radial-gradient(120% 60% at 50% -10%, #1b2c5e 0%, transparent 60%),
+linear-gradient(180deg,var(--navy) 0%,var(--black) 100%);
+color:var(--white); min-height:100dvh;
+-webkit-tap-highlight-color:transparent;
+}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Hiragino Mincho Pro",serif}
+/* ---------- screens ---------- */
+.screen{display:none}
+.screen.active{display:block;animation:fadein.5s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- input ---------- */
+.hero{text-align:center;padding:26px 0 8px}
+.hero.over{letter-spacing:.35em;font-size:.72rem;color:var(--gold2);margin:0 0 10px}
+.hero h1{font-size:clamp(1.5rem,8.4vw,2.3rem);margin:0;line-height:1.2;font-weight:700;white-space:nowrap}
+.hero h1.g{color:var(--gold2)}
+.hero.subtitle{font-size:clamp(1rem,4.8vw,1.3rem);color:var(--gold2);margin:12px 0 0;letter-spacing:.08em;font-weight:600;white-space:nowrap}
+.hero.catch{font-size:1.05rem;margin:14px 0 4px;color:var(--white)}
+.hero.sub{font-size:.85rem;color:var(--muted);margin:0;line-height:1.7}
+.goldrule{width:64px;height:2px;background:var(--gold);margin:18px auto;border:none}
+form{margin-top:10px}
+.field{margin-bottom:16px}
+label.flabel{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}
+label.flabel.req{color:var(--gold2);font-size:.72rem;border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+label.flabel.opt{color:var(--muted);font-size:.72rem;margin-left:6px}
+input[type="text"]{
+width:100%;background:#0b142e;border:1px solid #2a3a66;border-radius:8px;color:var(--white);
+font-size:1.05rem;padding:12px 14px;outline:none;
+}
+input[type="text"]:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.25)}
+input::placeholder{color:#5d6a8a}
+.hint{font-size:.75rem;color:var(--muted);margin-top:5px;line-height:1.6}
+.err{display:none;color:var(--danger);font-size:.85rem;margin:4px 0 10px}
+.err.show{display:block}
+.bigbtn{
+width:100%;border:none;border-radius:10px;cursor:pointer;
+background:linear-gradient(180deg,#e7c65a,#b8912a);color:#191104;
+font-size:1.15rem;font-weight:800;padding:16px 12px;letter-spacing:.08em;margin-top:8px;
+box-shadow:0 6px 24px rgba(201,162,39,.35);
+}
+.bigbtn:active{transform:translateY(1px)}
+.note{font-size:.75rem;color:var(--muted);line-height:1.8;margin-top:22px;border-top:1px solid #22305a;padding-top:14px}
+/* ---------- waiting ---------- */
+.hall{text-align:center;padding:9dvh 0 0}
+.hall.lights{display:flex;justify-content:center;gap:10px;margin-bottom:26px}
+.hall.lights i{width:9px;height:9px;border-radius:50%;background:#31406e;animation:blink 1.6s infinite}
+.hall.lights i:nth-child(2){animation-delay:.3s}.hall.lights i:nth-child(3){animation-delay:.6s}
+.hall.lights i:nth-child(4){animation-delay:.9s}.hall.lights i:nth-child(5){animation-delay:1.2s}
+@keyframes blink{0%,100%{background:#31406e;box-shadow:none}50%{background:var(--gold2);box-shadow:0 0 14px var(--gold2)}}
+.hall h2{font-size:1.5rem;margin:0 0 8px;letter-spacing:.12em}
+.hall.wstatus{color:var(--muted);font-size:.95rem;min-height:1.6em;margin:6px 0 0;transition:opacity.4s}
+.hall.candidate{margin-top:34px;font-size:.8rem;letter-spacing:.3em;color:var(--gold2)}
+.hall.cname{font-size:1.6rem;margin-top:8px;word-break:break-all}
+.bar{height:3px;background:#22305a;border-radius:2px;margin:38px auto 0;max-width:320px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width.3s linear}
+/* ---------- announcement ---------- */
+.announce{padding:7dvh 0 0;text-align:center}
+.announce.stage{font-size:.75rem;letter-spacing:.35em;color:var(--gold2);margin-bottom:30px}
+.aline{
+font-size:1.7rem;line-height:1.5;margin:0 0 20px;opacity:0;transform:translateY(10px);
+transition:opacity.6s ease,transform.6s ease;word-break:break-all;font-weight:700;
+}
+.aline.show{opacity:1;transform:none}
+.aline.sport{font-size:1.05rem;letter-spacing:.28em;color:var(--muted);font-weight:600;margin-bottom:10px}
+.aline.team{font-size:2rem;color:var(--gold2)}
+.aline.name{font-size:2.3rem}
+.aline.small{font-size:1.25rem;color:#d8dcea;font-weight:600}
+.aline.pos{font-size:1.5rem;color:var(--gold2)}
+.aline.pos .pos-label{display:block;font-size:.8rem;letter-spacing:.3em;color:var(--muted);font-weight:600;margin-bottom:8px}
+/* 読み上げ中の行は淡く光らせ、声と画面を同期させる */
+.aline.speaking{text-shadow:0 0 22px rgba(243,217,123,.45)}
+.aline.name.speaking{text-shadow:0 0 30px rgba(243,217,123,.65)}
+/* ドラムロール中はステージ表記が緊張感を持って明滅する */
+.announce.tension .stage{animation:tension 0.45s ease-in-out infinite alternate}
+@keyframes tension{from{opacity:.55}to{opacity:1;text-shadow:0 0 16px rgba(243,217,123,.8)}}
+/* ---------- result（横長・白背景：本物のドラフト中継画面風パネル） ---------- */
+.result-card{
+position:relative;margin-top:14px;border:1px solid #d9dee9;border-top:6px solid var(--teamcolor,#0a1128);border-radius:10px;
+background:#ffffff;color:#0d1526;padding:0;text-align:left;overflow:hidden;
+box-shadow:0 12px 32px rgba(0,0,0,.4);
+}
+.rc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0a1128;color:#fff;padding:10px 16px}
+.rc-head .sport{font-size:.8rem;letter-spacing:.16em;color:var(--gold2);font-weight:700;margin:0}
+.rc-head .rc-app{font-size:.7rem;letter-spacing:.12em;color:#c7cede;white-space:nowrap;margin:0}
+.rc-main{display:flex;gap:16px;padding:18px 16px 4px;align-items:stretch}
+.rc-rankbox{flex:0 0 118px;background:#0a1128;color:#fff;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 6px;text-align:center}
+.rc-rankbox .rc-ranklabel{font-size:.68rem;letter-spacing:.28em;color:var(--gold2);margin:0}
+.rc-rankbox .rank{font-size:3.4rem;line-height:1.1;font-weight:800;margin:2px 0 0}
+.rc-rankbox .rank small{font-size:1.15rem;font-weight:700}
+.rc-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.result-card .teamname{font-size:1.45rem;font-weight:800;margin:0 0 4px;word-break:break-all;line-height:1.3;color:#0a1128}
+.result-card .pname{font-size:1.9rem;font-weight:800;margin:0 0 2px;word-break:break-all;line-height:1.25;color:#0a1128}
+.result-card .pmeta{color:#4a5872;font-size:.95rem;line-height:1.6;word-break:break-all;margin:0}
+.result-card .pmeta:empty{display:none}
+.result-card .posline{margin:10px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.result-card .poslabel{font-size:.68rem;letter-spacing:.18em;color:#fff;background:#31406e;border-radius:4px;padding:3px 8px;font-weight:700}
+.result-card .posname{font-size:1.25rem;font-weight:800;color:#8a6d14}
+.result-card .comment{margin:14px 0 0;font-size:.9rem;color:#33415e;line-height:1.7;background:#f2f4f9;border-top:1px solid #e2e7f0;padding:12px 16px}
+.result-card.first{border-color:var(--gold);border-top-color:var(--gold);box-shadow:0 0 44px rgba(201,162,39,.5)}
+.result-card.first .rc-rankbox{background:linear-gradient(180deg,#e7c65a,#b8912a);color:#191104}
+.result-card.first .rc-rankbox .rc-ranklabel{color:#5c4303}
+.result-card.first .pname{color:#8a6d14}
+@media (max-width:480px){
+.rc-rankbox{flex-basis:92px}
+.rc-rankbox .rank{font-size:2.6rem}
+.result-card .teamname{font-size:1.2rem}
+.result-card .pname{font-size:1.55rem}
+}
+.actions{margin-top:22px;display:grid;gap:10px}
+.abtn{
+width:100%;border-radius:10px;cursor:pointer;font-size:1rem;font-weight:700;padding:13px 12px;
+background:#16224a;color:var(--white);border:1px solid #2c3d70;
+}
+.abtn.gold{background:linear-gradient(180deg,#e7c65a,#b8912a);color:#191104;border:none}
+.abtn:active{transform:translateY(1px)}
+.shareopts{margin-top:16px;background:var(--card);border:1px solid #22305a;border-radius:10px;padding:12px 14px;text-align:left}
+.shareopts p{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
+.shareopts label{display:flex;align-items:center;gap:10px;font-size:.95rem;padding:8px 0;cursor:pointer;min-height:2.75rem}
+.shareopts input[type="checkbox"]{width:22px;height:22px;accent-color:var(--gold)}
+.toast{
+position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;
+background:#1c2a55;color:var(--white);border:1px solid var(--line);border-radius:999px;
+padding:10px 20px;font-size:.9rem;pointer-events:none;transition:.3s;z-index:50;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%)}
+/* ---------- history ---------- */
+.history-entry{margin-top:18px}
+.history-entry .abtn{background:transparent}
+.history-head{text-align:center;padding:10px 0 4px}
+.history-head h2{font-size:1.45rem;margin:0 0 6px;letter-spacing:.08em}
+.history-head p{color:var(--muted);font-size:.85rem;line-height:1.7;margin:0}
+.history-list{display:grid;gap:10px;margin-top:18px}
+.hist-item{
+width:100%;text-align:left;cursor:pointer;border:1px solid #2a3a66;border-radius:10px;
+background:#ffffff;color:#0d1526;padding:0;overflow:hidden;display:flex;align-items:stretch;gap:0;
+}
+.hist-item:active{transform:translateY(1px)}
+.hist-rank{
+flex:0 0 74px;background:#0a1128;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+padding:12px 4px;text-align:center;
+}
+.hist-rank small{font-size:.58rem;letter-spacing:.18em;color:var(--gold2);font-weight:700}
+.hist-rank strong{font-size:1.55rem;line-height:1.1;font-weight:800}
+.hist-rank strong span{font-size:.8rem;font-weight:700}
+.hist-item.first .hist-rank{background:linear-gradient(180deg,#e7c65a,#b8912a);color:#191104}
+.hist-item.first .hist-rank small{color:#5c4303}
+.hist-body{flex:1 1 auto;min-width:0;padding:10px 12px 11px}
+.hist-body .hist-team{font-size:.78rem;color:#4a5872;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-body .hist-name{font-size:1.12rem;font-weight:800;margin:2px 0 1px;word-break:break-all;line-height:1.3;color:#0a1128}
+.hist-body .hist-pos{font-size:.85rem;color:#8a6d14;font-weight:700;margin:0;word-break:break-all}
+.hist-body .hist-date{font-size:.72rem;color:#7a869e;margin:4px 0 0}
+.history-empty{color:var(--muted);text-align:center;padding:28px 0;font-size:.92rem;line-height:1.8}
+.btn-danger{background:#2a1620!important;border-color:#5a2b3a!important;color:#f0c4c4!important}
+.btn-danger.confirm{background:#6b1f2e!important;color:#fff!important;border-color:#8a2f42!important}
+/* ---------- 広告枠 ---------- */
+.adslot{
+margin-top:22px;border:1px dashed #2c3d70;border-radius:10px;background:rgba(14,23,48,.55);
+min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+padding:12px;text-align:center;overflow:hidden;
+}
+.adslot .adslot-tag{font-size:.62rem;letter-spacing:.3em;color:var(--muted);border:1px solid #2c3d70;border-radius:3px;padding:1px 8px 1px 11px}
+.adslot .adslot-body{font-size:.8rem;color:#66739a;margin:0}
+.adslot ins.adsbygoogle{display:block;width:100%}
+/* ---------- GitHub Pages 公開ガイド ---------- */
+.pubguide{margin-top:22px;border:1px solid #22305a;border-radius:10px;background:var(--card);text-align:left}
+.pubguide summary{cursor:pointer;padding:13px 16px;font-size:.92rem;font-weight:700;color:var(--gold2);min-height:2.75rem;display:flex;align-items:center}
+.pubguide .pub-body{padding:0 16px 14px;font-size:.85rem;color:#d8dcea;line-height:1.8}
+.pubguide ol{margin:6px 0 10px;padding-left:1.4em}
+.pubguide li{margin-bottom:8px}
+.pubguide code{background:#0b142e;border:1px solid #2a3a66;border-radius:4px;padding:1px 6px;font-size:.8rem;color:var(--gold2);word-break:break-all}
+.pubguide .pub-url{word-break:break-all;color:var(--gold2)}
+.pubguide p{margin:8px 0 0;color:var(--muted);font-size:.8rem}
+footer{margin-top:34px;text-align:center;font-size:.72rem;color:#66739a;line-height:1.8}
+@media (min-width:640px){.hero h1{font-size:3.2rem}.result-card.rank{font-size:5.6rem}}
+/* ---------- パソコン（広い画面）向けレイアウト ---------- */
+@media (hover:hover){
+.bigbtn:hover{filter:brightness(1.07)}
+.abtn:hover{border-color:var(--gold);background:#1b2a55}
+.abtn.gold:hover{background:linear-gradient(180deg,#e7c65a,#b8912a);filter:brightness(1.07)}
+.hist-item:hover{outline:2px solid var(--gold);outline-offset:-2px}
+.pubguide summary:hover{color:var(--gold)}
+}
+button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media (min-width:900px){
+.wrap{max-width:920px;padding:32px 32px 56px}
+.hero{padding:40px 0 14px}
+.hero h1{font-size:3.6rem}
+.hero .subtitle{font-size:1.5rem}
+.hero .catch{font-size:1.2rem}
+/* 入力フォームは2カラム（名前／読み仮名、所属先／読み仮名を横並びに） */
+#entryForm{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+#entryForm .err,#entryForm .bigbtn,#entryForm .hint{grid-column:1/-1}
+.bigbtn{font-size:1.25rem;padding:18px 12px}
+/* 発表画面は文字を大きく */
+.aline{font-size:2.1rem}
+.aline.team{font-size:2.5rem}
+.aline.name{font-size:3rem}
+.aline.pos{font-size:1.9rem}
+/* 結果画面：カードを広く、ボタンは2列に */
+.result-card .teamname{font-size:1.7rem}
+.result-card .pname{font-size:2.3rem}
+.rc-rankbox{flex-basis:150px}
+.rc-rankbox .rank{font-size:4.4rem}
+.actions{grid-template-columns:1fr 1fr}
+.actions .abtn:last-child{grid-column:1/-1}
+/* 履歴は2カラム */
+.history-list{grid-template-columns:1fr 1fr}
+.hall{padding-top:14dvh}
+}
+@media (prefers-reduced-motion:reduce){ *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- STEP1 入力 -->
+<section class="screen active" id="scr-input">
+<div class="hero">
+<p class="over serif">DRAFT NOMINATION</p>
+<h1 class="serif">運命のドラフト<span class="g">指名</span></h1>
+<p class="subtitle serif">7秒後に君の将来が決まる？</p>
+<hr class="goldrule" />
+<p class="catch">君は、どのスポーツの、どのチームから、<br />ドラフト何位で指名される？</p>
+<p class="sub">名前を入力するだけ。約7秒の静寂のあと、<br />会議場であなたの指名が発表されます。</p>
+</div>
+
+<form id="entryForm" novalidate>
+<div class="field">
+<label class="flabel" for="f-name">名前<span class="req">必須</span></label>
+<input type="text" id="f-name" placeholder="例：山田太郎" autocomplete="off" maxlength="40" />
+</div>
+<div class="field">
+<label class="flabel" for="f-name-reading">名前の読み仮名<span class="opt">任意</span></label>
+<input type="text" id="f-name-reading" placeholder="例：やまだたろう" autocomplete="off" maxlength="60" />
+<p class="hint">音声で正しく読み上げるために使います。ひらがな推奨です。</p>
+</div>
+<div class="field">
+<label class="flabel" for="f-affil">所属先<span class="opt">任意</span></label>
+<input type="text" id="f-affil" placeholder="例：大阪第一高校" autocomplete="off" maxlength="40" />
+<p class="hint">高校・大学・会社・クラブチームなど、自由に入力できます。</p>
+</div>
+<div class="field">
+<label class="flabel" for="f-affil-reading">所属先の読み仮名<span class="opt">任意</span></label>
+<input type="text" id="f-affil-reading" placeholder="例：おおさかだいいちこうこう" autocomplete="off" maxlength="60" />
+<p class="hint">所属先を音声で読み上げる際に使います。</p>
+</div>
+<p class="err" id="formErr">名前を入力してください。</p>
+<button type="submit" class="bigbtn">ドラフト指名を待つ</button>
+<p class="hint" style="text-align:center;margin-top:10px">同じ名前では、いつ挑戦しても同じ結果になります。<br />入力した内容はこの端末の中だけで使われ、外部に送信されることはありません。</p>
+</form>
+
+<div class="history-entry" id="historyEntryInput" hidden>
+<button class="abtn" id="btn-history-from-input" type="button">過去の履歴を見る（<span id="historyCountInput">0</span>件）</button>
+<p class="hint" style="text-align:center;margin-top:8px">履歴はこの端末の中だけに保存されます。</p>
+</div>
+
+<div class="adslot" data-ad-slot="input" aria-label="広告">
+<span class="adslot-tag">広告</span>
+<p class="adslot-body">広告スペース</p>
+</div>
+
+<p class="hint" style="text-align:center;margin-top:14px">パソコンでもスマホでも、ブラウザでそのまま遊べます（インストール不要）。パソコンでは入力後に Enter キーでも進めます。<br />スマホでは、ホーム画面に追加するとアプリのように起動できます。<br />iPhone：共有ボタン →「ホーム画面に追加」／ Android：メニュー →「アプリをインストール」</p>
+
+<p class="note">本アプリはエンターテインメントを目的とした非公式のゲームです。指名結果は実際の能力や評価とは一切関係ありません。登場するチームはすべて架空のものです。</p>
+
+<details class="pubguide">
+<summary>GitHub Pagesで公開する手順</summary>
+<div class="pub-body">
+<ol>
+<li>GitHubでリポジトリ <code>unmei-draft-shimei</code> を作成する（Public）。</li>
+<li>解凍したファイルをすべてアップロードする：<code>index.html</code>、<code>assets</code>フォルダ（アイコンと manifest.webmanifest）、<code>.nojekyll</code>、<code>README.md</code>。すべてリポジトリの直下に置く。</li>
+<li>リポジトリの <strong>Settings → Pages</strong> を開き、Build and deployment の Source で <strong>Deploy from a branch</strong> を選び、Branch は <code>main</code> / <code>/ (root)</code> にして Save。</li>
+<li>数分待つと公開URLが表示される：<span class="pub-url">https://flfuji2-web.github.io/unmei-draft-shimei/</span></li>
+<li>公開できたら、そのURLを Google AdSense に「サイト」として追加申請する（審査が通ったら、発行されたIDをこのページの広告設定に入れると広告枠に実広告が出ます）。Google Play へのアプリ化（TWA）も、この公開URLが土台になります。</li>
+</ol>
+<p>更新したいときは、GitHub上で index.html を差し替えるだけでOKです（数分で自動反映されます）。</p>
+</div>
+</details>
+</section>
+
+<!-- 履歴 -->
+<section class="screen" id="scr-history">
+<div class="history-head">
+<h2 class="serif">過去の履歴</h2>
+<p>この端末に保存された指名結果です。<br />最新の30件まで残ります。タップすると結果をもう一度見られます。</p>
+</div>
+<div class="history-list" id="historyList"></div>
+<p class="history-empty" id="historyEmpty" hidden>まだ履歴がありません。<br />指名を受けると、ここに結果が残ります。</p>
+<div class="actions">
+<button class="abtn btn-danger" id="btn-clear-history" type="button">履歴をすべて消す</button>
+<button class="abtn gold" id="btn-history-back" type="button">戻る</button>
+</div>
+</section>
+
+<!-- STEP2 待機演出 -->
+<section class="screen" id="scr-wait">
+<div class="hall">
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h2 class="serif">指名会議 進行中</h2>
+<p class="wstatus" id="waitStatus">会場が静まり返っています…</p>
+<p class="candidate">― 選択希望選手 ―</p>
+<p class="cname serif" id="waitName"></p>
+<div class="bar"><i id="waitBar"></i></div>
+</div>
+</section>
+
+<!-- STEP3 発表 -->
+<section class="screen" id="scr-announce">
+<div class="announce">
+<p class="stage serif">― 指名発表 ―</p>
+<div id="annLines"></div>
+</div>
+</section>
+
+<!-- STEP4/5 結果 -->
+<section class="screen" id="scr-result">
+<div class="result-card" id="resultCard">
+<div class="rc-head">
+<p class="sport" id="r-sport"></p>
+<p class="rc-app">運命のドラフト指名</p>
+</div>
+<div class="rc-main">
+<div class="rc-rankbox">
+<p class="rc-ranklabel">ドラフト</p>
+<p class="rank serif"><span id="r-rank"></span><small> 位</small></p>
+</div>
+<div class="rc-info">
+<p class="teamname serif" id="r-team"></p>
+<p class="pname serif" id="r-name"></p>
+<p class="pmeta" id="r-meta"></p>
+<p class="posline"><span class="poslabel">ポジション・職種</span><span class="posname" id="r-position"></span></p>
+</div>
+</div>
+<p class="comment" id="r-comment"></p>
+</div>
+
+<div class="actions">
+<button class="abtn" id="btn-replay" type="button">指名アナウンスをもう一度聞く</button>
+<button class="abtn gold" id="btn-share" type="button">結果を共有する</button>
+<button class="abtn" id="btn-save" type="button">結果画像を保存する</button>
+<button class="abtn" id="btn-history-from-result" type="button">過去の履歴を見る</button>
+<button class="abtn" id="btn-again" type="button">別の名前で挑戦する</button>
+</div>
+
+<div class="shareopts">
+<p>共有画像に含める項目（初期設定では含めません）</p>
+<label><input type="checkbox" id="opt-affil" /> 所属先を画像に入れる</label>
+</div>
+
+<div class="adslot" data-ad-slot="result" aria-label="広告">
+<span class="adslot-tag">広告</span>
+<p class="adslot-body">広告スペース</p>
+</div>
+</section>
+
+<footer>
+運命のドラフト指名<br />
+本アプリはエンターテインメントを目的とした非公式のゲームです。<br />指名結果は実際の能力や評価とは一切関係ありません。
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================================================================
+設定（CONFIG）— アプリ名・待機時間・順位などはここだけ変更すればOK
+================================================================ */
+var CONFIG = {
+appName: "運命のドラフト指名",
+catchCopy: "君はドラフト何位？",
+version: "5.0.0", // 結果生成ルールのバージョン（変更時は結果も変わります）
+waitMs: 7000, // 発表までの待機時間（ミリ秒）
+rankMax: 150, // 指名順位の上限
+domesticRatio: 0.7, // 国内リーグが選ばれる割合（残りが海外リーグ）
+// 順位はこの帯の中からだけ出ます（合計が100でなくても自動で正規化されます）
+rankBands: [
+{ min: 1, max: 1, weight: 10}, // 1位：10%
+{ min: 2, max: 10, weight: 35}, // 2〜10位：35%
+{ min: 30, max: 50, weight: 25}, // 30〜50位：25%
+{ min: 100, max: 150, weight: 30} // 100〜150位：30%
+],
+firstRareRatio: 0.85, // 1位指名のとき、レアなポジション・職種になる割合
+announcePauseMs: 1100, // 発表で項目ごとに空ける間（ミリ秒）
+speechRate: 0.92, // 読み上げ速度の基準（自然な話速に寄せる）。実際は行ごとに微調整します
+speechPitch: 1.0, // 声の高さの基準（端末本来の声の高さ。大きく下げると合成っぽく機械的に聞こえるため、ほぼ等倍にします）
+speechPauseMs: 450, // 読み上げ後の間の基準（ミリ秒）。行ごとに調整します
+drumrollMs: 1500, // 名前発表直前のドラムロールの長さ（ミリ秒）
+shareText: function(r){ return "" + r.name + "は " + r.sportName + "「" + r.teamName + "」からドラフト" + r.rank + "位指名！ ポジション・職種は「" + r.positionName + "」！ " + CONFIG.catchCopy;},
+// 広告（Google AdSense）— 審査通過後に発行されるIDをここへ入れると、
+// 入力画面・結果画面の広告枠に自動で広告が表示されます。
+// 未設定の間は「広告スペース」の枠だけが表示され、広告は出ません。
+adClient: "", // 例: "ca-pub-0000000000000000"
+adSlots: { input: "", result: "" } // 各枠の広告ユニットID（例: "1234567890"）
+};
+
+/* ================================================================
+チームデータ（DATA）— スポーツと架空チーム。追加・変更はここだけ
+color はチームカラー
+================================================================ */
+var SPORTS = [
+/* ===== 国内リーグ（全体の約7割） ===== */
+{ id:"npb", region:"domestic", name:"日本のプロ野球", teams:[
+{ name:"北海道ラベンダーフォックス", reading:"ほっかいどうラベンダーフォックス", color:"#8e7cc3"},
+{ name:"青森ねぶたウォリアーズ", reading:"あおもりねぶたウォリアーズ", color:"#e2483d"},
+{ name:"岩手わんこアイアンズ", reading:"いわてわんこアイアンズ", color:"#5d7fa8"},
+{ name:"宮城ずんだイーグルス", reading:"みやぎずんだイーグルス", color:"#7cb342"},
+{ name:"秋田なまはげオーガーズ", reading:"あきたなまはげオーガーズ", color:"#c0392b"},
+{ name:"山形さくらんぼチェリーズ", reading:"やまがたさくらんぼチェリーズ", color:"#e86a92"},
+{ name:"福島あかべこレッドブルズ", reading:"ふくしまあかべこレッドブルズ", color:"#d23b4e"},
+{ name:"茨城納豆パワーズ", reading:"いばらきなっとうパワーズ", color:"#c9a227"},
+{ name:"栃木いちごベリーズ", reading:"とちぎいちごベリーズ", color:"#ef5350"},
+{ name:"群馬だるまフォーチュンズ", reading:"ぐんまだるまフォーチュンズ", color:"#e07b2e"},
+{ name:"埼玉せんべいクランチャーズ", reading:"さいたませんべいクランチャーズ", color:"#a1887f"},
+{ name:"千葉ピーナッツモンスターズ", reading:"ちばピーナッツモンスターズ", color:"#d4a017"},
+{ name:"東京スカイツリータワーズ", reading:"とうきょうスカイツリータワーズ", color:"#2f6fd0"},
+{ name:"神奈川チャイナタウンドラゴンズ", reading:"かながわチャイナタウンドラゴンズ", color:"#c62828"},
+{ name:"新潟コシヒカリライスボウルズ", reading:"にいがたコシヒカリライスボウルズ", color:"#8bc34a"},
+{ name:"富山ホタルイカグローワーズ", reading:"とやまホタルイカグローワーズ", color:"#38b6d3"},
+{ name:"石川金箔ゴールドリーフス", reading:"いしかわきんぱくゴールドリーフス", color:"#f0b429"},
+{ name:"福井ダイナソーレックス", reading:"ふくいダイナソーレックス", color:"#4caf7d"},
+{ name:"山梨ぶどうヴァインヤーズ", reading:"やまなしぶどうヴァインヤーズ", color:"#7a5fd0"},
+{ name:"長野アルプスピークス", reading:"ながのアルプスピークス", color:"#5d8aa8"},
+{ name:"岐阜うかいコーモランツ", reading:"ぎふうかいコーモランツ", color:"#2ea8a0"},
+{ name:"静岡フジヤマティーガーズ", reading:"しずおかフジヤマティーガーズ", color:"#2e7d32"},
+{ name:"愛知しゃちほこゴールドンズ", reading:"あいちしゃちほこゴールドンズ", color:"#e0a92e"},
+{ name:"三重いせえびロブスターズ", reading:"みえいせえびロブスターズ", color:"#e2483d"},
+{ name:"滋賀びわこレイカーズ", reading:"しがびわこレイカーズ", color:"#2196a8"},
+{ name:"京都まいこエレガンツ", reading:"きょうとまいこエレガンツ", color:"#b565a7"},
+{ name:"大阪たこやきオクトパス", reading:"おおさかたこやきオクトパス", color:"#e07b2e"},
+{ name:"兵庫神戸ビーフブルズ", reading:"ひょうごこうべビーフブルズ", color:"#8e2f32"},
+{ name:"奈良しかディアーズ", reading:"ならしかディアーズ", color:"#8d6e63"},
+{ name:"和歌山みかんパンダーズ", reading:"わかやまみかんパンダーズ", color:"#f08c1a"},
+{ name:"鳥取砂丘キャメルズ", reading:"とっとりさきゅうキャメルズ", color:"#d9a441"},
+{ name:"島根出雲オロチドラゴンズ", reading:"しまねいずもオロチドラゴンズ", color:"#6a5acd"},
+{ name:"岡山ももたろうピーチヒーローズ", reading:"おかやまももたろうピーチヒーローズ", color:"#f49ac1"},
+{ name:"広島もみじレッドリーブス", reading:"ひろしまもみじレッドリーブス", color:"#d23b4e"},
+{ name:"山口ふぐブローフィッシュ", reading:"やまぐちふぐブローフィッシュ", color:"#7fb3c8"},
+{ name:"徳島あわおどりダンサーズ", reading:"とくしまあわおどりダンサーズ", color:"#3f7fbf"},
+{ name:"香川うどんヌードルズ", reading:"かがわうどんヌードルズ", color:"#e8e4da"},
+{ name:"愛媛みかんキャッツ", reading:"えひめみかんキャッツ", color:"#fb8c00"},
+{ name:"高知かつおボニートーズ", reading:"こうちかつおボニートーズ", color:"#546e7a"},
+{ name:"福岡めんたいこホークス", reading:"ふくおかめんたいこホークス", color:"#e91e63"},
+{ name:"佐賀バルーンスカイズ", reading:"さがバルーンスカイズ", color:"#42a5f5"},
+{ name:"長崎カステラハーバーライツ", reading:"ながさきカステラハーバーライツ", color:"#7e57c2"},
+{ name:"熊本ひのくにベアーズ", reading:"くまもとひのくにベアーズ", color:"#5d4037"},
+{ name:"大分おんせんスプリングス", reading:"おおいたおんせんスプリングス", color:"#26a69a"},
+{ name:"宮崎マンゴーサンズ", reading:"みやざきマンゴーサンズ", color:"#ffb300"},
+{ name:"鹿児島さくらじまボルケーノズ", reading:"かごしまさくらじまボルケーノズ", color:"#bf360c"},
+{ name:"沖縄シーサーガーディアンズ", reading:"おきなわシーサーガーディアンズ", color:"#00acc1"}
+]},
+{ id:"j1", region:"domestic", name:"サッカー J1リーグ", teams:[
+{ name:"東京アスレティックFC", reading:"とうきょうアスレティック・エフシー", color:"#2f6fd0"},
+{ name:"横浜ハーバーズFC", reading:"よこはまハーバーズ・エフシー", color:"#3aa7c9"},
+{ name:"名古屋コメッツFC", reading:"なごやコメッツ・エフシー", color:"#7a5fd0"},
+{ name:"京都ロイヤルズFC", reading:"きょうとロイヤルズ・エフシー", color:"#8e44ad"},
+{ name:"神戸オーシャンズFC", reading:"こうべオーシャンズ・エフシー", color:"#1f8a70"},
+{ name:"福岡アイランダーズFC", reading:"ふくおかアイランダーズ・エフシー", color:"#e07b2e"}
+]},
+{ id:"j2", region:"domestic", name:"サッカー J2リーグ", teams:[
+{ name:"札幌ノースFC", reading:"さっぽろノース・エフシー", color:"#8fc7e8"},
+{ name:"新潟ホワイツFC", reading:"にいがたホワイツ・エフシー", color:"#e8e4da"},
+{ name:"静岡サーフFC", reading:"しずおかサーフ・エフシー", color:"#e67e22"},
+{ name:"岡山フェニックスFC", reading:"おかやまフェニックス・エフシー", color:"#d23b4e"},
+{ name:"愛媛シーサイドFC", reading:"えひめシーサイド・エフシー", color:"#f0b429"},
+{ name:"熊本ボルケーノFC", reading:"くまもとボルケーノ・エフシー", color:"#c0392b"}
+]},
+{ id:"bleague", region:"domestic", name:"バスケットボール Bリーグ", teams:[
+{ name:"仙台エアーズ", reading:"せんだいエアーズ", color:"#38b6d3"},
+{ name:"盛岡ロッキーズ", reading:"もりおかロッキーズ", color:"#5d7fa8"},
+{ name:"富山サンダーバーズ", reading:"とやまサンダーバーズ", color:"#f0b429"},
+{ name:"東京リバーズ", reading:"とうきょうリバーズ", color:"#2f6fd0"},
+{ name:"近江レイクス", reading:"おうみレイクス", color:"#2ea8a0"},
+{ name:"佐世保シーホークス", reading:"させぼシーホークス", color:"#4caf7d"}
+]},
+{ id:"sumo", region:"domestic", name:"大相撲", teams:[
+{ name:"朝霧部屋", reading:"あさぎりべや", color:"#8e6b3a"},
+{ name:"雷山部屋", reading:"らいざんべや", color:"#5d7fa8"},
+{ name:"青海部屋", reading:"せいかいべや", color:"#2ea8a0"},
+{ name:"藤ヶ峰部屋", reading:"ふじがみねべや", color:"#8e44ad"},
+{ name:"白鷹部屋", reading:"はくたかべや", color:"#9aa5b1"},
+{ name:"金剛部屋", reading:"こんごうべや", color:"#c9a227"}
+]},
+/* ===== 海外リーグ（全体の約3割） ===== */
+{ id:"mlb", region:"overseas", name:"アメリカ・MLB", teams:[
+{ name:"ニューヨーク・イーグルス", reading:"ニューヨーク・イーグルス", color:"#3f7fbf"},
+{ name:"ロサンゼルス・スターズ", reading:"ロサンゼルス・スターズ", color:"#e0a92e"},
+{ name:"シカゴ・ファルコンズ", reading:"シカゴ・ファルコンズ", color:"#4caf7d"},
+{ name:"ボストン・ウルブズ", reading:"ボストン・ウルブズ", color:"#9aa5b1"},
+{ name:"ヒューストン・コメッツ", reading:"ヒューストン・コメッツ", color:"#e07b2e"},
+{ name:"シアトル・ウェーブス", reading:"シアトル・ウェーブス", color:"#2ea8a0"}
+]},
+{ id:"nba", region:"overseas", name:"アメリカ・NBA", teams:[
+{ name:"ニューヨーク・ナイツ", reading:"ニューヨーク・ナイツ", color:"#e07b2e"},
+{ name:"ロサンゼルス・サンセッツ", reading:"ロサンゼルス・サンセッツ", color:"#e86a92"},
+{ name:"ボストン・セイルズ", reading:"ボストン・セイルズ", color:"#4caf7d"},
+{ name:"ダラス・コヨーテス", reading:"ダラス・コヨーテス", color:"#c9a227"},
+{ name:"マイアミ・コーラルズ", reading:"マイアミ・コーラルズ", color:"#e2483d"},
+{ name:"デンバー・ピークス", reading:"デンバー・ピークス", color:"#5d7fa8"}
+]},
+{ id:"epl", region:"overseas", name:"イングランド・プレミアリーグ", teams:[
+{ name:"ロンドン・ロイヤルズ", reading:"ロンドン・ロイヤルズ", color:"#c0392b"},
+{ name:"マンチェスター・ノーザン", reading:"マンチェスター・ノーザン", color:"#3aa7c9"},
+{ name:"リヴァプール・ハーバーズ", reading:"リヴァプール・ハーバーズ", color:"#d23b4e"},
+{ name:"バーミンガム・スチール", reading:"バーミンガム・スチール", color:"#9aa5b1"}
+]},
+{ id:"seriea", region:"overseas", name:"イタリア・セリエA", teams:[
+{ name:"ミラノ・ロッソ", reading:"ミラノ・ロッソ", color:"#c0392b"},
+{ name:"ローマ・レギオン", reading:"ローマ・レギオン", color:"#e0a92e"},
+{ name:"ナポリ・マリーナ", reading:"ナポリ・マリーナ", color:"#3aa7c9"},
+{ name:"トリノ・アルピーノ", reading:"トリノ・アルピーノ", color:"#7a4a2b"}
+]},
+{ id:"laliga", region:"overseas", name:"スペイン・ラ・リーガ", teams:[
+{ name:"マドリード・ロイヤル", reading:"マドリード・ロイヤル", color:"#e8e4da"},
+{ name:"バルセロナ・コスタ", reading:"バルセロナ・コスタ", color:"#a50044"},
+{ name:"セビージャ・ソル", reading:"セビージャ・ソル", color:"#e07b2e"},
+{ name:"バレンシア・オレンジ", reading:"バレンシア・オレンジ", color:"#f0b429"}
+]},
+{ id:"bundes", region:"overseas", name:"ドイツ・ブンデスリーガ", teams:[
+{ name:"ミュンヘン・アルペン", reading:"ミュンヘン・アルペン", color:"#d23b4e"},
+{ name:"ドルトムント・シュタール", reading:"ドルトムント・シュタール", color:"#f0b429"},
+{ name:"ハンブルク・ハーフェン", reading:"ハンブルク・ハーフェン", color:"#2f6fd0"},
+{ name:"ベルリン・シュプレー", reading:"ベルリン・シュプレー", color:"#4caf7d"}
+]},
+{ id:"ligue1", region:"overseas", name:"フランス・リーグ・アン", teams:[
+{ name:"パリ・ルミエール", reading:"パリ・ルミエール", color:"#2f3a8f"},
+{ name:"マルセイユ・マリン", reading:"マルセイユ・マリン", color:"#3aa7c9"},
+{ name:"リヨン・フルーヴ", reading:"リヨン・フルーヴ", color:"#7a5fd0"},
+{ name:"ニース・アジュール", reading:"ニース・アジュール", color:"#38b6d3"}
+]},
+{ id:"brasil", region:"overseas", name:"ブラジル全国選手権", teams:[
+{ name:"サンパウロ・サンバ", reading:"サンパウロ・サンバ", color:"#f0b429"},
+{ name:"リオ・コパカバーナ", reading:"リオ・コパカバーナ", color:"#4caf7d"},
+{ name:"ポルトアレグレ・ガウーショ", reading:"ポルトアレグレ・ガウーショ", color:"#3f7fbf"},
+{ name:"ベロオリゾンテ・ミナス", reading:"ベロオリゾンテ・ミナス", color:"#e2483d"}
+]}
+];
+
+/* ================================================================
+ポジション・職種データ（スポーツ別）— name=表示名 weight=出やすさ
+普通のポジション名ではなく、「守備の要」「レーザービーム」のような
+見た瞬間にイメージできる呼び名（下記の二つ名リスト）と、
+出たら嬉しい職種・思わず笑う裏方職種（下記の職種リスト）を合わせています。
+分かりにくい専門職は入れていません。
+================================================================ */
+var POS_BASEBALL = [
+{ name:"守備の要", reading:"しゅびのかなめ", weight:10},
+{ name:"レーザービーム", reading:"れーざーびーむ", weight:10},
+{ name:"鉄壁の三遊間", reading:"てっぺきのさんゆうかん", weight:9},
+{ name:"扇の要", reading:"おうぎのかなめ", weight:9},
+{ name:"豪速球エース", reading:"ごうそっきゅうえーす", weight:8},
+{ name:"不動の4番", reading:"ふどうのよんばん", weight:8},
+{ name:"代打の神様", reading:"だいだのかみさま", weight:7},
+{ name:"満塁男", reading:"まんるいおとこ", weight:9},
+{ name:"韋駄天ランナー", reading:"いだてんらんなー", weight:9},
+{ name:"鉄腕クローザー", reading:"てつわんくろーざー", weight:8},
+{ name:"バント職人", reading:"ばんとしょくにん", weight:9},
+{ name:"逆転サヨナラ男", reading:"ぎゃくてんさよならおとこ", weight:8},
+{ name:"ムードメーカー", reading:"むーどめーかー", weight:10},
+{ name:"神キャッチの名手", reading:"かみきゃっちのめいしゅ", weight:9}
+];
+var POS_BASEBALL_US = [
+{ name:"レーザービーム", reading:"れーざーびーむ", weight:10},
+{ name:"守備の要", reading:"しゅびのかなめ", weight:10},
+{ name:"鉄壁の三遊間", reading:"てっぺきのさんゆうかん", weight:9},
+{ name:"豪腕エース", reading:"ごうわんえーす", weight:8},
+{ name:"夢の二刀流", reading:"ゆめのにとうりゅう", weight:6},
+{ name:"ホームランキング", reading:"ほーむらんきんぐ", weight:7},
+{ name:"不動の4番", reading:"ふどうのよんばん", weight:8},
+{ name:"代打の神様", reading:"だいだのかみさま", weight:7},
+{ name:"満塁男", reading:"まんるいおとこ", weight:9},
+{ name:"神速スチール王", reading:"しんそくすちーるおう", weight:8},
+{ name:"鉄腕クローザー", reading:"てつわんくろーざー", weight:8},
+{ name:"バント職人", reading:"ばんとしょくにん", weight:9},
+{ name:"サヨナラ男", reading:"さよならおとこ", weight:8},
+{ name:"ムードメーカー", reading:"むーどめーかー", weight:10}
+];
+var POS_SOCCER = [
+{ name:"無失点キーパー", reading:"むしってんきーぱー", weight:9},
+{ name:"点取り屋", reading:"てんとりや", weight:9},
+{ name:"キラーパスの魔術師", reading:"きらーぱすのまじゅつし", weight:8},
+{ name:"鉄壁ディフェンス", reading:"てっぺきでぃふぇんす", weight:10},
+{ name:"ドリブルの魔術師", reading:"どりぶるのまじゅつし", weight:7},
+{ name:"司令塔", reading:"しれいとう", weight:10},
+{ name:"スピードスター", reading:"すぴーどすたー", weight:10},
+{ name:"ヘディング王", reading:"へでぃんぐおう", weight:8},
+{ name:"フリーキックの名手", reading:"ふりーきっくのめいしゅ", weight:8},
+{ name:"左足の魔法使い", reading:"ひだりあしのまほうつかい", weight:7},
+{ name:"ハットトリック男", reading:"はっととりっくおとこ", weight:7},
+{ name:"スーパーサブ", reading:"すーぱーさぶ", weight:9},
+{ name:"守備の要", reading:"しゅびのかなめ", weight:10},
+{ name:"ミドルシュートの達人", reading:"みどるしゅーとのたつじん", weight:8}
+];
+var POS_BASKET = [
+{ name:"3ポイント職人", reading:"すりーぽいんとしょくにん", weight:10},
+{ name:"キラーパスの魔術師", reading:"きらーぱすのまじゅつし", weight:8},
+{ name:"ゴール下の王様", reading:"ごーるしたのおうさま", weight:9},
+{ name:"リバウンド王", reading:"りばうんどおう", weight:8},
+{ name:"ドリブルの達人", reading:"どりぶるのたつじん", weight:10},
+{ name:"空飛ぶダンカー", reading:"そらとぶだんかー", weight:7},
+{ name:"ディフェンスの鬼", reading:"でぃふぇんすのおに", weight:9},
+{ name:"クラッチシューター", reading:"くらっちしゅーたー", weight:8},
+{ name:"司令塔", reading:"しれいとう", weight:10},
+{ name:"スピードスター", reading:"すぴーどすたー", weight:10},
+{ name:"ブロック職人", reading:"ぶろっくしょくにん", weight:9},
+{ name:"神業レイアップ", reading:"かみわざれいあっぷ", weight:8},
+{ name:"フリースローの達人", reading:"ふりーすろーのたつじん", weight:9},
+{ name:"ムードメーカー", reading:"むーどめーかー", weight:9}
+];
+var POS_BASKET_US = [
+{ name:"3ポイント職人", reading:"すりーぽいんとしょくにん", weight:10},
+{ name:"キラーパスの魔術師", reading:"きらーぱすのまじゅつし", weight:8},
+{ name:"ゴール下の王様", reading:"ごーるしたのおうさま", weight:9},
+{ name:"リバウンド王", reading:"りばうんどおう", weight:8},
+{ name:"ドリブルの達人", reading:"どりぶるのたつじん", weight:10},
+{ name:"空飛ぶダンカー", reading:"そらとぶだんかー", weight:7},
+{ name:"ディフェンスの鬼", reading:"でぃふぇんすのおに", weight:9},
+{ name:"クラッチシューター", reading:"くらっちしゅーたー", weight:8},
+{ name:"司令塔", reading:"しれいとう", weight:9},
+{ name:"スピードスター", reading:"すぴーどすたー", weight:10},
+{ name:"ダンク王", reading:"だんくおう", weight:7},
+{ name:"神業レイアップ", reading:"かみわざれいあっぷ", weight:8},
+{ name:"ブロック職人", reading:"ぶろっくしょくにん", weight:9},
+{ name:"ムードメーカー", reading:"むーどめーかー", weight:9}
+];
+var POS_SUMO = [
+{ name:"技のデパート", reading:"わざのでぱーと", weight:9},
+{ name:"金星ハンター", reading:"きんぼしはんたー", weight:8},
+{ name:"土俵の主役", reading:"どひょうのしゅやく", weight:10},
+{ name:"押し相撲の達人", reading:"おしずもうのたつじん", weight:10},
+{ name:"小さな巨人", reading:"ちいさなきょじん", weight:9},
+{ name:"不屈の粘り腰", reading:"ふくつのねばりごし", weight:10},
+{ name:"土俵際の魔術師", reading:"どひょうぎわのまじゅつし", weight:8},
+{ name:"横綱級の貫禄", reading:"よこづなきゅうのかんろく", weight:7},
+{ name:"猛烈つっぱり", reading:"もうれつつっぱり", weight:9},
+{ name:"寄り切りの達人", reading:"よりきりのたつじん", weight:9},
+{ name:"大金星メーカー", reading:"だいきんぼしめーかー", weight:7},
+{ name:"怪力無双", reading:"かいりきむそう", weight:8}
+];
+/* ================================================================
+職種データ（スタッフ・裏方）— 出たら何となく嬉しい職種と、
+思わず「なんだこれ？」となる職種を集めました（新規だけで100種類以上）。
+分かりにくい専門職は入れず、見た瞬間に分かるものだけにしています。
+weight は二つ名より少し低めで、全体の半分強が職種になる配分です。
+================================================================ */
+/* 全スポーツ共通の職種 */
+var STAFF_COMMON = [
+{ name:"監督", reading:"かんとく", weight:3},
+{ name:"ヘッドコーチ", reading:"へっどこーち", weight:3},
+{ name:"スカウト", reading:"すかうと", weight:3},
+{ name:"スカウト部長", reading:"すかうとぶちょう", weight:2},
+{ name:"GM", reading:"じーえむ", weight:2},
+{ name:"チームオーナー", reading:"ちーむおーなー", weight:2},
+{ name:"広報", reading:"こうほう", weight:3},
+{ name:"広報部長", reading:"こうほうぶちょう", weight:2},
+{ name:"通訳", reading:"つうやく", weight:3},
+{ name:"通訳リーダー", reading:"つうやくりーだー", weight:2},
+{ name:"応援団長", reading:"おうえんだんちょう", weight:3},
+{ name:"名物リポーター", reading:"めいぶつりぽーたー", weight:3},
+{ name:"実況アナウンサー", reading:"じっきょうあなうんさー", weight:3},
+{ name:"名物解説者", reading:"めいぶつかいせつしゃ", weight:3},
+{ name:"チームマスコット", reading:"ちーむますこっと", weight:3},
+{ name:"チアガール", reading:"ちあがーる", weight:3},
+{ name:"チアリーダー", reading:"ちありーだー", weight:3},
+{ name:"トレーナー", reading:"とれーなー", weight:3},
+{ name:"チーフトレーナー", reading:"ちーふとれーなー", weight:2},
+{ name:"栄養士", reading:"えいようし", weight:3},
+{ name:"専属シェフ", reading:"せんぞくしぇふ", weight:3},
+{ name:"メンタルコーチ", reading:"めんたるこーち", weight:3},
+{ name:"データアナリスト", reading:"でーたあなりすと", weight:3},
+{ name:"SNS担当", reading:"えすえぬえすたんとう", weight:3},
+{ name:"公式カメラマン", reading:"こうしきかめらまん", weight:3},
+{ name:"動画編集者", reading:"どうがへんしゅうしゃ", weight:2},
+{ name:"グッズ企画担当", reading:"ぐっずきかくたんとう", weight:3},
+{ name:"ファンクラブ担当", reading:"ふぁんくらぶたんとう", weight:2},
+{ name:"寮長", reading:"りょうちょう", weight:3},
+{ name:"寮母", reading:"りょうぼ", weight:2},
+{ name:"バス運転手", reading:"ばすうんてんしゅ", weight:2},
+{ name:"用具係", reading:"ようぐがかり", weight:3},
+{ name:"遠征手配担当", reading:"えんせいてはいたんとう", weight:2},
+{ name:"ドクター", reading:"どくたー", weight:2},
+{ name:"理学療法士", reading:"りがくりょうほうし", weight:2},
+{ name:"勝利の女神", reading:"しょうりのめがみ", weight:2}
+];
+/* 野球の職種 */
+var STAFF_BASEBALL = [
+{ name:"バッティングピッチャー", reading:"ばってぃんぐぴっちゃー", weight:3},
+{ name:"ノッカー", reading:"のっかー", weight:3},
+{ name:"ブルペン捕手", reading:"ぶるぺんほしゅ", weight:3},
+{ name:"一軍監督", reading:"いちぐんかんとく", weight:2},
+{ name:"二軍監督", reading:"にぐんかんとく", weight:3},
+{ name:"三軍監督", reading:"さんぐんかんとく", weight:2},
+{ name:"投手コーチ", reading:"とうしゅこーち", weight:3},
+{ name:"打撃コーチ", reading:"だげきこーち", weight:3},
+{ name:"守備コーチ", reading:"しゅびこーち", weight:3},
+{ name:"走塁コーチ", reading:"そうるいこーち", weight:2},
+{ name:"編成部長", reading:"へんせいぶちょう", weight:2},
+{ name:"球団マスコット", reading:"きゅうだんますこっと", weight:3},
+{ name:"マスコットの中の人", reading:"ますこっとのなかのひと", weight:2},
+{ name:"ウグイス嬢", reading:"うぐいすじょう", weight:3},
+{ name:"場内アナウンサー", reading:"じょうないあなうんさー", weight:3},
+{ name:"始球式コーディネーター", reading:"しきゅうしきこーでぃねーたー", weight:2},
+{ name:"バットボーイ", reading:"ばっとぼーい", weight:3},
+{ name:"ボールボーイ", reading:"ぼーるぼーい", weight:3},
+{ name:"グラウンドキーパー", reading:"ぐらうんどきーぱー", weight:3},
+{ name:"スコアラー", reading:"すこあらー", weight:2},
+{ name:"売り子リーダー", reading:"うりこりーだー", weight:2},
+{ name:"ビール売り子", reading:"びーるうりこ", weight:2},
+{ name:"スタジアムDJ", reading:"すたじあむでぃーじぇー", weight:3},
+{ name:"応援歌担当", reading:"おうえんかたんとう", weight:2},
+{ name:"太鼓担当", reading:"たいこたんとう", weight:2},
+{ name:"トランペット担当", reading:"とらんぺっとたんとう", weight:2},
+{ name:"ジェット風船担当", reading:"じぇっとふうせんたんとう", weight:2},
+{ name:"ヒーローインタビュー担当", reading:"ひーろーいんたびゅーたんとう", weight:2},
+{ name:"選手寮の料理長", reading:"せんしゅりょうのりょうりちょう", weight:2}
+];
+/* アメリカ野球の追加職種 */
+var STAFF_BASEBALL_US = [
+{ name:"二刀流通訳", reading:"にとうりゅうつうやく", weight:2},
+{ name:"専属通訳", reading:"せんぞくつうやく", weight:2},
+{ name:"クラブハウス担当", reading:"くらぶはうすたんとう", weight:2}
+];
+/* サッカーの職種 */
+var STAFF_SOCCER = [
+{ name:"GKコーチ", reading:"ごーるきーぱーこーち", weight:3},
+{ name:"フィジカルコーチ", reading:"ふぃじかるこーち", weight:3},
+{ name:"セットプレーコーチ", reading:"せっとぷれーこーち", weight:2},
+{ name:"テクニカルダイレクター", reading:"てくにかるでぃれくたー", weight:2},
+{ name:"サポーターリーダー", reading:"さぽーたーりーだー", weight:3},
+{ name:"コールリーダー", reading:"こーるりーだー", weight:3},
+{ name:"チャントリーダー", reading:"ちゃんとりーだー", weight:2},
+{ name:"ビッグフラッグ担当", reading:"びっぐふらっぐたんとう", weight:2},
+{ name:"応援演出担当", reading:"おうえんえんしゅつたんとう", weight:2},
+{ name:"スタジアムDJ", reading:"すたじあむでぃーじぇー", weight:3},
+{ name:"グラウンドキーパー", reading:"ぐらうんどきーぱー", weight:3},
+{ name:"ピッチキーパー", reading:"ぴっちきーぱー", weight:2},
+{ name:"ボールパーソン", reading:"ぼーるぱーそん", weight:3},
+{ name:"担架チームリーダー", reading:"たんかちーむりーだー", weight:2},
+{ name:"クラブハウス担当", reading:"くらぶはうすたんとう", weight:2},
+{ name:"マスコットの中の人", reading:"ますこっとのなかのひと", weight:2},
+{ name:"ドローン撮影担当", reading:"どろーんさつえいたんとう", weight:2},
+{ name:"VARルーム担当", reading:"ぶいえーあーるるーむたんとう", weight:2},
+{ name:"得点板担当", reading:"とくてんばんたんとう", weight:2}
+];
+/* バスケットボールの職種 */
+var STAFF_BASKET = [
+{ name:"アシスタントコーチ", reading:"あしすたんとこーち", weight:3},
+{ name:"シューティングコーチ", reading:"しゅーてぃんぐこーち", weight:2},
+{ name:"ダンスチームキャプテン", reading:"だんすちーむきゃぷてん", weight:3},
+{ name:"チアディレクター", reading:"ちあでぃれくたー", weight:2},
+{ name:"コートキーパー", reading:"こーときーぱー", weight:3},
+{ name:"モップ担当", reading:"もっぷたんとう", weight:3},
+{ name:"モップリーダー", reading:"もっぷりーだー", weight:2},
+{ name:"スコアラー", reading:"すこあらー", weight:2},
+{ name:"タイムキーパー", reading:"たいむきーぱー", weight:2},
+{ name:"アリーナDJ", reading:"ありーなでぃーじぇー", weight:3},
+{ name:"アリーナMC", reading:"ありーなえむしー", weight:3},
+{ name:"ハーフタイムショー担当", reading:"はーふたいむしょーたんとう", weight:2},
+{ name:"マスコットの中の人", reading:"ますこっとのなかのひと", weight:2},
+{ name:"ベンチサポートリーダー", reading:"べんちさぽーとりーだー", weight:2},
+{ name:"シューズ担当", reading:"しゅーずたんとう", weight:2},
+{ name:"ドリンク担当", reading:"どりんくたんとう", weight:2},
+{ name:"タオル担当", reading:"たおるたんとう", weight:2}
+];
+/* 大相撲の職種 */
+var STAFF_SUMO = [
+{ name:"親方", reading:"おやかた", weight:3},
+{ name:"女将さん", reading:"おかみさん", weight:3},
+{ name:"行司", reading:"ぎょうじ", weight:3},
+{ name:"呼出", reading:"よびだし", weight:3},
+{ name:"床山", reading:"とこやま", weight:2},
+{ name:"付け人リーダー", reading:"つけびとりーだー", weight:2},
+{ name:"ちゃんこ番", reading:"ちゃんこばん", weight:3},
+{ name:"ちゃんこ長", reading:"ちゃんこちょう", weight:2},
+{ name:"土俵作り担当", reading:"どひょうづくりたんとう", weight:2},
+{ name:"懸賞旗担当", reading:"けんしょうばたたんとう", weight:2},
+{ name:"太鼓担当", reading:"たいこたんとう", weight:2},
+{ name:"掃除リーダー", reading:"そうじりーだー", weight:2},
+{ name:"力水担当", reading:"ちからみずたんとう", weight:2},
+{ name:"まわし担当", reading:"まわしたんとう", weight:2},
+{ name:"取組表担当", reading:"とりくみひょうたんとう", weight:2},
+{ name:"土俵入り演出担当", reading:"どひょういりえんしゅつたんとう", weight:2}
+];
+/* 二つ名リストに職種リストを合体させる */
+POS_BASEBALL = POS_BASEBALL.concat(STAFF_COMMON, STAFF_BASEBALL);
+POS_BASEBALL_US = POS_BASEBALL_US.concat(STAFF_COMMON, STAFF_BASEBALL, STAFF_BASEBALL_US);
+POS_SOCCER = POS_SOCCER.concat(STAFF_COMMON, STAFF_SOCCER);
+POS_BASKET = POS_BASKET.concat(STAFF_COMMON, STAFF_BASKET);
+POS_BASKET_US = POS_BASKET_US.concat(STAFF_COMMON, STAFF_BASKET);
+POS_SUMO = POS_SUMO.concat(STAFF_COMMON, STAFF_SUMO);
+
+var POSMAP = {
+npb: POS_BASEBALL, mlb: POS_BASEBALL_US,
+j1: POS_SOCCER, j2: POS_SOCCER, epl: POS_SOCCER, seriea: POS_SOCCER,
+laliga: POS_SOCCER, bundes: POS_SOCCER, ligue1: POS_SOCCER, brasil: POS_SOCCER,
+bleague: POS_BASKET, nba: POS_BASKET_US, sumo: POS_SUMO
+};
+SPORTS.forEach(function(s){ s.positions = POSMAP[s.id] || POS_BASEBALL; });
+
+/* ================================================================
+結果生成：名前のハッシュから決定的に決定（同じ名前＝同じ結果）
+================================================================ */
+function normalizeName(s){
+// 全角→半角寄せ＋すべての空白（全角/半角/タブ等）を除去して表記ゆれを吸収
+return (s || "").normalize("NFKC").replace(/[\s　]+/g, "").toLowerCase();
+}
+function hash53(str, seed){
+var h1 = 0xdeadbeef ^ (seed|0), h2 = 0x41c6ce57 ^ (seed|0);
+for (var i = 0; i < str.length; i++){
+var ch = str.charCodeAt(i);
+h1 = Math.imul(h1 ^ ch, 2654435761);
+h2 = Math.imul(h2 ^ ch, 1597334677);
+}
+h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+return (h1 ^ h2) >>> 0; // 32bitに収める（大きな数値を % すると偏りが出るため。h1/h2双方の影響を含む）
+}
+function pickRank(r01){
+var total = 0, i, b;
+for (i = 0; i < CONFIG.rankBands.length; i++) total += CONFIG.rankBands[i].weight;
+var x = r01 * total;
+for (i = 0; i < CONFIG.rankBands.length; i++){
+b = CONFIG.rankBands[i];
+if (x < b.weight){
+var span = Math.min(b.max, CONFIG.rankMax) - b.min + 1;
+var within = span > 1? (x / b.weight): 0;
+return b.min + Math.floor(within * span);
+}
+x -= b.weight;
+}
+return CONFIG.rankBands[CONFIG.rankBands.length - 1].max;
+}
+function pickPosition(positions, r01){
+var total = 0, i;
+for (i = 0; i < positions.length; i++) total += positions[i].weight;
+var x = r01 * total;
+for (i = 0; i < positions.length; i++){
+if (x < positions[i].weight) return positions[i];
+x -= positions[i].weight;
+}
+return positions[positions.length - 1];
+}
+/* レアなポジション・職種か（ひときわ華のある称号。1位指名のときに出やすくしています） */
+var RARE_POSITION_NAMES = ["豪速球エース","不動の4番","代打の神様","逆転サヨナラ男","豪腕エース","夢の二刀流","ホームランキング","神速スチール王","ドリブルの魔術師","左足の魔法使い","ハットトリック男","ヘディング王","空飛ぶダンカー","クラッチシューター","リバウンド王","ダンク王","技のデパート","土俵際の魔術師","横綱級の貫禄","大金星メーカー","怪力無双","監督","一軍監督","GM","チームオーナー","スカウト部長","広報部長","親方","バッティングピッチャー","ノッカー","球団マスコット","マスコットの中の人","チアガール","応援団長","名物リポーター","ウグイス嬢","ビール売り子","売り子リーダー","寮母","ジェット風船担当","二刀流通訳","勝利の女神","モップ担当","ちゃんこ番","力水担当","ドリンク担当","タオル担当","VARルーム担当","担架チームリーダー"];
+function isRarePosition(pos, positions){
+return RARE_POSITION_NAMES.indexOf(pos.name) >= 0;
+}
+function pickRarePosition(positions, r01){
+var rares = positions.filter(function(p){ return isRarePosition(p, positions);});
+if (!rares.length) return null;
+var total = 0, i;
+for (i = 0; i < rares.length; i++) total += rares[i].weight;
+var x = r01 * total;
+for (i = 0; i < rares.length; i++){
+if (x < rares[i].weight) return rares[i];
+x -= rares[i].weight;
+}
+return rares[rares.length - 1];
+}
+function decideResult(rawName){
+var key = CONFIG.version + "|" + normalizeName(rawName);
+// 国内リーグ約7割／海外リーグ約3割でプールを選ぶ
+var wantDomestic = (hash53(key, 7) % 10000) / 10000 < CONFIG.domesticRatio;
+var pool = SPORTS.filter(function(s){ return (s.region === "domestic") === wantDomestic;});
+var sport = pool[hash53(key, 11) % pool.length];
+var team = sport.teams[hash53(key, 23) % sport.teams.length];
+var rank = pickRank((hash53(key, 37) % 100000) / 100000);
+var pos = pickPosition(sport.positions, (hash53(key, 53) % 100000) / 100000);
+// 1位指名のときは、レアなポジション・職種との組み合わせが多く出るように寄せる
+if (rank === 1 && (hash53(key, 71) % 100000) / 100000 < CONFIG.firstRareRatio){
+var rarePos = pickRarePosition(sport.positions, (hash53(key, 67) % 100000) / 100000);
+if (rarePos) pos = rarePos;
+}
+return { sportName: sport.name, teamName: team.name, teamReading: team.reading, teamColor: team.color, rank: rank, positionName: pos.name, positionReading: pos.reading, positionRare: isRarePosition(pos, sport.positions)};
+}
+function rankComment(r){
+if (r.rank === 1 && r.positionRare) return "ドラフト1位に「" + r.positionName + "」！ ふさわしいにもほどがある、文句なしの指名です。";
+if (r.rank === 1) return "まさかのドラフト1位指名！ 会場中がどよめきました。";
+if (r.rank <= 10) return "文句なしの上位指名。期待の大きさが伝わってきます。";
+if (r.rank <= 50) return "堅実な指名。ここからが本当の勝負です。";
+if (r.rank <= 130) return "100位台での指名。下位からの下克上、ドラマはここから始まります。";
+return "終盤まで名前が残る粘り強さ。こういう選手が後で大化けします。";
+}
+
+/* ================================================================
+画面制御・状態
+================================================================ */
+var $ = function(id){ return document.getElementById(id);};
+var state = { player:null, result:null, seq:0, audioCtx:null, viewingHistory:false, historyFrom:"input"};
+
+/* ================================================================
+過去の履歴（この端末の中だけに保存）
+localStorage に最新30件まで保存します。サーバーには送信しません。
+同じ名前は常に同じ結果になる仕様のため、直近とまったく同じ結果は
+重複させず、日時だけを更新します。
+================================================================ */
+var HISTORY_KEY = "unmei-draft-history-v1";
+var HISTORY_MAX = 30;
+function loadHistory(){
+try{
+var raw = localStorage.getItem(HISTORY_KEY);
+if (!raw) return [];
+var arr = JSON.parse(raw);
+return Array.isArray(arr) ? arr : [];
+}catch(e){ return [];}
+}
+function persistHistory(arr){
+try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(arr));}catch(e){ /* 保存できない環境でもゲームは続行 */}
+}
+function addToHistory(){
+if (!state.player || !state.result) return;
+var p = state.player, r = state.result;
+var list = loadHistory();
+if (list.length && list[0].name === p.name && list[0].teamName === r.teamName && list[0].rank === r.rank && list[0].positionName === r.positionName){
+list[0].ts = Date.now();
+persistHistory(list);
+refreshHistoryUI();
+return;
+}
+list.unshift({
+name: p.name, nameReading: p.nameReading || "", affil: p.affil || "", affilReading: p.affilReading || "",
+sportName: r.sportName, teamName: r.teamName, teamReading: r.teamReading || "", teamColor: r.teamColor || "",
+rank: r.rank, positionName: r.positionName, positionReading: r.positionReading || "", ts: Date.now()
+});
+if (list.length > HISTORY_MAX) list = list.slice(0, HISTORY_MAX);
+persistHistory(list);
+refreshHistoryUI();
+}
+function formatHistoryDate(ts){
+var d = new Date(ts);
+if (isNaN(d.getTime())) return "";
+function pad(n){ return (n < 10 ? "0" : "") + n;}
+return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function refreshHistoryUI(){
+var list = loadHistory();
+var entry = $("historyEntryInput");
+if (entry){
+entry.hidden = list.length === 0;
+var cnt = $("historyCountInput");
+if (cnt) cnt.textContent = list.length;
+}
+}
+function renderHistory(){
+var list = loadHistory();
+var box = $("historyList");
+var empty = $("historyEmpty");
+var clearBtn = $("btn-clear-history");
+box.innerHTML = "";
+empty.hidden = list.length !== 0;
+if (clearBtn) clearBtn.style.display = list.length ? "" : "none";
+list.forEach(function(item, idx){
+var btn = document.createElement("button");
+btn.type = "button";
+btn.className = "hist-item" + (item.rank === 1 ? " first" : "");
+var rankBox = document.createElement("span");
+rankBox.className = "hist-rank";
+var small = document.createElement("small"); small.textContent = "ドラフト";
+var strong = document.createElement("strong"); strong.textContent = item.rank;
+var unit = document.createElement("span"); unit.textContent = "位";
+strong.appendChild(unit);
+rankBox.appendChild(small); rankBox.appendChild(strong);
+var body = document.createElement("span");
+body.className = "hist-body";
+var team = document.createElement("p"); team.className = "hist-team";
+team.textContent = (item.sportName ? item.sportName + " ／ " : "") + item.teamName;
+var nm = document.createElement("p"); nm.className = "hist-name"; nm.textContent = item.name;
+var pos = document.createElement("p"); pos.className = "hist-pos"; pos.textContent = item.positionName;
+var date = document.createElement("p"); date.className = "hist-date"; date.textContent = formatHistoryDate(item.ts);
+body.appendChild(team); body.appendChild(nm); body.appendChild(pos); body.appendChild(date);
+btn.appendChild(rankBox); btn.appendChild(body);
+btn.addEventListener("click", function(){ viewHistoryItem(idx);});
+box.appendChild(btn);
+});
+refreshHistoryUI();
+}
+function showHistory(from){
+state.historyFrom = from || "input";
+renderHistory();
+show("scr-history");
+}
+function viewHistoryItem(idx){
+var list = loadHistory();
+var item = list[idx];
+if (!item) return;
+stopSpeech();
+state.seq++;
+state.viewingHistory = true;
+state.suppressHistorySave = true;
+state.player = { name: item.name, nameReading: item.nameReading || "", affil: item.affil || "", affilReading: item.affilReading || "" };
+state.result = {
+sportName: item.sportName, teamName: item.teamName, teamReading: item.teamReading || "",
+teamColor: item.teamColor || "#0a1128", rank: item.rank,
+positionName: item.positionName, positionReading: item.positionReading || "",
+positionRare: RARE_POSITION_NAMES.indexOf(item.positionName) >= 0
+};
+renderResult();
+state.viewingHistory = false;
+}
+
+function show(id){
+var screens = document.querySelectorAll(".screen");
+for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+$(id).classList.add("active");
+window.scrollTo(0, 0);
+}
+function toast(msg){
+var t = $("toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove("show");}, 2400);
+}
+/* 演出音（WebAudioで生成・外部ファイル不要） */
+function ensureAudio(){
+try{
+if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+return state.audioCtx;
+}catch(e){ return null;}
+}
+function tone(freq, dur, gain, type, when){
+try{
+var ctx = ensureAudio(); if (!ctx) return;
+var t0 = ctx.currentTime + (when || 0);
+var o = ctx.createOscillator(), g = ctx.createGain();
+o.type = type || "sine"; o.frequency.value = freq;
+g.gain.setValueAtTime(0, t0);
+g.gain.linearRampToValueAtTime(gain, t0 + 0.02);
+g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+o.connect(g); g.connect(ctx.destination);
+o.start(t0); o.stop(t0 + dur + 0.05);
+}catch(e){ /* 音が出なくても進行する */}
+}
+function sfxTick(){ tone(1200, 0.05, 0.015, "sine");}
+function sfxReveal(){ tone(196, 0.7, 0.06, "triangle"); tone(392, 0.9, 0.04, "sine", 0.08);}
+/* ドラムロール：ノイズの連打が少しずつ速く・大きくなる（名前発表直前の緊張感） */
+function getNoiseBuffer(ctx){
+if (state._noiseBuf) return state._noiseBuf;
+var len = Math.floor(ctx.sampleRate * 0.5);
+var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+var d = buf.getChannelData(0);
+for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+state._noiseBuf = buf; return buf;
+}
+function drumHit(when, vol){
+try{
+var ctx = ensureAudio(); if (!ctx) return;
+var t0 = ctx.currentTime + when;
+var src = ctx.createBufferSource(); src.buffer = getNoiseBuffer(ctx);
+var f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1700; f.Q.value = 0.8;
+var g = ctx.createGain();
+g.gain.setValueAtTime(vol, t0);
+g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.045);
+src.connect(f); f.connect(g); g.connect(ctx.destination);
+src.start(t0); src.stop(t0 + 0.06);
+tone(95, 0.05, vol * 0.7, "sine", when); // 低い芯の音
+}catch(e){ /* 音が出なくても進行する */}
+}
+function sfxDrumroll(){
+var durMs = CONFIG.drumrollMs;
+return new Promise(function(resolve){
+try{
+ensureAudio();
+var total = durMs / 1000, t = 0, i = 0;
+while (t < total - 0.05){
+var p = t / total; // 0→1で加速し、音量も上がる
+var interval = 0.11 - 0.075 * p;
+drumHit(t, 0.02 + 0.075 * p);
+t += interval; i++;
+}
+// 最後に一打強く打って止める（名前の頭に合わせる）
+drumHit(total, 0.12);
+}catch(e){ /* 音が出なくても間だけは取る */}
+setTimeout(resolve, durMs);
+});
+}
+/* 締めのポジション・職種の前に置く、短い上昇音 */
+function sfxSwell(){
+tone(392, 0.5, 0.03, "sine");
+tone(523, 0.55, 0.035, "sine", 0.12);
+tone(659, 0.7, 0.04, "triangle", 0.24);
+return sleep(480);
+}
+/* 1位専用ファンファーレ：和音を重ねて厚みを出す */
+function sfxFirst(){
+[[523,659,784],[587,740,880],[659,831,1046]].forEach(function(chord, i){
+chord.forEach(function(f){
+tone(f, i === 2 ? 1.3 : 0.55, i === 2 ? 0.045 : 0.04, "triangle", i * 0.17);
+tone(f / 2, i === 2 ? 1.3 : 0.55, 0.02, "sawtooth", i * 0.17);
+});
+});
+tone(1318, 1.4, 0.035, "sine", 0.36);
+}
+
+/* ================================================================
+音声読み上げ（できるだけ自然な声で）
+スポーツ名は表示のみで読み上げません。それ以外（チーム名・順位・
+名前・所属先・ポジション・職種）を、項目ごとに間を空けて読み上げます。
+機械的に聞こえにくくするため、ピッチは端末本来の高さ（ほぼ等倍）に
+保ち、速度も自然な話速に寄せます。名前の後に「選手」は付けません。
+ポジション・職種は「ポジション・職種は〇〇です」とは言わず、
+名前とまったく同じ声（速さ・高さ・音量）で職種名だけを読み上げます。
+名前の直前にはドラムロール、1位ではファンファーレを重ねます。
+================================================================ */
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms);});}
+var cachedVoice = null;
+/* 声の優先順位（スコア制）：
+   前回は Natural/Google 等の高音質マーカーを最優先したため、
+   端末の高音質な女性音声（Nanami・Kyoko・Google日本語など）が
+   男性音声より選ばれてしまう不具合がありました。
+   今回は「男性の日本語音声であること」を最優先に切り替え、
+   高音質マーカーは男性同士・同性別の中での順位付けにだけ使います。
+   男性音声が端末に無い場合のみ、女性音声にフォールバックします
+   （その場合は speak() 側でピッチを少し下げて男性アナウンサー寄りにします）。 */
+var MALE_VOICE_KEYS = ["otoya","keita","ichiro","hattori","hiroshi","kenji","daisuke","masaru","takeru","kenta","male","男性"];
+var FEMALE_VOICE_KEYS = ["kyoko","nanami","haruka","ayumi","akane","kaho","sayaka","misaki","sakura","female","女性","google 日本語","google japanese"];
+function isMaleVoice(v){
+var n = (v.name || "").toLowerCase();
+for (var i = 0; i < MALE_VOICE_KEYS.length; i++){ if (n.indexOf(MALE_VOICE_KEYS[i]) >= 0) return true;}
+return false;
+}
+function isFemaleVoice(v){
+var n = (v.name || "").toLowerCase();
+for (var i = 0; i < FEMALE_VOICE_KEYS.length; i++){ if (n.indexOf(FEMALE_VOICE_KEYS[i]) >= 0) return true;}
+// Googleの日本語音声は女性のため、男性名を含まないGoogle音声は女性として扱う
+if (n.indexOf("google") >= 0 && !isMaleVoice(v)) return true;
+return false;
+}
+function scoreVoice(v){
+var n = (v.name || "").toLowerCase();
+var lang = (v.lang || "").toLowerCase().replace("_", "-");
+var score = 0;
+if (lang.indexOf("ja") === 0) score += 200;
+else if (lang.indexOf("ja") >= 0) score += 80;
+else score -= 300;
+// 性別を最優先する（高音質マーカーよりはるかに大きく差をつける）
+if (isMaleVoice(v)) score += 1000;
+else if (isFemaleVoice(v)) score -= 1000;
+// 高音質マーカーは同性別の中での順位付けにだけ使う
+if (n.indexOf("natural") >= 0) score += 30;
+if (n.indexOf("neural") >= 0) score += 25;
+if (n.indexOf("premium") >= 0) score += 20;
+if (n.indexOf("enhanced") >= 0) score += 15;
+if (n.indexOf("microsoft") >= 0) score += 10;
+if (n.indexOf("google") >= 0 && isMaleVoice(v)) score += 10;
+return score;
+}
+function pickMaleJaVoice(){
+if (!("speechSynthesis" in window)) return null;
+var voices = window.speechSynthesis.getVoices() || [];
+if (!voices.length) return cachedVoice;
+var best = null, bestScore = -Infinity;
+for (var i = 0; i < voices.length; i++){
+var s = scoreVoice(voices[i]);
+if (s > bestScore){ bestScore = s; best = voices[i];}
+}
+cachedVoice = best;
+return cachedVoice;
+}
+if ("speechSynthesis" in window){
+try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ cachedVoice = null; pickMaleJaVoice();};}catch(e){}
+}
+function stopSpeech(){
+try{ if ("speechSynthesis" in window) window.speechSynthesis.cancel();}catch(e){}
+}
+/* opts: {rate, pitch, volume} — 行ごとの声の表情。省略時は CONFIG の基準値 */
+function speak(text, opts){
+return new Promise(function(resolve){
+if (!text || !("speechSynthesis" in window)){ resolve(); return;}
+opts = opts || {};
+var rate = (typeof opts.rate === "number") ? opts.rate : CONFIG.speechRate;
+// 長い文はわずかに速くして、間延びと読み飛ばしを防ぐ
+if (text.length > 16) rate = Math.min(1.05, rate * 1.07);
+var pitch = (typeof opts.pitch === "number") ? opts.pitch : CONFIG.speechPitch;
+var volume = (typeof opts.volume === "number") ? opts.volume : 1;
+var done = false, resumeIv = null;
+function finish(){
+if (done) return; done = true;
+if (resumeIv) clearInterval(resumeIv);
+resolve();
+}
+try{
+var v = pickMaleJaVoice();
+// 男性音声が無く女性音声で代用する場合のみ、ピッチを少し下げて男性寄りにする
+var effPitch = pitch;
+if (v && isFemaleVoice(v) && !isMaleVoice(v)) effPitch = Math.max(0.7, pitch * 0.85);
+var u = new SpeechSynthesisUtterance(text);
+u.lang = "ja-JP";
+u.rate = rate;
+u.pitch = effPitch;
+u.volume = volume;
+if (v) u.voice = v;
+u.onend = finish;
+u.onerror = finish;
+window.speechSynthesis.speak(u);
+// Chrome系で長い読み上げが途中で止まる不具合への対策（再生中は定期的に resume）
+resumeIv = setInterval(function(){
+try{
+if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) window.speechSynthesis.resume();
+}catch(e){ /* 何もしない */}
+}, 4000);
+// 音声が始まらない・終わらない端末向けの保険（速さに応じた上限時間）
+var maxMs = Math.max(2600, text.length * (560 / rate));
+setTimeout(finish, maxMs);
+}catch(e){ finish();}
+});
+}
+
+/* ================================================================
+STEP2 待機演出 → STEP3 発表
+================================================================ */
+var WAIT_MSGS = [
+"会場が静まり返っています…",
+"各チーム、最終確認を行っています…",
+"指名選手の名前が、封筒に収められました…",
+"まもなく、発表です…"
+];
+function runWait(seq){
+return new Promise(function(resolve){
+show("scr-wait");
+$("waitName").textContent = state.player.name;
+var bar = $("waitBar"), status = $("waitStatus");
+var start = Date.now(), msgIdx = 0, ticks = 0;
+status.textContent = WAIT_MSGS[0];
+var iv = setInterval(function(){
+if (seq!== state.seq){ clearInterval(iv); resolve(false); return;}
+ticks++;
+// 実時間とtick数の大きい方で進行させる（バックグラウンドでタイマーが間引かれても止まらないように）
+var elapsed = Math.max(Date.now() - start, ticks * 100);
+var p = Math.min(1, elapsed / CONFIG.waitMs);
+bar.style.width = (p * 100) + "%";
+var idx = Math.min(WAIT_MSGS.length - 1, Math.floor(p * WAIT_MSGS.length));
+if (idx!== msgIdx){ msgIdx = idx; status.style.opacity = 0; setTimeout(function(){ status.textContent = WAIT_MSGS[idx]; status.style.opacity = 1;}, 200); sfxTick();}
+if (p >= 1){ clearInterval(iv); resolve(true);}
+}, 100);
+});
+}
+
+function buildAnnLines(){
+var p = state.player, r = state.result;
+// 名前はそのまま読む（後に「選手」は付けない）
+var nameSpeak = (p.nameReading || p.name) + "。";
+// 名前とポジション・職種でまったく同じ声を使うための共通設定。
+// ピッチは等倍（1.0）に保ち、極端に遅くしないことで機械っぽさを抑える
+var nameVoice = { rate: 0.88, pitch: 1.0, volume: 1};
+var lines = [
+// スポーツ名は表示のみ（音声では読み上げない）
+{ disp: r.sportName, cls: "aline sport", speak: null, pauseAfter: 650},
+// チーム名：自然な話速・等倍ピッチで、発表の幕開け
+{ disp: r.teamName, cls: "aline team", speak: (r.teamReading || r.teamName) + "。",
+voice: { rate: 0.95, pitch: 1.0, volume: 0.98}, pauseAfter: 520},
+// 順位：自然な声のまま。直後の間は短めにして、ドラムロールへつなぐ
+{ disp: "ドラフト" + r.rank + "位", cls: "aline", speak: "ドラフト、" + r.rank + "位。",
+voice: { rate: 0.92, pitch: 1.0, volume: 1}, pauseAfter: 300},
+// 名前：ドラムロールのあと、そのまま読み上げる（ここが山場）
+{ disp: p.name, cls: "aline name", speak: nameSpeak, before: "drumroll",
+voice: nameVoice, pauseAfter: 680}
+];
+if (p.affil) lines.push({ disp: p.affil, cls: "aline small", speak: (p.affilReading || p.affil) + "。",
+voice: { rate: 0.95, pitch: 1.0, volume: 0.98}, pauseAfter: 460});
+// ポジション・職種：前置きや「です」は付けず、名前と同じ声で職種名だけを言う
+lines.push({ disp: r.positionName, cls: "aline pos",
+speak: (r.positionReading || r.positionName) + "。",
+label: "ポジション・職種",
+voice: nameVoice, pauseAfter: 500});
+return lines;
+}
+
+async function runAnnounce(seq){
+stopSpeech();
+show("scr-announce");
+var box = $("annLines"); box.innerHTML = "";
+var lines = buildAnnLines();
+var els = lines.map(function(L){
+var d = document.createElement("p");
+d.className = L.cls;
+if (L.label){
+var lab = document.createElement("span");
+lab.className = "pos-label"; lab.textContent = L.label;
+d.appendChild(lab);
+d.appendChild(document.createTextNode(L.disp));
+} else {
+d.textContent = L.disp;
+}
+box.appendChild(d); return d;
+});
+await sleep(700); // 発表直前の静寂
+if (seq!== state.seq) return false;
+var stage = document.querySelector(".announce");
+for (var i = 0; i < lines.length; i++){
+if (seq!== state.seq) return false;
+// 行ごとの前演出：名前の前はドラムロール、締めの前は上昇音
+if (lines[i].before === "drumroll"){
+if (stage) stage.classList.add("tension");
+await sfxDrumroll();
+if (stage) stage.classList.remove("tension");
+if (seq!== state.seq) return false;
+} else if (lines[i].before === "swell"){
+await sfxSwell();
+if (seq!== state.seq) return false;
+}
+els[i].classList.add("show");
+if (i === 1) sfxReveal();
+if (lines[i].speak){
+// 表示と同時に、その行専用の声（速さ・高さ・音量）で読み上げ、
+// 読み終わるまで待ってから行ごとの間を空ける
+els[i].classList.add("speaking");
+await speak(lines[i].speak, lines[i].voice);
+els[i].classList.remove("speaking");
+if (seq!== state.seq) return false;
+await sleep(typeof lines[i].pauseAfter === "number" ? lines[i].pauseAfter : CONFIG.speechPauseMs);
+} else {
+// スポーツ名は表示のみ：短い間だけ空ける
+await sleep(typeof lines[i].pauseAfter === "number" ? lines[i].pauseAfter : 650);
+}
+if (seq!== state.seq) return false;
+}
+if (state.result.rank === 1){ sfxFirst(); await sleep(1100);}
+else await sleep(600);
+return seq === state.seq;
+}
+
+function renderResult(){
+if (!state.viewingHistory && !state.suppressHistorySave) addToHistory();
+var p = state.player, r = state.result;
+$("r-sport").textContent = r.sportName;
+$("r-team").textContent = r.teamName;
+$("r-rank").textContent = r.rank;
+$("r-name").textContent = p.name;
+$("r-position").textContent = r.positionName;
+var meta = [];
+if (p.affil) meta.push(p.affil);
+$("r-meta").textContent = meta.join(" ／ ");
+$("r-comment").textContent = rankComment(r);
+var card = $("resultCard");
+card.classList.toggle("first", r.rank === 1);
+card.style.setProperty("--teamcolor", r.teamColor);
+show("scr-result");
+}
+
+async function startDraft(){
+state.seq++;
+var seq = state.seq;
+var ok = await runWait(seq);
+if (!ok || seq!== state.seq) return;
+await sleep(500); // 発表直前の短い静寂
+if (seq!== state.seq) return;
+var done = await runAnnounce(seq);
+if (!done || seq!== state.seq) return;
+renderResult();
+}
+
+/* ================================================================
+共有画像（Canvas生成）・共有
+================================================================ */
+function roundRectPath(x, px, py, w, h, rad){
+x.beginPath();
+x.moveTo(px + rad, py);
+x.lineTo(px + w - rad, py); x.arcTo(px + w, py, px + w, py + rad, rad);
+x.lineTo(px + w, py + h - rad); x.arcTo(px + w, py + h, px + w - rad, py + h, rad);
+x.lineTo(px + rad, py + h); x.arcTo(px, py + h, px, py + h - rad, rad);
+x.lineTo(px, py + rad); x.arcTo(px, py, px + rad, py, rad);
+x.closePath();
+}
+function fitLeft(x, s, px, y, maxW, base, family){
+var size = base;
+x.font = "bold " + size + "px " + (family || "sans-serif");
+while (x.measureText(s).width > maxW && size > 30){ size -= 4; x.font = "bold " + size + "px " + (family || "sans-serif");}
+x.fillText(s, px, y);
+return size;
+}
+/* 共有画像：16:9横長（1600×900）・白背景・本物のドラフト中継画面風 */
+function buildShareCanvas(){
+var p = state.player, r = state.result;
+var W = 1600, H = 900;
+var c = document.createElement("canvas"); c.width = W; c.height = H;
+var x = c.getContext("2d");
+var first = r.rank === 1;
+// 白背景
+x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+// 上部：ネイビーのヘッダーバンド（左=スポーツ名、右=アプリ名）
+x.fillStyle = "#0a1128"; x.fillRect(0, 0, W, 108);
+x.textAlign = "left"; x.textBaseline = "alphabetic";
+x.fillStyle = "#f3d97b"; x.font = "bold 44px sans-serif";
+x.fillText(r.sportName, 64, 70);
+x.fillStyle = "#c7cede"; x.font = "600 32px sans-serif"; x.textAlign = "right";
+x.fillText(CONFIG.appName, W - 64, 68);
+x.textAlign = "left";
+// チームカラーの帯
+x.fillStyle = r.teamColor; x.fillRect(0, 108, W, 12);
+// 左：順位ボックス
+var bx = 64, by = 176, bw = 400, bh = 470;
+x.fillStyle = first? "#c9a227": "#0a1128";
+roundRectPath(x, bx, by, bw, bh, 18); x.fill();
+x.textAlign = "center";
+x.fillStyle = first? "#3a2c02": "#f3d97b"; x.font = "bold 40px sans-serif";
+x.fillText("ド ラ フ ト", bx + bw/2, by + 96);
+x.fillStyle = first? "#191104": "#ffffff";
+var rankStr = String(r.rank);
+var rSize = 250;
+x.font = "bold " + rSize + "px serif";
+while (x.measureText(rankStr).width > bw - 150 && rSize > 90){ rSize -= 10; x.font = "bold " + rSize + "px serif";}
+var rankW = x.measureText(rankStr).width;
+x.font = "bold 64px sans-serif";
+var unitW = x.measureText("位").width;
+var startX = bx + (bw - rankW - 12 - unitW) / 2;
+x.textAlign = "left";
+x.font = "bold " + rSize + "px serif";
+x.fillText(rankStr, startX, by + 380);
+x.font = "bold 64px sans-serif";
+x.fillText("位", startX + rankW + 12, by + 380);
+// 右：チーム名・選手名・所属先・ポジション・職種
+var ix = 540, maxW = W - ix - 64;
+x.fillStyle = "#0a1128";
+fitLeft(x, r.teamName, ix, 300, maxW, 84, "serif");
+x.fillStyle = "#8a6d14"; x.fillRect(ix, 330, 150, 6);
+x.fillStyle = "#0a1128";
+fitLeft(x, p.name, ix, 486, maxW, 118, "serif");
+var extras = [];
+if ($("opt-affil").checked && p.affil) extras.push(p.affil);
+var yy = 486;
+if (extras.length){
+x.fillStyle = "#4a5872"; x.font = "42px sans-serif";
+x.fillText(extras.join(" ／ "), ix, yy + 74); yy += 74;
+}
+// ポジション・職種チップ
+var chipY = yy + 46;
+x.font = "bold 30px sans-serif";
+var label = "ポジション・職種";
+var lw = x.measureText(label).width + 36;
+x.fillStyle = "#31406e"; roundRectPath(x, ix, chipY, lw, 56, 8); x.fill();
+x.fillStyle = "#ffffff"; x.fillText(label, ix + 18, chipY + 40);
+x.fillStyle = "#8a6d14";
+fitLeft(x, r.positionName, ix + lw + 24, chipY + 44, maxW - lw - 24, 52);
+// 下部：コメント帯
+x.fillStyle = "#f2f4f9"; x.fillRect(0, 700, W, 96);
+x.fillStyle = "#33415e"; x.font = "36px sans-serif"; x.textAlign = "center";
+fitTextC(x, rankComment(r), W/2, 760, W - 160, 36);
+// フッター
+x.fillStyle = "#c9a227"; x.fillRect(W/2 - 60, 824, 120, 4);
+x.fillStyle = "#66739a"; x.font = "32px sans-serif";
+x.fillText(CONFIG.catchCopy + " ― " + CONFIG.appName, W/2, 872);
+x.textAlign = "left";
+return c;
+}
+function fitTextC(x, s, cx, y, maxW, base){
+var size = base;
+x.font = size + "px sans-serif";
+while (x.measureText(s).width > maxW && size > 22){ size -= 2; x.font = size + "px sans-serif";}
+x.fillText(s, cx, y);
+}
+function textW(x, s, font){ var old = x.font; x.font = font; var w = x.measureText(s).width; x.font = old; return w;}
+function fitText(x, s, cx, y, maxW, base){
+var size = base;
+x.font = "bold " + size + "px sans-serif";
+while (x.measureText(s).width > maxW && size > 26){ size -= 4; x.font = "bold " + size + "px sans-serif";}
+x.fillText(s, cx, y);
+}
+function canvasToBlob(c){ return new Promise(function(res){ c.toBlob(res, "image/png");});}
+
+async function saveImage(){
+var blob = await canvasToBlob(buildShareCanvas());
+if (!blob){ toast("画像の生成に失敗しました"); return;}
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url; a.download = "draft-result.png";
+document.body.appendChild(a); a.click(); a.remove();
+setTimeout(function(){ URL.revokeObjectURL(url);}, 4000);
+toast("結果画像を保存しました");
+}
+async function shareResult(){
+var r = state.result, p = state.player;
+var text = CONFIG.shareText({ name: p.name, sportName: r.sportName, teamName: r.teamName, rank: r.rank, positionName: r.positionName});
+// 対応環境では画像つき共有（LINE・X・Threads・InstagramなどOS標準シート経由）
+try{
+var blob = await canvasToBlob(buildShareCanvas());
+if (blob && navigator.canShare){
+var file = new File([blob], "draft-result.png", { type: "image/png"});
+if (navigator.canShare({ files: [file]})){
+await navigator.share({ files: [file], text: text});
+return;
+}
+}
+}catch(e){ if (e && e.name === "AbortError") return;}
+if (navigator.share){
+try{ await navigator.share({ text: text}); return;}
+catch(e){ if (e && e.name === "AbortError") return;}
+}
+// フォールバック：テキストをコピー
+try{
+await navigator.clipboard.writeText(text);
+toast("共有テキストをコピーしました");
+}catch(e){
+toast("共有できませんでした。画像保存をご利用ください");
+}
+}
+
+/* ================================================================
+イベント
+================================================================ */
+$("entryForm").addEventListener("submit", function(ev){
+ev.preventDefault();
+var name = $("f-name").value.trim();
+if (!name){ $("formErr").classList.add("show"); $("f-name").focus(); return;}
+$("formErr").classList.remove("show");
+state.suppressHistorySave = false;
+state.player = {
+name: name,
+nameReading: $("f-name-reading").value.trim(),
+affil: $("f-affil").value.trim(),
+affilReading: $("f-affil-reading").value.trim()
+};
+state.result = decideResult(name);
+// ユーザー操作のタイミングで効果音と音声を初期化（スマホの自動再生制限対策）
+tone(880, 0.05, 0.0001, "sine");
+stopSpeech();
+pickMaleJaVoice();
+startDraft();
+});
+$("btn-replay").addEventListener("click", async function(){
+stopSpeech();
+state.seq++; var seq = state.seq;
+var done = await runAnnounce(seq);
+if (done && seq === state.seq) renderResult();
+});
+$("btn-save").addEventListener("click", saveImage);
+$("btn-share").addEventListener("click", shareResult);
+$("btn-again").addEventListener("click", function(){
+stopSpeech();
+state.seq++;
+state.suppressHistorySave = false;
+refreshHistoryUI();
+show("scr-input");
+$("f-name").focus();
+});
+$("btn-history-from-input").addEventListener("click", function(){ showHistory("input");});
+$("btn-history-from-result").addEventListener("click", function(){ showHistory("result");});
+$("btn-history-back").addEventListener("click", function(){
+var clearBtn = $("btn-clear-history");
+clearBtn.classList.remove("confirm"); clearBtn.textContent = "履歴をすべて消す";
+if (state.historyFrom === "result" && state.player && state.result){
+// 結果画面へ戻る（履歴には再保存しない）
+state.viewingHistory = true;
+renderResult();
+state.viewingHistory = false;
+} else {
+refreshHistoryUI();
+show("scr-input");
+try{ if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) $("f-name").focus({ preventScroll: true });}catch(e){}
+}
+});
+(function(){
+var clearBtn = $("btn-clear-history");
+var armed = false, armTimer = null;
+clearBtn.addEventListener("click", function(){
+if (!armed){
+armed = true;
+clearBtn.classList.add("confirm");
+clearBtn.textContent = "本当にすべて消しますか？ もう一度タップで削除";
+armTimer = setTimeout(function(){
+armed = false; clearBtn.classList.remove("confirm"); clearBtn.textContent = "履歴をすべて消す";
+}, 3500);
+return;
+}
+clearTimeout(armTimer); armed = false;
+clearBtn.classList.remove("confirm"); clearBtn.textContent = "履歴をすべて消す";
+try{ localStorage.removeItem(HISTORY_KEY);}catch(e){}
+renderHistory();
+toast("履歴をすべて消しました");
+});
+})();
+
+/* ================================================================
+広告の初期化（Google AdSense）
+CONFIG.adClient にパブリッシャーIDが入っているときだけ、
+公式スクリプトを読み込んで各広告枠に広告ユニットを差し込みます。
+未設定の場合は何も読み込まず、枠のプレースホルダ表示のままにします。
+================================================================ */
+function initAds(){
+if (!CONFIG.adClient) return;
+var slots = document.querySelectorAll(".adslot[data-ad-slot]");
+if (!slots.length) return;
+var script = document.createElement("script");
+script.async = true;
+script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(CONFIG.adClient);
+script.crossOrigin = "anonymous";
+document.head.appendChild(script);
+slots.forEach(function(box){
+var key = box.getAttribute("data-ad-slot");
+var unitId = (CONFIG.adSlots && CONFIG.adSlots[key]) || "";
+box.innerHTML = "";
+var ins = document.createElement("ins");
+ins.className = "adsbygoogle";
+ins.setAttribute("data-ad-client", CONFIG.adClient);
+if (unitId) ins.setAttribute("data-ad-slot", unitId);
+ins.setAttribute("data-ad-format", "auto");
+ins.setAttribute("data-full-width-responsive", "true");
+box.appendChild(ins);
+try{ (window.adsbygoogle = window.adsbygoogle || []).push({});}catch(e){ /* 広告が表示されなくてもゲームは続行 */}
+});
+}
+initAds();
+refreshHistoryUI();
+/* パソコン（マウス＋キーボード環境）では、開いてすぐ名前入力にフォーカスして
+   そのままタイプ→Enterで始められるようにする。スマホではキーボードが
+   勝手に開いてしまうため、細かいポインタ環境のときだけ有効にします。 */
+try{
+if (window.matchMedia && window.matchMedia("(pointer: fine)").matches){
+var nameInput = $("f-name");
+if (nameInput) nameInput.focus({ preventScroll: true });
+}
+}catch(e){ /* フォーカスできなくてもゲームは続行 */}
+</script>
+</body>
+</html>
