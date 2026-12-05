@@ -669,9 +669,7 @@ var SPORTS = [
 ================================================================ */
 var POS_BASEBALL = [
 { name:"守備の要", reading:"しゅびのかなめ", weight:10},
-{ name:"レーザービーム", reading:"れーざーびーむ", weight:10},
 { name:"鉄壁の三遊間", reading:"てっぺきのさんゆうかん", weight:9},
-{ name:"扇の要", reading:"おうぎのかなめ", weight:9},
 { name:"豪速球エース", reading:"ごうそっきゅうえーす", weight:8},
 { name:"不動の4番", reading:"ふどうのよんばん", weight:8},
 { name:"代打の神様", reading:"だいだのかみさま", weight:7},
@@ -680,16 +678,13 @@ var POS_BASEBALL = [
 { name:"鉄腕クローザー", reading:"てつわんくろーざー", weight:8},
 { name:"バント職人", reading:"ばんとしょくにん", weight:9},
 { name:"逆転サヨナラ男", reading:"ぎゃくてんさよならおとこ", weight:8},
-{ name:"ムードメーカー", reading:"むーどめーかー", weight:10},
-{ name:"神キャッチの名手", reading:"かみきゃっちのめいしゅ", weight:9}
+{ name:"ムードメーカー", reading:"むーどめーかー", weight:10}
 ];
 var POS_BASEBALL_US = [
-{ name:"レーザービーム", reading:"れーざーびーむ", weight:10},
 { name:"守備の要", reading:"しゅびのかなめ", weight:10},
 { name:"鉄壁の三遊間", reading:"てっぺきのさんゆうかん", weight:9},
 { name:"豪腕エース", reading:"ごうわんえーす", weight:8},
 { name:"夢の二刀流", reading:"ゆめのにとうりゅう", weight:6},
-{ name:"ホームランキング", reading:"ほーむらんきんぐ", weight:7},
 { name:"不動の4番", reading:"ふどうのよんばん", weight:8},
 { name:"代打の神様", reading:"だいだのかみさま", weight:7},
 { name:"満塁男", reading:"まんるいおとこ", weight:9},
@@ -723,7 +718,6 @@ var POS_BASKET = [
 { name:"ドリブルの達人", reading:"どりぶるのたつじん", weight:10},
 { name:"空飛ぶダンカー", reading:"そらとぶだんかー", weight:7},
 { name:"ディフェンスの鬼", reading:"でぃふぇんすのおに", weight:9},
-{ name:"クラッチシューター", reading:"くらっちしゅーたー", weight:8},
 { name:"司令塔", reading:"しれいとう", weight:10},
 { name:"スピードスター", reading:"すぴーどすたー", weight:10},
 { name:"ブロック職人", reading:"ぶろっくしょくにん", weight:9},
@@ -739,7 +733,6 @@ var POS_BASKET_US = [
 { name:"ドリブルの達人", reading:"どりぶるのたつじん", weight:10},
 { name:"空飛ぶダンカー", reading:"そらとぶだんかー", weight:7},
 { name:"ディフェンスの鬼", reading:"でぃふぇんすのおに", weight:9},
-{ name:"クラッチシューター", reading:"くらっちしゅーたー", weight:8},
 { name:"司令塔", reading:"しれいとう", weight:9},
 { name:"スピードスター", reading:"すぴーどすたー", weight:10},
 { name:"ダンク王", reading:"だんくおう", weight:7},
@@ -822,13 +815,10 @@ var STAFF_BASEBALL = [
 { name:"球団マスコット", reading:"きゅうだんますこっと", weight:3},
 { name:"マスコットの中の人", reading:"ますこっとのなかのひと", weight:2},
 { name:"ウグイス嬢", reading:"うぐいすじょう", weight:3},
-{ name:"場内アナウンサー", reading:"じょうないあなうんさー", weight:3},
 { name:"始球式コーディネーター", reading:"しきゅうしきこーでぃねーたー", weight:2},
-{ name:"バットボーイ", reading:"ばっとぼーい", weight:3},
 { name:"ボールボーイ", reading:"ぼーるぼーい", weight:3},
 { name:"グラウンドキーパー", reading:"ぐらうんどきーぱー", weight:3},
 { name:"スコアラー", reading:"すこあらー", weight:2},
-{ name:"売り子リーダー", reading:"うりこりーだー", weight:2},
 { name:"ビール売り子", reading:"びーるうりこ", weight:2},
 { name:"スタジアムDJ", reading:"すたじあむでぃーじぇー", weight:3},
 { name:"応援歌担当", reading:"おうえんかたんとう", weight:2},
@@ -840,26 +830,15 @@ var STAFF_BASEBALL = [
 ];
 /* アメリカ野球の追加職種 */
 var STAFF_BASEBALL_US = [
-{ name:"二刀流通訳", reading:"にとうりゅうつうやく", weight:2},
-{ name:"専属通訳", reading:"せんぞくつうやく", weight:2},
-{ name:"クラブハウス担当", reading:"くらぶはうすたんとう", weight:2}
+{ name:"専属通訳", reading:"せんぞくつうやく", weight:2}
 ];
 /* サッカーの職種 */
 var STAFF_SOCCER = [
 { name:"GKコーチ", reading:"ごーるきーぱーこーち", weight:3},
 { name:"フィジカルコーチ", reading:"ふぃじかるこーち", weight:3},
 { name:"セットプレーコーチ", reading:"せっとぷれーこーち", weight:2},
-{ name:"テクニカルダイレクター", reading:"てくにかるでぃれくたー", weight:2},
-{ name:"サポーターリーダー", reading:"さぽーたーりーだー", weight:3},
-{ name:"コールリーダー", reading:"こーるりーだー", weight:3},
-{ name:"チャントリーダー", reading:"ちゃんとりーだー", weight:2},
-{ name:"ビッグフラッグ担当", reading:"びっぐふらっぐたんとう", weight:2},
-{ name:"応援演出担当", reading:"おうえんえんしゅつたんとう", weight:2},
 { name:"スタジアムDJ", reading:"すたじあむでぃーじぇー", weight:3},
 { name:"グラウンドキーパー", reading:"ぐらうんどきーぱー", weight:3},
-{ name:"ピッチキーパー", reading:"ぴっちきーぱー", weight:2},
-{ name:"ボールパーソン", reading:"ぼーるぱーそん", weight:3},
-{ name:"担架チームリーダー", reading:"たんかちーむりーだー", weight:2},
 { name:"クラブハウス担当", reading:"くらぶはうすたんとう", weight:2},
 { name:"マスコットの中の人", reading:"ますこっとのなかのひと", weight:2},
 { name:"ドローン撮影担当", reading:"どろーんさつえいたんとう", weight:2},
@@ -871,18 +850,12 @@ var STAFF_BASKET = [
 { name:"アシスタントコーチ", reading:"あしすたんとこーち", weight:3},
 { name:"シューティングコーチ", reading:"しゅーてぃんぐこーち", weight:2},
 { name:"ダンスチームキャプテン", reading:"だんすちーむきゃぷてん", weight:3},
-{ name:"チアディレクター", reading:"ちあでぃれくたー", weight:2},
-{ name:"コートキーパー", reading:"こーときーぱー", weight:3},
 { name:"モップ担当", reading:"もっぷたんとう", weight:3},
-{ name:"モップリーダー", reading:"もっぷりーだー", weight:2},
 { name:"スコアラー", reading:"すこあらー", weight:2},
-{ name:"タイムキーパー", reading:"たいむきーぱー", weight:2},
 { name:"アリーナDJ", reading:"ありーなでぃーじぇー", weight:3},
-{ name:"アリーナMC", reading:"ありーなえむしー", weight:3},
 { name:"ハーフタイムショー担当", reading:"はーふたいむしょーたんとう", weight:2},
 { name:"マスコットの中の人", reading:"ますこっとのなかのひと", weight:2},
 { name:"ベンチサポートリーダー", reading:"べんちさぽーとりーだー", weight:2},
-{ name:"シューズ担当", reading:"しゅーずたんとう", weight:2},
 { name:"ドリンク担当", reading:"どりんくたんとう", weight:2},
 { name:"タオル担当", reading:"たおるたんとう", weight:2}
 ];
@@ -898,20 +871,28 @@ var STAFF_SUMO = [
 { name:"ちゃんこ長", reading:"ちゃんこちょう", weight:2},
 { name:"土俵作り担当", reading:"どひょうづくりたんとう", weight:2},
 { name:"懸賞旗担当", reading:"けんしょうばたたんとう", weight:2},
-{ name:"太鼓担当", reading:"たいこたんとう", weight:2},
-{ name:"掃除リーダー", reading:"そうじりーだー", weight:2},
-{ name:"力水担当", reading:"ちからみずたんとう", weight:2},
 { name:"まわし担当", reading:"まわしたんとう", weight:2},
 { name:"取組表担当", reading:"とりくみひょうたんとう", weight:2},
 { name:"土俵入り演出担当", reading:"どひょういりえんしゅつたんとう", weight:2}
 ];
-/* 二つ名リストに職種リストを合体させる */
-POS_BASEBALL = POS_BASEBALL.concat(STAFF_COMMON, STAFF_BASEBALL);
-POS_BASEBALL_US = POS_BASEBALL_US.concat(STAFF_COMMON, STAFF_BASEBALL, STAFF_BASEBALL_US);
-POS_SOCCER = POS_SOCCER.concat(STAFF_COMMON, STAFF_SOCCER);
-POS_BASKET = POS_BASKET.concat(STAFF_COMMON, STAFF_BASKET);
-POS_BASKET_US = POS_BASKET_US.concat(STAFF_COMMON, STAFF_BASKET);
-POS_SUMO = POS_SUMO.concat(STAFF_COMMON, STAFF_SUMO);
+/* 二つ名リストに職種リストを合体させる。
+   共通職種（STAFF_COMMON）はスポーツごとに除外指定があるため、
+   スポーツ別に絞り込んでから合体させる */
+var STAFF_COMMON_OUT = {
+baseball: ["通訳リーダー","チアリーダー","データアナリスト","SNS担当","公式カメラマン","動画編集者","ファンクラブ担当","ドクター","理学療法士","チームマスコット"],
+soccer: ["通訳リーダー","チアリーダー","チーフトレーナー","栄養士","データアナリスト","SNS担当","公式カメラマン","動画編集者","ファンクラブ担当","ドクター","理学療法士"],
+basket: ["通訳リーダー","チアリーダー","チーフトレーナー","栄養士","データアナリスト","SNS担当","公式カメラマン","動画編集者","グッズ企画担当","ファンクラブ担当","ドクター","理学療法士"],
+sumo: ["監督","ヘッドコーチ","スカウト","スカウト部長","GM","チームオーナー","通訳リーダー","チームマスコット","チアガール","チアリーダー","チーフトレーナー","栄養士","専属シェフ","メンタルコーチ","データアナリスト","SNS担当","公式カメラマン","動画編集者","グッズ企画担当","ファンクラブ担当","寮長","寮母","バス運転手","用具係","遠征手配担当","ドクター","理学療法士"]
+};
+function staffCommonFor(key){
+return STAFF_COMMON.filter(function(p){ return STAFF_COMMON_OUT[key].indexOf(p.name) < 0;});
+}
+POS_BASEBALL = POS_BASEBALL.concat(staffCommonFor("baseball"), STAFF_BASEBALL);
+POS_BASEBALL_US = POS_BASEBALL_US.concat(staffCommonFor("baseball"), STAFF_BASEBALL, STAFF_BASEBALL_US);
+POS_SOCCER = POS_SOCCER.concat(staffCommonFor("soccer"), STAFF_SOCCER);
+POS_BASKET = POS_BASKET.concat(staffCommonFor("basket"), STAFF_BASKET);
+POS_BASKET_US = POS_BASKET_US.concat(staffCommonFor("basket"), STAFF_BASKET);
+POS_SUMO = POS_SUMO.concat(staffCommonFor("sumo"), STAFF_SUMO);
 
 var POSMAP = {
 npb: POS_BASEBALL, mlb: POS_BASEBALL_US,
@@ -965,7 +946,7 @@ x -= positions[i].weight;
 return positions[positions.length - 1];
 }
 /* レアなポジション・職種か（ひときわ華のある称号。1位指名のときに出やすくしています） */
-var RARE_POSITION_NAMES = ["豪速球エース","不動の4番","代打の神様","逆転サヨナラ男","豪腕エース","夢の二刀流","ホームランキング","神速スチール王","ドリブルの魔術師","左足の魔法使い","ハットトリック男","ヘディング王","空飛ぶダンカー","クラッチシューター","リバウンド王","ダンク王","技のデパート","土俵際の魔術師","横綱級の貫禄","大金星メーカー","怪力無双","監督","一軍監督","GM","チームオーナー","スカウト部長","広報部長","親方","バッティングピッチャー","ノッカー","球団マスコット","マスコットの中の人","チアガール","応援団長","名物リポーター","ウグイス嬢","ビール売り子","売り子リーダー","寮母","ジェット風船担当","二刀流通訳","勝利の女神","モップ担当","ちゃんこ番","力水担当","ドリンク担当","タオル担当","VARルーム担当","担架チームリーダー"];
+var RARE_POSITION_NAMES = ["豪速球エース","不動の4番","代打の神様","逆転サヨナラ男","豪腕エース","夢の二刀流","神速スチール王","ドリブルの魔術師","左足の魔法使い","ハットトリック男","ヘディング王","空飛ぶダンカー","リバウンド王","ダンク王","技のデパート","土俵際の魔術師","横綱級の貫禄","大金星メーカー","怪力無双","監督","一軍監督","GM","チームオーナー","スカウト部長","広報部長","親方","バッティングピッチャー","ノッカー","球団マスコット","マスコットの中の人","チアガール","応援団長","名物リポーター","ウグイス嬢","ビール売り子","寮母","ジェット風船担当","勝利の女神","モップ担当","ちゃんこ番","ドリンク担当","タオル担当","VARルーム担当"];
 function isRarePosition(pos, positions){
 return RARE_POSITION_NAMES.indexOf(pos.name) >= 0;
 }
