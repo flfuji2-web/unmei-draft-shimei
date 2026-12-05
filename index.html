@@ -56,6 +56,7 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
 .hero h1.g{color:var(--gold2)}
 .hero.subtitle{font-size:clamp(1rem,4.8vw,1.3rem);color:var(--gold2);margin:12px 0 0;letter-spacing:.08em;font-weight:600;white-space:nowrap}
 .hero.catch{font-size:1.05rem;margin:14px 0 4px;color:var(--white)}
+.hero.tagline{font-size:clamp(.92rem,4.2vw,1.05rem);color:var(--gold2);margin:16px 0 0;letter-spacing:.06em;font-weight:600;white-space:nowrap}
 .hero.sub{font-size:.85rem;color:var(--muted);margin:0;line-height:1.7}
 .goldrule{width:64px;height:2px;background:var(--gold);margin:18px auto;border:none}
 form{margin-top:10px}
@@ -143,6 +144,16 @@ box-shadow:0 12px 32px rgba(0,0,0,.4);
 .result-card.first .rc-rankbox{background:linear-gradient(180deg,#e7c65a,#b8912a);color:#191104}
 .result-card.first .rc-rankbox .rc-ranklabel{color:#5c4303}
 .result-card.first .pname{color:#8a6d14}
+.result-card.second{border-color:#aeb8c6;border-top-color:#c3ccd9;box-shadow:0 0 44px rgba(174,184,198,.5)}
+.result-card.second .rc-rankbox{background:linear-gradient(180deg,#f0f3f7,#a7b0bf);color:#141d2e}
+.result-card.second .rc-rankbox .rc-ranklabel{color:#4b586e}
+.result-card.second .pname{color:#4b586e}
+.result-card.second .posname{color:#5a6a84}
+.result-card.third{border-color:#b87333;border-top-color:#c47a3a;box-shadow:0 0 44px rgba(184,115,51,.48)}
+.result-card.third .rc-rankbox{background:linear-gradient(180deg,#eeb489,#b96a32);color:#2b1706}
+.result-card.third .rc-rankbox .rc-ranklabel{color:#4d2a0e}
+.result-card.third .pname{color:#8a4a1c}
+.result-card.third .posname{color:#9a5a24}
 @media (max-width:480px){
 .rc-rankbox{flex-basis:92px}
 .rc-rankbox .rank{font-size:2.6rem}
@@ -214,6 +225,10 @@ padding:12px 4px;text-align:center;
 .hist-rank strong span{font-size:.8rem;font-weight:700}
 .hist-item.first .hist-rank{background:linear-gradient(180deg,#e7c65a,#b8912a);color:#191104}
 .hist-item.first .hist-rank small{color:#5c4303}
+.hist-item.second .hist-rank{background:linear-gradient(180deg,#f0f3f7,#a7b0bf);color:#141d2e}
+.hist-item.second .hist-rank small{color:#4b586e}
+.hist-item.third .hist-rank{background:linear-gradient(180deg,#eeb489,#b96a32);color:#2b1706}
+.hist-item.third .hist-rank small{color:#4d2a0e}
 .hist-body{flex:1 1 auto;min-width:0;padding:10px 12px 11px}
 .hist-body .hist-team{font-size:.78rem;color:#4a5872;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hist-body .hist-name{font-size:1.12rem;font-weight:800;margin:2px 0 1px;word-break:break-all;line-height:1.3;color:#0a1128}
@@ -231,6 +246,7 @@ padding:12px;text-align:center;overflow:hidden;
 .adslot .adslot-tag{font-size:.62rem;letter-spacing:.3em;color:var(--muted);border:1px solid #2c3d70;border-radius:3px;padding:1px 8px 1px 11px}
 .adslot .adslot-body{font-size:.8rem;color:#66739a;margin:0}
 .adslot ins.adsbygoogle{display:block;width:100%}
+.adslot-wait{margin-top:30px;max-width:480px;margin-left:auto;margin-right:auto}
 /* ---------- GitHub Pages 公開ガイド ---------- */
 .pubguide{margin-top:22px;border:1px solid #22305a;border-radius:10px;background:var(--card);text-align:left}
 .pubguide summary{cursor:pointer;padding:13px 16px;font-size:.92rem;font-weight:700;color:var(--gold2);min-height:2.75rem;display:flex;align-items:center}
@@ -338,6 +354,11 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 <p class="hint" style="text-align:center;margin-top:10px">同じ名前では、いつ挑戦しても同じ結果になります。<br />入力した内容はこの端末の中だけで使われ、外部に送信されることはありません。</p>
 </form>
 
+<div class="adslot" data-ad-slot="input" aria-label="広告">
+<span class="adslot-tag">広告</span>
+<p class="adslot-body">広告スペース</p>
+</div>
+
 <details class="voiceset" id="voiceSettings" open>
 <summary>声の設定 ― アナウンスの声を調整する</summary>
 <div class="vs-body">
@@ -408,11 +429,6 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 <p class="hint" style="text-align:center;margin-top:8px">履歴はこの端末の中だけに保存されます。</p>
 </div>
 
-<div class="adslot" data-ad-slot="input" aria-label="広告">
-<span class="adslot-tag">広告</span>
-<p class="adslot-body">広告スペース</p>
-</div>
-
 <p class="hint" style="text-align:center;margin-top:14px">パソコンでもスマホでも、ブラウザでそのまま遊べます（インストール不要）。パソコンでは入力後に Enter キーでも進めます。<br />スマホでは、ホーム画面に追加するとアプリのように起動できます。<br />iPhone：共有ボタン →「ホーム画面に追加」／ Android：メニュー →「アプリをインストール」</p>
 
 <p class="note">本アプリはエンターテインメントを目的とした非公式のゲームです。指名結果は実際の能力や評価とは一切関係ありません。登場するチームはすべて架空のものです。</p>
@@ -481,6 +497,10 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 <p class="candidate">― 選択希望選手 ―</p>
 <p class="cname serif" id="waitName"></p>
 <div class="bar"><i id="waitBar"></i></div>
+</div>
+<div class="adslot adslot-wait" data-ad-slot="wait" aria-label="広告">
+<span class="adslot-tag">広告</span>
+<p class="adslot-body">広告スペース</p>
 </div>
 </section>
 
@@ -568,10 +588,10 @@ speechPauseMs: 450, // 読み上げ後の間の基準（ミリ秒）。行ごと
 drumrollMs: 1500, // 名前発表直前のドラムロールの長さ（ミリ秒）
 shareText: function(r){ return "" + r.name + "は " + r.sportName + "「" + r.teamName + "」からドラフト" + r.rank + "位指名！ ポジション・職種は「" + r.positionName + "」！ " + CONFIG.catchCopy;},
 // 広告（Google AdSense）— 審査通過後に発行されるIDをここへ入れると、
-// 入力画面・結果画面の広告枠に自動で広告が表示されます。
+// 入力画面・待機画面・結果画面の広告枠に自動で広告が表示されます。
 // 未設定の間は「広告スペース」の枠だけが表示され、広告は出ません。
 adClient: "", // 例: "ca-pub-0000000000000000"
-adSlots: { input: "", result: "" } // 各枠の広告ユニットID（例: "1234567890"）
+adSlots: { input: "", wait: "", result: "" } // 各枠の広告ユニットID（例: "1234567890"）
 };
 
 /* ================================================================
@@ -1132,7 +1152,7 @@ if (clearBtn) clearBtn.style.display = list.length ? "" : "none";
 list.forEach(function(item, idx){
 var btn = document.createElement("button");
 btn.type = "button";
-btn.className = "hist-item" + (item.rank === 1 ? " first" : "");
+btn.className = "hist-item" + (item.rank === 1 ? " first" : item.rank === 2 ? " second" : item.rank === 3 ? " third" : "");
 var rankBox = document.createElement("span");
 rankBox.className = "hist-rank";
 var small = document.createElement("small"); small.textContent = "ドラフト";
@@ -1632,6 +1652,8 @@ $("r-meta").textContent = meta.join(" ／ ");
 $("r-comment").textContent = rankComment(r);
 var card = $("resultCard");
 card.classList.toggle("first", r.rank === 1);
+card.classList.toggle("second", r.rank === 2);
+card.classList.toggle("third", r.rank === 3);
 card.style.setProperty("--teamcolor", r.teamColor);
 show("scr-result");
 }
@@ -1674,6 +1696,11 @@ var W = 1600, H = 900;
 var c = document.createElement("canvas"); c.width = W; c.height = H;
 var x = c.getContext("2d");
 var first = r.rank === 1;
+var second = r.rank === 2;
+var third = r.rank === 3;
+var rankBoxBg = first ? "#c9a227" : second ? "#b8c0cf" : third ? "#cd8449" : "#0a1128";
+var rankLabelColor = first ? "#3a2c02" : second ? "#4b586e" : third ? "#4d2a0e" : "#f3d97b";
+var rankNumColor = first ? "#191104" : second ? "#141d2e" : third ? "#2b1706" : "#ffffff";
 // 白背景
 x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
 // 上部：ネイビーのヘッダーバンド（左=スポーツ名、右=アプリ名）
@@ -1688,12 +1715,12 @@ x.textAlign = "left";
 x.fillStyle = r.teamColor; x.fillRect(0, 108, W, 12);
 // 左：順位ボックス
 var bx = 64, by = 176, bw = 400, bh = 470;
-x.fillStyle = first? "#c9a227": "#0a1128";
+x.fillStyle = rankBoxBg;
 roundRectPath(x, bx, by, bw, bh, 18); x.fill();
 x.textAlign = "center";
-x.fillStyle = first? "#3a2c02": "#f3d97b"; x.font = "bold 40px sans-serif";
+x.fillStyle = rankLabelColor; x.font = "bold 40px sans-serif";
 x.fillText("ド ラ フ ト", bx + bw/2, by + 96);
-x.fillStyle = first? "#191104": "#ffffff";
+x.fillStyle = rankNumColor;
 var rankStr = String(r.rank);
 var rSize = 250;
 x.font = "bold " + rSize + "px serif";
@@ -1711,7 +1738,7 @@ x.fillText("位", startX + rankW + 12, by + 380);
 var ix = 540, maxW = W - ix - 64;
 x.fillStyle = "#0a1128";
 fitLeft(x, r.teamName, ix, 300, maxW, 84, "serif");
-x.fillStyle = "#8a6d14"; x.fillRect(ix, 330, 150, 6);
+x.fillStyle = second ? "#5a6a84" : third ? "#9a5a24" : "#8a6d14"; x.fillRect(ix, 330, 150, 6);
 x.fillStyle = "#0a1128";
 fitLeft(x, p.name, ix, 486, maxW, 118, "serif");
 var extras = [];
@@ -1728,7 +1755,7 @@ var label = "ポジション・職種";
 var lw = x.measureText(label).width + 36;
 x.fillStyle = "#31406e"; roundRectPath(x, ix, chipY, lw, 56, 8); x.fill();
 x.fillStyle = "#ffffff"; x.fillText(label, ix + 18, chipY + 40);
-x.fillStyle = "#8a6d14";
+x.fillStyle = second ? "#5a6a84" : third ? "#9a5a24" : "#8a6d14";
 fitLeft(x, r.positionName, ix + lw + 24, chipY + 44, maxW - lw - 24, 52);
 // 下部：コメント帯
 x.fillStyle = "#f2f4f9"; x.fillRect(0, 700, W, 96);
