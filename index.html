@@ -74,6 +74,15 @@ box-shadow:0 6px 24px rgba(201,162,39,.35);
 }
 .bigbtn:active{transform:translateY(1px)}
 .note{font-size:.75rem;color:var(--muted);line-height:1.8;margin-top:22px;border-top:1px solid #22305a;padding-top:14px}
+/* ---------- 読み仮名（任意・アコーディオン） ---------- */
+.readingset{margin:2px 0 16px;border:1px solid #22305a;border-radius:10px;background:var(--card);text-align:left}
+.readingset summary{cursor:pointer;padding:13px 16px;font-size:.92rem;font-weight:700;color:var(--gold2);min-height:2.75rem;display:flex;align-items:center;list-style:none}
+.readingset summary::-webkit-details-marker{display:none}
+.readingset summary::after{content:"＋";margin-left:auto;color:var(--muted);font-weight:700}
+.readingset[open ] summary::after{content:"－"}
+.readingset .rs-body{padding:2px 16px 4px}
+.readingset .rs-lead{font-size:.82rem;color:var(--muted);line-height:1.7;margin:0 0 14px}
+.readingset .field:last-child{margin-bottom:12px}
 /* ---------- waiting ---------- */
 .hall{text-align:center;padding:9dvh 0 0}
 .hall.lights{display:flex;justify-content:center;gap:10px;margin-bottom:26px}
@@ -164,6 +173,10 @@ background:#16224a;color:var(--white);border:1px solid #2c3d70;
 .shareopts p{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
 .shareopts label{display:flex;align-items:center;gap:10px;font-size:.95rem;padding:8px 0;cursor:pointer;min-height:2.75rem}
 .shareopts input[type="checkbox"]{width:22px;height:22px;accent-color:var(--gold)}
+.fmt-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.fmt-chip{border:1px solid #2c3d70;background:#16224a;color:var(--white);border-radius:999px;font-size:.85rem;font-weight:700;padding:9px 14px;cursor:pointer;min-height:2.75rem}
+.fmt-chip.active{border-color:var(--gold);background:#2a2110;color:var(--gold2)}
+.fmt-chip:active{transform:translateY(1px)}
 .toast{
 position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;
 background:#1c2a55;color:var(--white);border:1px solid var(--line);border-radius:999px;
@@ -172,7 +185,7 @@ padding:10px 20px;font-size:.9rem;pointer-events:none;transition:.3s;z-index:50;
 .toast.show{opacity:1;transform:translateX(-50%)}
 /* ---------- 声の設定 ---------- */
 .voiceset{margin-top:22px;border:1px solid #22305a;border-radius:10px;background:var(--card);text-align:left}
-.voiceset summary{cursor:pointer;padding:13px 16px;font-size:.92rem;font-weight:700;color:var(--gold2);min-height:2.75rem;display:flex;align-items:center}
+.voiceset .vs-head{padding:14px 16px 0;font-size:.92rem;font-weight:700;color:var(--gold2);margin:0;display:flex;align-items:center}
 .voiceset .vs-body{padding:2px 16px 16px}
 .voiceset .vs-lead{font-size:.82rem;color:var(--muted);line-height:1.7;margin:0 0 12px}
 .vs-row{margin-bottom:16px}
@@ -197,6 +210,17 @@ font-size:.85rem;font-weight:700;padding:9px 14px;cursor:pointer;min-height:2.75
 .vs-note{font-size:.75rem;color:var(--muted);line-height:1.7;margin:12px 0 0}
 .vs-current{font-size:.8rem;color:#d8dcea;line-height:1.6;margin:6px 0 0;word-break:break-all}
 .vs-current strong{color:var(--gold2)}
+/* 声の詳細設定（折りたたみ） */
+.vs-detail{margin-top:16px;border:1px solid #22305a;border-radius:10px;background:#0b142e}
+.vs-detail summary{cursor:pointer;padding:12px 14px;font-size:.9rem;font-weight:700;color:var(--gold2);min-height:2.75rem;display:flex;align-items:center;list-style:none}
+.vs-detail summary::-webkit-details-marker{display:none}
+.vs-detail summary::after{content:"＋";margin-left:auto;color:var(--muted);font-weight:700}
+.vs-detail[open ] summary::after{content:"－"}
+.vs-detail .vs-detail-body{padding:4px 14px 14px}
+/* X共有ボタン */
+.abtn.xbtn{background:#000;color:#fff;border:1px solid #444;font-weight:800;letter-spacing:.04em}
+.abtn.xbtn .x-mark{font-weight:900;margin-right:8px}
+@media (hover:hover){.abtn.xbtn:hover{background:#1a1a1a;border-color:#666}}
 /* ---------- history ---------- */
 .history-entry{margin-top:18px}
 .history-entry .abtn{background:transparent}
@@ -258,7 +282,10 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 .hero .catch{font-size:1.2rem}
 /* 入力フォームは2カラム（名前／読み仮名、所属先／読み仮名を横並びに） */
 #entryForm{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
-#entryForm .err,#entryForm .bigbtn,#entryForm .hint{grid-column:1/-1}
+#entryForm .err,#entryForm .bigbtn,#entryForm .hint,#entryForm .readingset{grid-column:1/-1}
+/* アコーディオン内の読み仮名2欄は横並びに */
+.readingset .rs-body{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.readingset .rs-lead{grid-column:1/-1}
 .bigbtn{font-size:1.25rem;padding:18px 12px}
 /* 発表画面は文字を大きく */
 .aline{font-size:2.1rem}
@@ -298,20 +325,26 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 <input type="text" id="f-name" placeholder="例：山田太郎" autocomplete="off" maxlength="40" />
 </div>
 <div class="field">
-<label class="flabel" for="f-name-reading">名前の読み仮名<span class="opt">任意</span></label>
-<input type="text" id="f-name-reading" placeholder="例：やまだたろう" autocomplete="off" maxlength="60" />
-<p class="hint">音声で正しく読み上げるために使います。ひらがな推奨です。</p>
-</div>
-<div class="field">
 <label class="flabel" for="f-affil">所属先<span class="opt">任意</span></label>
 <input type="text" id="f-affil" placeholder="例：大阪第一高校" autocomplete="off" maxlength="40" />
 <p class="hint">高校・大学・会社・クラブチームなど、自由に入力できます。</p>
+</div>
+<details class="readingset" id="readingSettings">
+<summary>読み仮名を細かく設定する（任意）</summary>
+<div class="rs-body">
+<p class="rs-lead">読み仮名は、読み間違いが気になるときだけ入力してください。入力しなくても、漢字のまま端末の読み上げ機能が読み上げます。</p>
+<div class="field">
+<label class="flabel" for="f-name-reading">名前の読み仮名<span class="opt">任意</span></label>
+<input type="text" id="f-name-reading" placeholder="例：やまだたろう" autocomplete="off" maxlength="60" />
+<p class="hint">音声で正しく読み上げるために使います。ひらがな推奨です。</p>
 </div>
 <div class="field">
 <label class="flabel" for="f-affil-reading">所属先の読み仮名<span class="opt">任意</span></label>
 <input type="text" id="f-affil-reading" placeholder="例：おおさかだいいちこうこう" autocomplete="off" maxlength="60" />
 <p class="hint">所属先を音声で読み上げる際に使います。</p>
 </div>
+</div>
+</details>
 <p class="err" id="formErr">名前を入力してください。</p>
 <button type="submit" class="bigbtn">ドラフト指名を待つ</button>
 <p class="hint" style="text-align:center;margin-top:10px">同じ名前では、いつ挑戦しても同じ結果になります。<br />入力した内容はこの端末の中だけで使われ、外部に送信されることはありません。</p>
@@ -322,18 +355,17 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 <p class="adslot-body">広告スペース</p>
 </div>
 
-<details class="voiceset" id="voiceSettings" open>
-<summary>声の設定 ― アナウンスの声を調整する</summary>
+<section class="voiceset" id="voiceSettings" aria-label="声の設定">
+<h2 class="vs-head">声の設定 ― かんたん調整</h2>
 <div class="vs-body">
-<p class="vs-lead">指名アナウンスの声は、端末の読み上げ機能を使っています。声の種類・高さ・速さを変えて、「テスト再生」で聞き比べながら調整できます。設定はこの端末にだけ保存されます。</p>
+<p class="vs-lead">指名アナウンスの声は、端末の読み上げ機能を使っています。まずは音声のオン／オフとプリセットだけでも大丈夫です。声の種類・高さ・速さなどの細かい調整は、下の「詳細設定」から変更できます。設定はこの端末にだけ保存されます。</p>
 
 <div class="vs-row">
-<label class="vs-label" for="vs-voice-select">声の種類</label>
-<select id="vs-voice-select" aria-label="声の種類">
-<option value="">おまかせ（男性の声を優先）</option>
+<label class="vs-label" for="vs-enabled">音声アナウンス</label>
+<select id="vs-enabled" aria-label="音声アナウンスのオン・オフ">
+<option value="on">オン（声で発表する）</option>
+<option value="off">オフ（画面表示のみ）</option>
 </select>
-<p class="vs-current" id="vs-current-voice">現在使われる声：<strong>読み込み中…</strong></p>
-<p class="hint">選べる声は端末とブラウザによって変わります。男性の声が入っていない端末では、女性の声がそのまま使われます（その場合は下の「高さ」を下げると男性アナウンサー寄りに聞こえます）。</p>
 </div>
 
 <div class="vs-row">
@@ -344,6 +376,33 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 <button type="button" class="vs-chip" data-preset="female">女性アナウンサー風</button>
 <button type="button" class="vs-chip" data-preset="slow">ゆっくり・はっきり</button>
 </div>
+</div>
+
+<div class="vs-row">
+<label class="vs-label" id="vs-audiomode-label">発表の音声</label>
+<div class="vs-presets" role="group" aria-labelledby="vs-audiomode-label">
+<button type="button" class="vs-chip" data-audiomode="proto">生成音声（標準）</button>
+<button type="button" class="vs-chip" data-audiomode="normal">ブラウザ読み上げ</button>
+</div>
+<p class="vs-note" id="vs-proto-note">標準は「生成音声」です。発表をパーツごとに分割し、チーム名・順位・ポジション・職種は、あらかじめ生成した音声ファイルで再生します（全パーツ収録済み）。プレイヤーの名前・所属先は、ブラウザ読み上げで読みます。「ブラウザ読み上げ」を選ぶと、発表のすべてを端末の音声合成で読み上げます。<br />発表音声クレジット：<strong>VOICEVOX:青山龍星</strong><br />収録パーツ：定型文「ポジション。」／チーム全107件／順位全82件（1〜10位・30〜50位・100〜150位）／ポジション・職種全142件</p>
+</div>
+
+<div class="vs-actions">
+<button type="button" class="abtn vs-test" id="btn-voice-test">テスト再生 ― サンプルを聞く</button>
+<button type="button" class="abtn" id="btn-voice-stop" hidden>再生を止める</button>
+</div>
+
+<details class="vs-detail" id="voiceDetail">
+<summary>詳細設定を開く ― 声の種類・高さ・速さ・間・音量</summary>
+<div class="vs-detail-body">
+
+<div class="vs-row">
+<label class="vs-label" for="vs-voice-select">声の種類</label>
+<select id="vs-voice-select" aria-label="声の種類">
+<option value="">おまかせ（男性の声を優先）</option>
+</select>
+<p class="vs-current" id="vs-current-voice">現在使われる声：<strong>読み込み中…</strong></p>
+<p class="hint">選べる声は端末とブラウザによって変わります。男性の声が入っていない端末では、女性の声がそのまま使われます（その場合は下の「高さ」を下げると男性アナウンサー寄りに聞こえます）。</p>
 </div>
 
 <div class="vs-row">
@@ -370,22 +429,14 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 <div class="vs-scale"><span>小さい</span><span>標準（100%）</span></div>
 </div>
 
-<div class="vs-row">
-<label class="vs-label" for="vs-enabled">音声アナウンス</label>
-<select id="vs-enabled" aria-label="音声アナウンスのオン・オフ">
-<option value="on">オン（声で発表する）</option>
-<option value="off">オフ（画面表示のみ）</option>
-</select>
-</div>
-
 <div class="vs-actions">
-<button type="button" class="abtn vs-test" id="btn-voice-test">テスト再生 ― サンプルを聞く</button>
-<button type="button" class="abtn" id="btn-voice-stop" hidden>再生を止める</button>
 <button type="button" class="abtn" id="btn-voice-reset">声の設定をリセット</button>
 </div>
 <p class="vs-note">テスト再生の文は「ドラフト1位、やまだたろう。ポジション……守備の要。」です。名前を入力済みの場合は、その名前でテスト再生します。声が出ないときは、端末の音量とマナーモードをご確認ください。</p>
 </div>
 </details>
+</div>
+</section>
 
 <div class="history-entry" id="historyEntryInput" hidden>
 <button class="abtn" id="btn-history-from-input" type="button">過去の履歴を見る（<span id="historyCountInput">0</span>件）</button>
@@ -459,6 +510,7 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 </div>
 
 <div class="actions">
+<button class="abtn xbtn" id="btn-x-share" type="button"><span class="x-mark" aria-hidden="true">𝕏</span>Xで結果をポストする</button>
 <button class="abtn" id="btn-replay" type="button">指名アナウンスをもう一度聞く</button>
 <button class="abtn" id="btn-voice-from-result" type="button">声を調整する（入力画面へ）</button>
 <button class="abtn gold" id="btn-share" type="button">結果を共有する</button>
@@ -468,6 +520,11 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 </div>
 
 <div class="shareopts">
+<p>共有画像の形（保存・共有の両方に反映されます）</p>
+<div class="fmt-row" role="group" aria-label="共有画像の形">
+<button type="button" class="fmt-chip active" data-share-format="wide" aria-pressed="true">横長 16:9 ― X・LINE向け</button>
+<button type="button" class="fmt-chip" data-share-format="square" aria-pressed="false">正方形 1:1 ― Instagram・Threads向け</button>
+</div>
 <p>共有画像に含める項目（初期設定では含めません）</p>
 <label><input type="checkbox" id="opt-affil" /> 所属先を画像に入れる</label>
 </div>
@@ -493,10 +550,27 @@ button:focus-visible,input[type="text"]:focus-visible,summary:focus-visible{outl
 var CONFIG = {
 appName: "運命のドラフト指名",
 catchCopy: "君はドラフト何位？",
-version: "5.0.0", // 結果生成ルールのバージョン（変更時は結果も変わります）
+version: "6.0.0", // 結果生成ルールのバージョン（v6.0.0: 競技配分をカテゴリ単位の方式に変更した意図的な仕様変更です。同じ名前でも従来（v5以前）と結果が変わります）
 waitMs: 7000, // 発表までの待機時間（ミリ秒）
 rankMax: 150, // 指名順位の上限
-domesticRatio: 0.7, // 国内リーグが選ばれる割合（残りが海外リーグ）
+// 競技カテゴリ配分（全体比）: 野球50% / サッカー25% / バスケットボール15% / 大相撲10%
+categoryWeights: [
+{ category: "baseball", weight: 50}, // 野球：50%
+{ category: "soccer", weight: 25}, // サッカー：25%
+{ category: "basket", weight: 15}, // バスケットボール：15%
+{ category: "sumo", weight: 10} // 大相撲：10%
+],
+// カテゴリ内リーグ配分（weightはカテゴリ内比率、括弧内は全体比）
+// 野球: NPB 70%（全体35%）/ MLB 30%（全体15%）
+// サッカー: J1 25%（全体6.25%）/ J2 25%（全体6.25%）/ 海外6リーグ各約8.33%（全体各約2.08%、海外合計で全体12.5%） ※国内（J1・J2）合計で全体12.5%
+// バスケ: Bリーグ 約66.67%（全体10%）/ NBA 約33.33%（全体5%）
+// 相撲: 大相撲 100%（全体10%、国内のみ）
+leagueWeights: {
+baseball: [{ id: "npb", weight: 70}, { id: "mlb", weight: 30}],
+soccer: [{ id: "j1", weight: 25}, { id: "j2", weight: 25}, { id: "epl", weight: 8.333333}, { id: "seriea", weight: 8.333333}, { id: "laliga", weight: 8.333333}, { id: "bundes", weight: 8.333333}, { id: "ligue1", weight: 8.333333}, { id: "brasil", weight: 8.333333}],
+basket: [{ id: "bleague", weight: 66.666667}, { id: "nba", weight: 33.333333}],
+sumo: [{ id: "sumo", weight: 100}]
+},
 // 順位はこの帯の中からだけ出ます（合計が100でなくても自動で正規化されます）
 rankBands: [
 { min: 1, max: 1, weight: 10}, // 1位：10%
@@ -523,7 +597,7 @@ adSlots: { input: "", wait: "", result: "" } // 各枠の広告ユニットID（
 color はチームカラー
 ================================================================ */
 var SPORTS = [
-/* ===== 国内リーグ（全体の約7割） ===== */
+/* ===== 国内リーグ ===== */
 { id:"npb", region:"domestic", name:"日本のプロ野球", teams:[
 { name:"北海道ラベンダーフォックス", reading:"ほっかいどうラベンダーフォックス", color:"#8e7cc3"},
 { name:"青森ねぶたウォリアーズ", reading:"あおもりねぶたウォリアーズ", color:"#e2483d"},
@@ -554,7 +628,7 @@ var SPORTS = [
 { name:"大阪たこやきオクトパス", reading:"おおさかたこやきオクトパス", color:"#e07b2e"},
 { name:"兵庫神戸ビーフブルズ", reading:"ひょうごこうべビーフブルズ", color:"#8e2f32"},
 { name:"奈良しかディアーズ", reading:"ならしかディアーズ", color:"#8d6e63"},
-{ name:"和歌山みかんパンダーズ", reading:"わかやまみかんパンダーズ", color:"#f08c1a"},
+{ name:"和歌山きしゅうドッグズ", reading:"わかやまきしゅうドッグズ", color:"#f08c1a"},
 { name:"鳥取砂丘キャメルズ", reading:"とっとりさきゅうキャメルズ", color:"#d9a441"},
 { name:"島根出雲オロチドラゴンズ", reading:"しまねいずもオロチドラゴンズ", color:"#6a5acd"},
 { name:"岡山ももたろうピーチヒーローズ", reading:"おかやまももたろうピーチヒーローズ", color:"#f49ac1"},
@@ -605,7 +679,7 @@ var SPORTS = [
 { name:"白鷹部屋", reading:"はくたかべや", color:"#9aa5b1"},
 { name:"金剛部屋", reading:"こんごうべや", color:"#c9a227"}
 ]},
-/* ===== 海外リーグ（全体の約3割） ===== */
+/* ===== 海外リーグ ===== */
 { id:"mlb", region:"overseas", name:"アメリカ・MLB", teams:[
 { name:"ニューヨーク・イーグルス", reading:"ニューヨーク・イーグルス", color:"#3f7fbf"},
 { name:"ロサンゼルス・スターズ", reading:"ロサンゼルス・スターズ", color:"#e0a92e"},
@@ -962,12 +1036,47 @@ x -= rares[i].weight;
 }
 return rares[rares.length - 1];
 }
+/* リーグID → 競技カテゴリ（配分はカテゴリ単位で決める） */
+var SPORT_CATEGORY = {
+npb: "baseball", mlb: "baseball",
+j1: "soccer", j2: "soccer", epl: "soccer", seriea: "soccer", laliga: "soccer", bundes: "soccer", ligue1: "soccer", brasil: "soccer",
+bleague: "basket", nba: "basket",
+sumo: "sumo"
+};
+function pickCategory(r01){
+var total = 0, i;
+for (i = 0; i < CONFIG.categoryWeights.length; i++) total += CONFIG.categoryWeights[i].weight;
+var x = r01 * total;
+for (i = 0; i < CONFIG.categoryWeights.length; i++){
+if (x < CONFIG.categoryWeights[i].weight) return CONFIG.categoryWeights[i].category;
+x -= CONFIG.categoryWeights[i].weight;
+}
+return CONFIG.categoryWeights[CONFIG.categoryWeights.length - 1].category;
+}
+function pickLeagueId(category, r01){
+var list = CONFIG.leagueWeights[category] || [];
+if (!list.length) return null;
+var total = 0, i;
+for (i = 0; i < list.length; i++) total += list[i].weight;
+var x = r01 * total;
+for (i = 0; i < list.length; i++){
+if (x < list[i].weight) return list[i].id;
+x -= list[i].weight;
+}
+return list[list.length - 1].id;
+}
 function decideResult(rawName){
 var key = CONFIG.version + "|" + normalizeName(rawName);
-// 国内リーグ約7割／海外リーグ約3割でプールを選ぶ
-var wantDomestic = (hash53(key, 7) % 10000) / 10000 < CONFIG.domesticRatio;
-var pool = SPORTS.filter(function(s){ return (s.region === "domestic") === wantDomestic;});
-var sport = pool[hash53(key, 11) % pool.length];
+// 競技カテゴリ単位で配分を決める（野球50%／サッカー25%／バスケ15%／大相撲10%）
+// ハッシュのシード分離は維持する: カテゴリ=7、リーグ=11、チーム=23、順位=37、ポジション=53
+var category = pickCategory((hash53(key, 7) % 100000) / 100000);
+var leagueId = pickLeagueId(category, (hash53(key, 11) % 100000) / 100000);
+var sport = null;
+for (var si = 0; si < SPORTS.length; si++){ if (SPORTS[si].id === leagueId){ sport = SPORTS[si]; break;}}
+if (!sport){
+var fallback = SPORTS.filter(function(s){ return SPORT_CATEGORY[s.id] === category;});
+sport = fallback[0] || SPORTS[0];
+}
 var team = sport.teams[hash53(key, 23) % sport.teams.length];
 var rank = pickRank((hash53(key, 37) % 100000) / 100000);
 var pos = pickPosition(sport.positions, (hash53(key, 53) % 100000) / 100000);
@@ -1089,6 +1198,7 @@ var list = loadHistory();
 var item = list[idx];
 if (!item) return;
 stopSpeech();
+stopWaitAmbience();
 state.seq++;
 state.viewingHistory = true;
 state.suppressHistorySave = true;
@@ -1196,6 +1306,182 @@ tone(1318, 1.4, 0.035, "sine", 0.36);
 }
 
 /* ================================================================
+待機中の会場アンビエンス（Web Audio生成・外部ファイル不使用）
+7秒の構成：
+ 前半 … 会場のざわめき（大勢のざわつきを思わせる控えめなノイズ＋
+        小さな声の断片のようなバブル音）
+ 後半 … ざわめきが静まり、低音の持続音（ドローン）と
+        鼓動のような低音で緊張感が上がる
+ 終盤 … 発表直前にスッと止まり、静寂が来る
+音量は終始控えめにし、発表アナウンスを邪魔しない。
+音声アナウンスがオフのときは鳴らさない（voiceSettings.enabled に従う）。
+中断・再実行時は stopWaitAmbience() で確実に止める。
+================================================================ */
+var waitAmb = null; // 現在再生中のアンビエンスのハンドル
+function getLongNoiseBuffer(ctx){
+if (state._noiseBufLong) return state._noiseBufLong;
+var len = Math.floor(ctx.sampleRate * 2);
+var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+var d = buf.getChannelData(0);
+var last = 0;
+for (var i = 0; i < len; i++){
+// わずかに色付けしたノイズ（完全なホワイトノイズより会場らしく）
+var w = Math.random() * 2 - 1;
+last = last * 0.35 + w * 0.65;
+d[i] = (last + w * 0.35) * 0.8;
+}
+state._noiseBufLong = buf; return buf;
+}
+function stopWaitAmbience(){
+if (!waitAmb) return;
+var amb = waitAmb; waitAmb = null;
+try{ amb.stop();}catch(e){ /* 止められなくても次へ */}
+}
+function startWaitAmbience(){
+stopWaitAmbience();
+if (!voiceSettings.enabled) return; // 音声オフのときは効果音も鳴らさない
+var ctx = ensureAudio(); if (!ctx) return;
+try{
+var total = CONFIG.waitMs / 1000; // 7秒
+var t0 = ctx.currentTime + 0.03;
+var vol = Math.min(1, Math.max(0, voiceSettings.volume || 1));
+var stopped = false;
+var timers = [], nodes = [];
+
+/* マスター：開始時にふわりと入り、最後の約0.6秒でスッと消えて静寂にする */
+var master = ctx.createGain();
+master.gain.setValueAtTime(0, t0);
+master.gain.linearRampToValueAtTime(vol, t0 + 0.7);
+master.gain.setValueAtTime(vol, t0 + Math.max(0.8, total - 0.6));
+master.gain.linearRampToValueAtTime(0, t0 + total - 0.05);
+master.connect(ctx.destination);
+nodes.push(master);
+
+/* --- 前半：会場のざわめき（バンドパスを通したノイズ＋ゆっくりしたうねり） --- */
+var murmurSrc = ctx.createBufferSource();
+murmurSrc.buffer = getLongNoiseBuffer(ctx); murmurSrc.loop = true;
+var murmurFilter = ctx.createBiquadFilter();
+murmurFilter.type = "bandpass"; murmurFilter.frequency.value = 750; murmurFilter.Q.value = 0.4;
+var murmurEnv = ctx.createGain();
+// 立ち上がって賑わい、後半に進むにつれて少しずつ静まっていく
+murmurEnv.gain.setValueAtTime(0, t0);
+murmurEnv.gain.linearRampToValueAtTime(0.055, t0 + 0.9);
+murmurEnv.gain.linearRampToValueAtTime(0.048, t0 + total * 0.45);
+murmurEnv.gain.linearRampToValueAtTime(0.016, t0 + total * 0.75);
+murmurEnv.gain.linearRampToValueAtTime(0.004, t0 + total - 0.6);
+var murmurWobble = ctx.createGain(); murmurWobble.gain.value = 0.78;
+var wobbleLfo = ctx.createOscillator(); wobbleLfo.type = "sine"; wobbleLfo.frequency.value = 0.14;
+var wobbleDepth = ctx.createGain(); wobbleDepth.gain.value = 0.22;
+wobbleLfo.connect(wobbleDepth); wobbleDepth.connect(murmurWobble.gain);
+var filterLfo = ctx.createOscillator(); filterLfo.type = "sine"; filterLfo.frequency.value = 0.09;
+var filterDepth = ctx.createGain(); filterDepth.gain.value = 190;
+filterLfo.connect(filterDepth); filterDepth.connect(murmurFilter.frequency);
+murmurSrc.connect(murmurFilter); murmurFilter.connect(murmurEnv); murmurEnv.connect(murmurWobble); murmurWobble.connect(master);
+murmurSrc.start(t0); wobbleLfo.start(t0); filterLfo.start(t0);
+nodes.push(murmurSrc, wobbleLfo, filterLfo);
+
+/* --- 声の断片のような小さなバブル音（前半のみ・不規則に） --- */
+function babble(){
+if (stopped) return;
+var el = ctx.currentTime - t0;
+var phase = el / total;
+if (phase < 0.72){ // 後半はざわめきの断片も消えていく
+try{
+var src = ctx.createBufferSource();
+src.buffer = getLongNoiseBuffer(ctx);
+src.playbackRate.value = 0.7 + Math.random() * 0.9;
+var f = ctx.createBiquadFilter(); f.type = "bandpass";
+f.frequency.value = 380 + Math.random() * 1300; f.Q.value = 2.2;
+var g = ctx.createGain();
+var peak = (0.010 + Math.random() * 0.020) * (1 - phase * 0.8);
+var dur = 0.07 + Math.random() * 0.16;
+var now = ctx.currentTime;
+g.gain.setValueAtTime(0, now);
+g.gain.linearRampToValueAtTime(peak, now + dur * 0.35);
+g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+src.connect(f); f.connect(g); g.connect(master);
+src.start(now, Math.random() * 1.5, dur + 0.05);
+src.stop(now + dur + 0.06);
+}catch(e){ /* バブル音が出なくても進行する */}
+}
+timers.push(setTimeout(babble, 140 + Math.random() * 320));
+}
+timers.push(setTimeout(babble, 250));
+
+/* --- 後半：低音の持続音（ドローン）で緊張感を上げる --- */
+var droneGain = ctx.createGain();
+droneGain.gain.setValueAtTime(0, t0);
+droneGain.gain.setValueAtTime(0, t0 + total * 0.42);
+droneGain.gain.linearRampToValueAtTime(0.034, t0 + total * 0.68);
+droneGain.gain.linearRampToValueAtTime(0.042, t0 + total - 0.6);
+droneGain.connect(master);
+[55, 82.41, 110].forEach(function(freq, i){
+var o = ctx.createOscillator(); o.type = i === 0 ? "sine" : "triangle";
+o.frequency.value = freq;
+var og = ctx.createGain(); og.gain.value = i === 0 ? 1 : (i === 1 ? 0.35 : 0.16);
+o.connect(og); og.connect(droneGain);
+o.start(t0); nodes.push(o);
+});
+nodes.push(droneGain);
+
+/* --- 後半：鼓動のような低音（少しずつ速く・強く） --- */
+function thump(when, peak){
+try{
+var o = ctx.createOscillator(); o.type = "sine";
+o.frequency.setValueAtTime(64, when);
+o.frequency.exponentialRampToValueAtTime(38, when + 0.16);
+var g = ctx.createGain();
+g.gain.setValueAtTime(0, when);
+g.gain.linearRampToValueAtTime(peak, when + 0.018);
+g.gain.exponentialRampToValueAtTime(0.0001, when + 0.22);
+o.connect(g); g.connect(master);
+o.start(when); o.stop(when + 0.26);
+}catch(e){ /* 鼓動が出なくても進行する */}
+}
+var beatIdx = 0;
+function scheduleBeats(){
+if (stopped) return;
+var ahead = ctx.currentTime + 0.35;
+while (true){
+var p = 0.52 + beatIdx * 0.055; // 待機の52%あたりから鼓動が始まる
+if (p > 0.94) break;
+var beatTime = t0 + total * p;
+if (beatTime > ahead) break;
+var strength = 0.05 + 0.05 * ((p - 0.52) / 0.42); // 進むほど強く
+thump(beatTime, strength);
+thump(beatTime + 0.27, strength * 0.62); // 「ドクン…ドクン」の2拍目
+beatIdx++;
+}
+}
+var beatTimer = setInterval(scheduleBeats, 180);
+timers.push(beatTimer);
+scheduleBeats();
+
+/* 自然終了時の後片付け（マスターが消音したあとにノードを止める） */
+var cleanupTimer = setTimeout(function(){ stopWaitAmbience(); }, (total + 0.4) * 1000);
+timers.push(cleanupTimer);
+
+waitAmb = { stop: function(){
+if (stopped) return; stopped = true;
+timers.forEach(function(t){ clearTimeout(t); clearInterval(t);});
+try{
+var now = ctx.currentTime;
+master.gain.cancelScheduledValues(now);
+master.gain.setValueAtTime(master.gain.value, now);
+master.gain.linearRampToValueAtTime(0, now + 0.09); // 残さずスッと止める
+}catch(e){ /* 何もしない */}
+setTimeout(function(){
+nodes.forEach(function(n){
+try{ if (n.stop) n.stop();}catch(e){ /* 停止済みでもよい */}
+try{ n.disconnect();}catch(e){ /* 何もしない */}
+});
+try{ master.disconnect();}catch(e){ /* 何もしない */}
+}, 180);
+}};
+}catch(e){ /* アンビエンスが出なくても待機演出は進行する */}
+}
+
+/* ================================================================
 音声読み上げ（できるだけ自然な声で）
 スポーツ名は表示のみで読み上げません。それ以外（チーム名・順位・
 名前・所属先・ポジション・職種）を、項目ごとに間を空けて読み上げます。
@@ -1212,8 +1498,8 @@ voiceURI が空のときは自動選択（男性の日本語音声を優先）�
 pitch / rate / pauseMs / volume はスライダーで調整でき、
 プリセットを選ぶとまとめて切り替わります。
 ================================================================ */
-var VOICE_KEY = "unmei-draft-voice-v1";
-var VOICE_DEFAULTS = { voiceURI:"", preset:"auto", pitch:1.0, rate:0.92, pauseMs:450, volume:1.0, enabled:true };
+var VOICE_KEY = "unmei-draft-voice-v2"; // v2: 生成音声の本採用に合わせ、初期値を「生成音声ON」で取り直す（旧バージョンの保存値は引き継がない）
+var VOICE_DEFAULTS = { voiceURI:"", preset:"auto", pitch:1.0, rate:0.92, pauseMs:450, volume:1.0, enabled:true, proto:true };
 var voiceSettings = (function(){
 var s = {};
 for (var k in VOICE_DEFAULTS) s[k] = VOICE_DEFAULTS[k];
@@ -1229,6 +1515,7 @@ if (typeof parsed.rate === "number" && isFinite(parsed.rate)) s.rate = Math.min(
 if (typeof parsed.pauseMs === "number" && isFinite(parsed.pauseMs)) s.pauseMs = Math.min(900, Math.max(200, parsed.pauseMs));
 if (typeof parsed.volume === "number" && isFinite(parsed.volume)) s.volume = Math.min(1, Math.max(0.3, parsed.volume));
 if (typeof parsed.enabled === "boolean") s.enabled = parsed.enabled;
+if (typeof parsed.proto === "boolean") s.proto = parsed.proto;
 }
 }
 }catch(e){ /* 読めない環境では初期値で続行 */}
@@ -1339,6 +1626,7 @@ if ("speechSynthesis" in window){
 try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){ cachedVoice = null; pickMaleJaVoice(); refreshVoiceUI();};}catch(e){}
 }
 function stopSpeech(){
+stopProtoAudio(); // 生成音声（事前生成クリップ）も一緒に止める
 try{ if ("speechSynthesis" in window) window.speechSynthesis.cancel();}catch(e){}
 }
 /* opts: {rate, pitch, volume} — 行ごとの声の表情。省略時は CONFIG の基準値 */
@@ -1396,6 +1684,409 @@ setTimeout(finish, maxMs);
 }
 
 /* ================================================================
+事前生成音声（標準・本採用）— VOICEVOX:青山龍星
+発表をパーツ単位で分割再生します。収録済みのパーツは事前生成した
+音声ファイル（assets/voice/*.mp3）を再生し、再生できない場合のみ従来の
+ブラウザTTS（speak）で読み上げるハイブリッド構成です。
+声の設定で「ブラウザ読み上げ」を選ぶと、発表のすべてがブラウザTTSに
+なります。
+収録範囲：チーム全107件・順位全82件・ポジション全142件＋定型文1件
+（全パーツ収録済み）。名前・所属先は従来のブラウザTTSで読みます。
+※音声の生成エンジン： VOICEVOX（青山龍星・ノーマル）。
+  クレジット：VOICEVOX:青山龍星
+================================================================ */
+var PROTO_ENGINE_LABEL = "VOICEVOX:青山龍星";
+var PROTO_CLIPS = {
+intro: "assets/voice/pos-intro.mp3",
+teams: {
+"あいちしゃちほこゴールドンズ": "assets/voice/team-aichi.mp3",
+"あおもりねぶたウォリアーズ": "assets/voice/team-aomori.mp3",
+"あきたなまはげオーガーズ": "assets/voice/team-akita.mp3",
+"あさぎりべや": "assets/voice/team-asagiri.mp3",
+"いしかわきんぱくゴールドリーフス": "assets/voice/team-ishikawa.mp3",
+"いばらきなっとうパワーズ": "assets/voice/team-ibaraki.mp3",
+"いわてわんこアイアンズ": "assets/voice/team-iwate.mp3",
+"えひめみかんキャッツ": "assets/voice/team-ehime.mp3",
+"えひめシーサイド・エフシー": "assets/voice/team-ehime-seaside.mp3",
+"おうみレイクス": "assets/voice/team-ohmi-lakes.mp3",
+"おおいたおんせんスプリングス": "assets/voice/team-oita.mp3",
+"おおさかたこやきオクトパス": "assets/voice/team-osaka.mp3",
+"おかやまももたろうピーチヒーローズ": "assets/voice/team-okayama.mp3",
+"おかやまフェニックス・エフシー": "assets/voice/team-okayama-phoenix.mp3",
+"おきなわシーサーガーディアンズ": "assets/voice/team-okinawa.mp3",
+"かがわうどんヌードルズ": "assets/voice/team-kagawa.mp3",
+"かごしまさくらじまボルケーノズ": "assets/voice/team-kagoshima.mp3",
+"かながわチャイナタウンドラゴンズ": "assets/voice/team-kanagawa.mp3",
+"きょうとまいこエレガンツ": "assets/voice/team-kyoto.mp3",
+"きょうとロイヤルズ・エフシー": "assets/voice/team-kyoto-royals.mp3",
+"ぎふうかいコーモランツ": "assets/voice/team-gifu.mp3",
+"くまもとひのくにベアーズ": "assets/voice/team-kumamoto.mp3",
+"くまもとボルケーノ・エフシー": "assets/voice/team-kumamoto-volcano.mp3",
+"ぐんまだるまフォーチュンズ": "assets/voice/team-gunma.mp3",
+"こうちかつおボニートーズ": "assets/voice/team-kochi.mp3",
+"こうべオーシャンズ・エフシー": "assets/voice/team-kobe-oceans.mp3",
+"こんごうべや": "assets/voice/team-kongo.mp3",
+"さいたませんべいクランチャーズ": "assets/voice/team-saitama.mp3",
+"さがバルーンスカイズ": "assets/voice/team-saga.mp3",
+"させぼシーホークス": "assets/voice/team-sasebo-seahawks.mp3",
+"さっぽろノース・エフシー": "assets/voice/team-sapporo-north.mp3",
+"しがびわこレイカーズ": "assets/voice/team-shiga.mp3",
+"しずおかサーフ・エフシー": "assets/voice/team-shizuoka-surf.mp3",
+"しずおかフジヤマティーガーズ": "assets/voice/team-shizuoka.mp3",
+"しまねいずもオロチドラゴンズ": "assets/voice/team-shimane.mp3",
+"せいかいべや": "assets/voice/team-seikai.mp3",
+"せんだいエアーズ": "assets/voice/team-sendai-airs.mp3",
+"ちばピーナッツモンスターズ": "assets/voice/team-chiba.mp3",
+"とうきょうアスレティック・エフシー": "assets/voice/team-tokyo-athletic.mp3",
+"とうきょうスカイツリータワーズ": "assets/voice/team-tokyo-towers.mp3",
+"とうきょうリバーズ": "assets/voice/team-tokyo-rivers.mp3",
+"とくしまあわおどりダンサーズ": "assets/voice/team-tokushima.mp3",
+"とちぎいちごベリーズ": "assets/voice/team-tochigi.mp3",
+"とっとりさきゅうキャメルズ": "assets/voice/team-tottori.mp3",
+"とやまサンダーバーズ": "assets/voice/team-toyama-thunders.mp3",
+"とやまホタルイカグローワーズ": "assets/voice/team-toyama.mp3",
+"ながさきカステラハーバーライツ": "assets/voice/team-nagasaki.mp3",
+"ながのアルプスピークス": "assets/voice/team-nagano.mp3",
+"なごやコメッツ・エフシー": "assets/voice/team-nagoya-comets.mp3",
+"ならしかディアーズ": "assets/voice/team-nara.mp3",
+"にいがたコシヒカリライスボウルズ": "assets/voice/team-niigata.mp3",
+"にいがたホワイツ・エフシー": "assets/voice/team-niigata-whites.mp3",
+"はくたかべや": "assets/voice/team-hakutaka.mp3",
+"ひょうごこうべビーフブルズ": "assets/voice/team-hyogo.mp3",
+"ひろしまもみじレッドリーブス": "assets/voice/team-hiroshima.mp3",
+"ふくいダイナソーレックス": "assets/voice/team-fukui.mp3",
+"ふくおかめんたいこホークス": "assets/voice/team-fukuoka.mp3",
+"ふくおかアイランダーズ・エフシー": "assets/voice/team-fukuoka-islanders.mp3",
+"ふくしまあかべこレッドブルズ": "assets/voice/team-fukushima.mp3",
+"ふじがみねべや": "assets/voice/team-fujigamine.mp3",
+"ほっかいどうラベンダーフォックス": "assets/voice/team-hokkaido.mp3",
+"みえいせえびロブスターズ": "assets/voice/team-mie.mp3",
+"みやぎずんだイーグルス": "assets/voice/team-miyagi.mp3",
+"みやざきマンゴーサンズ": "assets/voice/team-miyazaki.mp3",
+"もりおかロッキーズ": "assets/voice/team-morioka-rockies.mp3",
+"やまがたさくらんぼチェリーズ": "assets/voice/team-yamagata.mp3",
+"やまぐちふぐブローフィッシュ": "assets/voice/team-yamaguchi.mp3",
+"やまなしぶどうヴァインヤーズ": "assets/voice/team-yamanashi.mp3",
+"よこはまハーバーズ・エフシー": "assets/voice/team-yokohama-harbors.mp3",
+"らいざんべや": "assets/voice/team-raizan.mp3",
+"わかやまきしゅうドッグズ": "assets/voice/team-wakayama.mp3",
+"サンパウロ・サンバ": "assets/voice/team-saopaulo-samba.mp3",
+"シアトル・ウェーブス": "assets/voice/team-seattle-waves.mp3",
+"シカゴ・ファルコンズ": "assets/voice/team-chicago-falcons.mp3",
+"セビージャ・ソル": "assets/voice/team-sevilla-sol.mp3",
+"ダラス・コヨーテス": "assets/voice/team-dallas-coyotes.mp3",
+"デンバー・ピークス": "assets/voice/team-denver-peaks.mp3",
+"トリノ・アルピーノ": "assets/voice/team-torino-alpino.mp3",
+"ドルトムント・シュタール": "assets/voice/team-dortmund-stahl.mp3",
+"ナポリ・マリーナ": "assets/voice/team-napoli-marina.mp3",
+"ニューヨーク・イーグルス": "assets/voice/team-ny-eagles.mp3",
+"ニューヨーク・ナイツ": "assets/voice/team-ny-knights.mp3",
+"ニース・アジュール": "assets/voice/team-nice-azur.mp3",
+"ハンブルク・ハーフェン": "assets/voice/team-hamburg-hafen.mp3",
+"バルセロナ・コスタ": "assets/voice/team-barcelona-costa.mp3",
+"バレンシア・オレンジ": "assets/voice/team-valencia-orange.mp3",
+"バーミンガム・スチール": "assets/voice/team-birmingham-steel.mp3",
+"パリ・ルミエール": "assets/voice/team-paris-lumiere.mp3",
+"ヒューストン・コメッツ": "assets/voice/team-houston-comets.mp3",
+"ベルリン・シュプレー": "assets/voice/team-berlin-spree.mp3",
+"ベロオリゾンテ・ミナス": "assets/voice/team-belohorizonte-minas.mp3",
+"ボストン・ウルブズ": "assets/voice/team-boston-wolves.mp3",
+"ボストン・セイルズ": "assets/voice/team-boston-sails.mp3",
+"ポルトアレグレ・ガウーショ": "assets/voice/team-portoalegre-gaucho.mp3",
+"マイアミ・コーラルズ": "assets/voice/team-miami-corals.mp3",
+"マドリード・ロイヤル": "assets/voice/team-madrid-royal.mp3",
+"マルセイユ・マリン": "assets/voice/team-marseille-marine.mp3",
+"マンチェスター・ノーザン": "assets/voice/team-manchester-northern.mp3",
+"ミュンヘン・アルペン": "assets/voice/team-munchen-alpen.mp3",
+"ミラノ・ロッソ": "assets/voice/team-milano-rosso.mp3",
+"リオ・コパカバーナ": "assets/voice/team-rio-copacabana.mp3",
+"リヨン・フルーヴ": "assets/voice/team-lyon-fleuve.mp3",
+"リヴァプール・ハーバーズ": "assets/voice/team-liverpool-harbors.mp3",
+"ロサンゼルス・サンセッツ": "assets/voice/team-la-sunsets.mp3",
+"ロサンゼルス・スターズ": "assets/voice/team-la-stars.mp3",
+"ロンドン・ロイヤルズ": "assets/voice/team-london-royals.mp3",
+"ローマ・レギオン": "assets/voice/team-roma-legion.mp3"
+},
+ranks: {
+1: "assets/voice/rank-1.mp3",
+2: "assets/voice/rank-2.mp3",
+3: "assets/voice/rank-3.mp3",
+4: "assets/voice/rank-4.mp3",
+5: "assets/voice/rank-5.mp3",
+6: "assets/voice/rank-6.mp3",
+7: "assets/voice/rank-7.mp3",
+8: "assets/voice/rank-8.mp3",
+9: "assets/voice/rank-9.mp3",
+10: "assets/voice/rank-10.mp3",
+30: "assets/voice/rank-30.mp3",
+31: "assets/voice/rank-31.mp3",
+32: "assets/voice/rank-32.mp3",
+33: "assets/voice/rank-33.mp3",
+34: "assets/voice/rank-34.mp3",
+35: "assets/voice/rank-35.mp3",
+36: "assets/voice/rank-36.mp3",
+37: "assets/voice/rank-37.mp3",
+38: "assets/voice/rank-38.mp3",
+39: "assets/voice/rank-39.mp3",
+40: "assets/voice/rank-40.mp3",
+41: "assets/voice/rank-41.mp3",
+42: "assets/voice/rank-42.mp3",
+43: "assets/voice/rank-43.mp3",
+44: "assets/voice/rank-44.mp3",
+45: "assets/voice/rank-45.mp3",
+46: "assets/voice/rank-46.mp3",
+47: "assets/voice/rank-47.mp3",
+48: "assets/voice/rank-48.mp3",
+49: "assets/voice/rank-49.mp3",
+50: "assets/voice/rank-50.mp3",
+100: "assets/voice/rank-100.mp3",
+101: "assets/voice/rank-101.mp3",
+102: "assets/voice/rank-102.mp3",
+103: "assets/voice/rank-103.mp3",
+104: "assets/voice/rank-104.mp3",
+105: "assets/voice/rank-105.mp3",
+106: "assets/voice/rank-106.mp3",
+107: "assets/voice/rank-107.mp3",
+108: "assets/voice/rank-108.mp3",
+109: "assets/voice/rank-109.mp3",
+110: "assets/voice/rank-110.mp3",
+111: "assets/voice/rank-111.mp3",
+112: "assets/voice/rank-112.mp3",
+113: "assets/voice/rank-113.mp3",
+114: "assets/voice/rank-114.mp3",
+115: "assets/voice/rank-115.mp3",
+116: "assets/voice/rank-116.mp3",
+117: "assets/voice/rank-117.mp3",
+118: "assets/voice/rank-118.mp3",
+119: "assets/voice/rank-119.mp3",
+120: "assets/voice/rank-120.mp3",
+121: "assets/voice/rank-121.mp3",
+122: "assets/voice/rank-122.mp3",
+123: "assets/voice/rank-123.mp3",
+124: "assets/voice/rank-124.mp3",
+125: "assets/voice/rank-125.mp3",
+126: "assets/voice/rank-126.mp3",
+127: "assets/voice/rank-127.mp3",
+128: "assets/voice/rank-128.mp3",
+129: "assets/voice/rank-129.mp3",
+130: "assets/voice/rank-130.mp3",
+131: "assets/voice/rank-131.mp3",
+132: "assets/voice/rank-132.mp3",
+133: "assets/voice/rank-133.mp3",
+134: "assets/voice/rank-134.mp3",
+135: "assets/voice/rank-135.mp3",
+136: "assets/voice/rank-136.mp3",
+137: "assets/voice/rank-137.mp3",
+138: "assets/voice/rank-138.mp3",
+139: "assets/voice/rank-139.mp3",
+140: "assets/voice/rank-140.mp3",
+141: "assets/voice/rank-141.mp3",
+142: "assets/voice/rank-142.mp3",
+143: "assets/voice/rank-143.mp3",
+144: "assets/voice/rank-144.mp3",
+145: "assets/voice/rank-145.mp3",
+146: "assets/voice/rank-146.mp3",
+147: "assets/voice/rank-147.mp3",
+148: "assets/voice/rank-148.mp3",
+149: "assets/voice/rank-149.mp3",
+150: "assets/voice/rank-150.mp3"
+},
+positions: {
+"あしすたんとこーち": "assets/voice/pos-assistant-coach.mp3",
+"ありーなでぃーじぇー": "assets/voice/pos-arena-dj.mp3",
+"いだてんらんなー": "assets/voice/pos-idaten.mp3",
+"いちぐんかんとく": "assets/voice/pos-ichigun-kantoku.mp3",
+"うぐいすじょう": "assets/voice/pos-uguisu.mp3",
+"えいようし": "assets/voice/pos-eiyoushi.mp3",
+"えすえぬえすたんとう": "assets/voice/pos-sns.mp3",
+"えんせいてはいたんとう": "assets/voice/pos-ensei.mp3",
+"おうえんかたんとう": "assets/voice/pos-ouenka.mp3",
+"おうえんだんちょう": "assets/voice/pos-ouen-danchou.mp3",
+"おかみさん": "assets/voice/pos-okamisan.mp3",
+"おしずもうのたつじん": "assets/voice/pos-oshizumo.mp3",
+"おやかた": "assets/voice/pos-oyakata.mp3",
+"かいりきむそう": "assets/voice/pos-kairiki.mp3",
+"かみわざれいあっぷ": "assets/voice/pos-layup.mp3",
+"かんとく": "assets/voice/pos-kantoku.mp3",
+"きゅうだんますこっと": "assets/voice/pos-kyudan-mascot.mp3",
+"きらーぱすのまじゅつし": "assets/voice/pos-killer-pass.mp3",
+"きんぼしはんたー": "assets/voice/pos-kinboshi-hunter.mp3",
+"ぎゃくてんさよならおとこ": "assets/voice/pos-gyakuten-sayonara.mp3",
+"ぎょうじ": "assets/voice/pos-gyoji.mp3",
+"くらぶはうすたんとう": "assets/voice/pos-clubhouse.mp3",
+"ぐっずきかくたんとう": "assets/voice/pos-goods.mp3",
+"ぐらうんどきーぱー": "assets/voice/pos-groundkeeper.mp3",
+"けんしょうばたたんとう": "assets/voice/pos-kensho-bata.mp3",
+"こうしきかめらまん": "assets/voice/pos-cameraman.mp3",
+"こうほう": "assets/voice/pos-koho.mp3",
+"こうほうぶちょう": "assets/voice/pos-koho-bucho.mp3",
+"ごうそっきゅうえーす": "assets/voice/pos-ace.mp3",
+"ごうわんえーす": "assets/voice/pos-gowan-ace.mp3",
+"ごーるきーぱーこーち": "assets/voice/pos-gk-coach.mp3",
+"ごーるしたのおうさま": "assets/voice/pos-goal-shita.mp3",
+"さよならおとこ": "assets/voice/pos-sayonara.mp3",
+"さんぐんかんとく": "assets/voice/pos-sangun-kantoku.mp3",
+"しきゅうしきこーでぃねーたー": "assets/voice/pos-shikyushiki.mp3",
+"しゅびこーち": "assets/voice/pos-shubi-coach.mp3",
+"しゅびのかなめ": "assets/voice/pos-kaname.mp3",
+"しゅーてぃんぐこーち": "assets/voice/pos-shooting-coach.mp3",
+"しょうりのめがみ": "assets/voice/pos-megami.mp3",
+"しれいとう": "assets/voice/pos-shireito.mp3",
+"しんそくすちーるおう": "assets/voice/pos-steal-ou.mp3",
+"じぇっとふうせんたんとう": "assets/voice/pos-jet-fusen.mp3",
+"じっきょうあなうんさー": "assets/voice/pos-announcer.mp3",
+"じーえむ": "assets/voice/pos-gm.mp3",
+"すかうと": "assets/voice/pos-scout.mp3",
+"すかうとぶちょう": "assets/voice/pos-scout-bucho.mp3",
+"すこあらー": "assets/voice/pos-scorer.mp3",
+"すたじあむでぃーじぇー": "assets/voice/pos-stadium-dj.mp3",
+"すぴーどすたー": "assets/voice/pos-speedstar.mp3",
+"すりーぽいんとしょくにん": "assets/voice/pos-3point.mp3",
+"すーぱーさぶ": "assets/voice/pos-supersub.mp3",
+"せっとぷれーこーち": "assets/voice/pos-setplay-coach.mp3",
+"せんしゅりょうのりょうりちょう": "assets/voice/pos-ryoryocho.mp3",
+"せんぞくしぇふ": "assets/voice/pos-chef.mp3",
+"せんぞくつうやく": "assets/voice/pos-senzoku-tsuyaku.mp3",
+"そうるいこーち": "assets/voice/pos-sorui-coach.mp3",
+"そらとぶだんかー": "assets/voice/pos-dunker.mp3",
+"たいこたんとう": "assets/voice/pos-taiko.mp3",
+"たおるたんとう": "assets/voice/pos-towel.mp3",
+"だいきんぼしめーかー": "assets/voice/pos-daikinboshi.mp3",
+"だいだのかみさま": "assets/voice/pos-daida-kamisama.mp3",
+"だげきこーち": "assets/voice/pos-dageki-coach.mp3",
+"だんくおう": "assets/voice/pos-dunk-ou.mp3",
+"だんすちーむきゃぷてん": "assets/voice/pos-dance-captain.mp3",
+"ちあがーる": "assets/voice/pos-cheer-girl.mp3",
+"ちありーだー": "assets/voice/pos-cheer-leader.mp3",
+"ちいさなきょじん": "assets/voice/pos-chiisana-kyojin.mp3",
+"ちゃんこちょう": "assets/voice/pos-chanko-cho.mp3",
+"ちゃんこばん": "assets/voice/pos-chanko-ban.mp3",
+"ちーふとれーなー": "assets/voice/pos-chief-trainer.mp3",
+"ちーむおーなー": "assets/voice/pos-owner.mp3",
+"ちーむますこっと": "assets/voice/pos-mascot.mp3",
+"つうやく": "assets/voice/pos-tsuyaku.mp3",
+"つうやくりーだー": "assets/voice/pos-tsuyaku-leader.mp3",
+"つけびとりーだー": "assets/voice/pos-tsukebito-leader.mp3",
+"てっぺきでぃふぇんす": "assets/voice/pos-teppeki-defense.mp3",
+"てっぺきのさんゆうかん": "assets/voice/pos-sanyukan.mp3",
+"てつわんくろーざー": "assets/voice/pos-closer.mp3",
+"てんとりや": "assets/voice/pos-tentoriya.mp3",
+"でぃふぇんすのおに": "assets/voice/pos-defense-oni.mp3",
+"でーたあなりすと": "assets/voice/pos-analyst.mp3",
+"とうしゅこーち": "assets/voice/pos-toshu-coach.mp3",
+"とくてんばんたんとう": "assets/voice/pos-tokutenban.mp3",
+"とこやま": "assets/voice/pos-tokoyama.mp3",
+"とらんぺっとたんとう": "assets/voice/pos-trumpet.mp3",
+"とりくみひょうたんとう": "assets/voice/pos-torikumihyo.mp3",
+"とれーなー": "assets/voice/pos-trainer.mp3",
+"どうがへんしゅうしゃ": "assets/voice/pos-video-editor.mp3",
+"どくたー": "assets/voice/pos-doctor.mp3",
+"どひょういりえんしゅつたんとう": "assets/voice/pos-dohyoiri.mp3",
+"どひょうぎわのまじゅつし": "assets/voice/pos-dohyogiwa.mp3",
+"どひょうづくりたんとう": "assets/voice/pos-dohyo-zukuri.mp3",
+"どひょうのしゅやく": "assets/voice/pos-dohyo-shuyaku.mp3",
+"どりぶるのたつじん": "assets/voice/pos-dribble-tatsujin.mp3",
+"どりぶるのまじゅつし": "assets/voice/pos-dribble-majutsushi.mp3",
+"どりんくたんとう": "assets/voice/pos-drink.mp3",
+"どろーんさつえいたんとう": "assets/voice/pos-drone.mp3",
+"にぐんかんとく": "assets/voice/pos-nigun-kantoku.mp3",
+"のっかー": "assets/voice/pos-knocker.mp3",
+"はっととりっくおとこ": "assets/voice/pos-hattrick.mp3",
+"はーふたいむしょーたんとう": "assets/voice/pos-halftime.mp3",
+"ばすうんてんしゅ": "assets/voice/pos-bus-driver.mp3",
+"ばってぃんぐぴっちゃー": "assets/voice/pos-bp-pitcher.mp3",
+"ばんとしょくにん": "assets/voice/pos-bunt.mp3",
+"ひだりあしのまほうつかい": "assets/voice/pos-hidariashi.mp3",
+"ひーろーいんたびゅーたんとう": "assets/voice/pos-hero-interview.mp3",
+"びーるうりこ": "assets/voice/pos-beer-uriko.mp3",
+"ふぁんくらぶたんとう": "assets/voice/pos-fanclub.mp3",
+"ふぃじかるこーち": "assets/voice/pos-physical-coach.mp3",
+"ふくつのねばりごし": "assets/voice/pos-nebarigoshi.mp3",
+"ふどうのよんばん": "assets/voice/pos-yonban.mp3",
+"ふりーきっくのめいしゅ": "assets/voice/pos-freekick.mp3",
+"ふりーすろーのたつじん": "assets/voice/pos-freethrow.mp3",
+"ぶいえーあーるるーむたんとう": "assets/voice/pos-var-room.mp3",
+"ぶるぺんほしゅ": "assets/voice/pos-bullpen-catcher.mp3",
+"ぶろっくしょくにん": "assets/voice/pos-block.mp3",
+"へっどこーち": "assets/voice/pos-head-coach.mp3",
+"へでぃんぐおう": "assets/voice/pos-heading-ou.mp3",
+"へんせいぶちょう": "assets/voice/pos-hensei-bucho.mp3",
+"べんちさぽーとりーだー": "assets/voice/pos-bench-leader.mp3",
+"ぼーるぼーい": "assets/voice/pos-ball-boy.mp3",
+"ますこっとのなかのひと": "assets/voice/pos-mascot-naka.mp3",
+"まわしたんとう": "assets/voice/pos-mawashi.mp3",
+"まんるいおとこ": "assets/voice/pos-manrui.mp3",
+"みどるしゅーとのたつじん": "assets/voice/pos-middle-shoot.mp3",
+"むしってんきーぱー": "assets/voice/pos-keeper.mp3",
+"むーどめーかー": "assets/voice/pos-mood.mp3",
+"めいぶつかいせつしゃ": "assets/voice/pos-kaisetsu.mp3",
+"めいぶつりぽーたー": "assets/voice/pos-reporter.mp3",
+"めんたるこーち": "assets/voice/pos-mental-coach.mp3",
+"もうれつつっぱり": "assets/voice/pos-tsuppari.mp3",
+"もっぷたんとう": "assets/voice/pos-mop.mp3",
+"ゆめのにとうりゅう": "assets/voice/pos-nitoryu.mp3",
+"ようぐがかり": "assets/voice/pos-yogu.mp3",
+"よこづなきゅうのかんろく": "assets/voice/pos-yokozuna-kanroku.mp3",
+"よびだし": "assets/voice/pos-yobidashi.mp3",
+"よりきりのたつじん": "assets/voice/pos-yorikiri.mp3",
+"りがくりょうほうし": "assets/voice/pos-physio.mp3",
+"りばうんどおう": "assets/voice/pos-rebound-ou.mp3",
+"りょうちょう": "assets/voice/pos-ryocho.mp3",
+"りょうぼ": "assets/voice/pos-ryobo.mp3",
+"わざのでぱーと": "assets/voice/pos-waza.mp3"
+}
+};
+var protoAudio = null; // 再生中の Audio 要素
+var protoPlayToken = 0;
+var protoStopCount = 0;
+function protoEnabled(){ return !!voiceSettings.proto && !!voiceSettings.enabled;}
+function stopProtoAudio(){
+protoStopCount++;
+protoPlayToken++;
+if (protoAudio){
+try{ protoAudio.pause(); protoAudio.currentTime = 0;}catch(e){ /* 止められなくても次へ */}
+protoAudio = null;
+}
+}
+function playClip(src){
+return new Promise(function(resolve){
+if (!src || !protoEnabled()){ resolve(false); return;}
+var token = ++protoPlayToken;
+var done = false;
+var a = new Audio();
+function finish(ok){
+if (done) return; done = true;
+if (protoAudio === a) protoAudio = null;
+resolve(ok && token === protoPlayToken);
+}
+a.preload = "auto";
+try{ a.volume = Math.min(1, Math.max(0, voiceSettings.volume || 1));}catch(e){ /* 音量が変えられなくても再生する */}
+a.addEventListener("ended", function(){ finish(true);});
+a.addEventListener("error", function(){ finish(false);});
+protoAudio = a;
+a.src = src;
+// 再生が始まらない・終わらない環境向けの保険
+setTimeout(function(){ finish(false);}, 12000);
+try{
+var p = a.play();
+if (p && p.catch) p.catch(function(){ finish(false);});
+}catch(e){ finish(false);}
+});
+}
+/* 1パーツ分の再生：生成音声モードでクリップがあれば事前生成音声、
+   なければ（ブラウザ読み上げモード・未収録・再生失敗時）従来のブラウザTTSで読む。
+   停止操作があった場合はTTSにも切り替えず、そのまま黙って終わる。 */
+async function speakPart(text, opts, clipSrc){
+if (clipSrc && protoEnabled()){
+var sc = protoStopCount;
+var ok = await playClip(clipSrc);
+if (ok) return;
+if (protoStopCount !== sc) return; // 停止されたので続きは読まない
+}
+await speak(text, opts);
+}
+
+/* ================================================================
 STEP2 待機演出 → STEP3 発表
 ================================================================ */
 var WAIT_MSGS = [
@@ -1411,8 +2102,9 @@ $("waitName").textContent = state.player.name;
 var bar = $("waitBar"), status = $("waitStatus");
 var start = Date.now(), msgIdx = 0, ticks = 0;
 status.textContent = WAIT_MSGS[0];
+startWaitAmbience(); // 会場のざわめき→緊張感→静寂（7秒）
 var iv = setInterval(function(){
-if (seq!== state.seq){ clearInterval(iv); resolve(false); return;}
+if (seq!== state.seq){ clearInterval(iv); stopWaitAmbience(); resolve(false); return;}
 ticks++;
 // 実時間とtick数の大きい方で進行させる（バックグラウンドでタイマーが間引かれても止まらないように）
 var elapsed = Math.max(Date.now() - start, ticks * 100);
@@ -1420,7 +2112,7 @@ var p = Math.min(1, elapsed / CONFIG.waitMs);
 bar.style.width = (p * 100) + "%";
 var idx = Math.min(WAIT_MSGS.length - 1, Math.floor(p * WAIT_MSGS.length));
 if (idx!== msgIdx){ msgIdx = idx; status.style.opacity = 0; setTimeout(function(){ status.textContent = WAIT_MSGS[idx]; status.style.opacity = 1;}, 200); sfxTick();}
-if (p >= 1){ clearInterval(iv); resolve(true);}
+if (p >= 1){ clearInterval(iv); stopWaitAmbience(); resolve(true);}
 }, 100);
 });
 }
@@ -1437,9 +2129,11 @@ var lines = [
 { disp: r.sportName, cls: "aline sport", speak: null, pauseAfter: 650},
 // チーム名：自然な話速・等倍ピッチで、発表の幕開け
 { disp: r.teamName, cls: "aline team", speak: (r.teamReading || r.teamName) + "。",
+clip: PROTO_CLIPS.teams[r.teamReading || ""] || null,
 voice: { rate: 0.95, pitch: 1.0, volume: 0.98}, pauseAfter: 520},
 // 順位：自然な声のまま。直後の間は短めにして、ドラムロールへつなぐ
 { disp: "ドラフト" + r.rank + "位", cls: "aline", speak: "ドラフト、" + r.rank + "位。",
+clip: PROTO_CLIPS.ranks[r.rank] || null,
 voice: { rate: 0.92, pitch: 1.0, volume: 1}, pauseAfter: 300},
 // 名前：ドラムロールのあと、そのまま読み上げる（ここが山場）
 { disp: p.name, cls: "aline name", speak: nameSpeak, before: "drumroll",
@@ -1453,6 +2147,7 @@ voice: { rate: 0.95, pitch: 1.0, volume: 0.98}, pauseAfter: 460});
 // 溜めが終わって声で読み上げ始める瞬間に初めて表示する（deferDisp）。
 lines.push({ disp: r.positionName, cls: "aline pos",
 speakParts: ["ポジション。", (r.positionReading || r.positionName) + "。"],
+partClips: [PROTO_CLIPS.intro, PROTO_CLIPS.positions[r.positionReading || ""] || null],
 partPause: 600,
 label: "ポジション・職種",
 deferDisp: true,
@@ -1519,12 +2214,12 @@ await sleep(Math.round((lines[i].partPause || 600) * partScale));
 if (seq!== state.seq) return false;
 if (deferredName) deferredName.classList.add("reveal");
 }
-await speak(lines[i].speakParts[pi], lines[i].voice);
+await speakPart(lines[i].speakParts[pi], lines[i].voice, lines[i].partClips ? lines[i].partClips[pi] : null);
 if (seq!== state.seq) return false;
 }
 if (deferredName) deferredName.classList.add("reveal");
 } else {
-await speak(lines[i].speak, lines[i].voice);
+await speakPart(lines[i].speak, lines[i].voice, lines[i].clip || null);
 }
 els[i].classList.remove("speaking");
 if (seq!== state.seq) return false;
@@ -1673,6 +2368,125 @@ x.fillText(CONFIG.catchCopy + " ― " + CONFIG.appName, W/2, 872);
 x.textAlign = "left";
 return c;
 }
+/* 共有画像：正方形 1:1（1080×1080）・Instagram / Threads 向け
+   横長版の切り取りではなく、縦に積み替えた専用レイアウト。
+   順位ボックスを上部中央に大きく置き、チーム名・名前・ポジションを
+   中央揃えで大きく表示して、スマホのフィードでも文字が潰れないようにする。 */
+var shareImageFormat = "wide";
+function setShareFormat(fmt){
+shareImageFormat = (fmt === "square") ? "square" : "wide";
+var chips = document.querySelectorAll(".fmt-chip[data-share-format]");
+for (var i = 0; i < chips.length; i++){
+var on = chips[i].getAttribute("data-share-format") === shareImageFormat;
+chips[i].classList.toggle("active", on);
+chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+}
+}
+function currentShareCanvas(){
+return shareImageFormat === "square" ? buildShareCanvasSquare() : buildShareCanvas();
+}
+function currentShareFilename(){
+return shareImageFormat === "square" ? "draft-result-square.png" : "draft-result.png";
+}
+function fitCenterBold(x, s, cx, y, maxW, base, family){
+var size = base;
+x.font = "bold " + size + "px " + (family || "sans-serif");
+while (x.measureText(s).width > maxW && size > 30){ size -= 4; x.font = "bold " + size + "px " + (family || "sans-serif");}
+x.fillText(s, cx, y);
+return size;
+}
+function buildShareCanvasSquare(){
+var p = state.player, r = state.result;
+var W = 1080, H = 1080;
+var c = document.createElement("canvas"); c.width = W; c.height = H;
+var x = c.getContext("2d");
+var first = r.rank === 1;
+var second = r.rank === 2;
+var third = r.rank === 3;
+var rankBoxBg = first ? "#c9a227" : second ? "#b8c0cf" : third ? "#cd8449" : "#0a1128";
+var rankLabelColor = first ? "#3a2c02" : second ? "#4b586e" : third ? "#4d2a0e" : "#f3d97b";
+var rankNumColor = first ? "#191104" : second ? "#141d2e" : third ? "#2b1706" : "#ffffff";
+var accent = second ? "#5a6a84" : third ? "#9a5a24" : "#8a6d14";
+// 白背景
+x.fillStyle = "#ffffff"; x.fillRect(0, 0, W, H);
+// 上部：ネイビーのヘッダーバンド（左=スポーツ名、右=アプリ名）
+x.fillStyle = "#0a1128"; x.fillRect(0, 0, W, 100);
+x.textBaseline = "alphabetic";
+x.textAlign = "left"; x.fillStyle = "#f3d97b"; x.font = "bold 38px sans-serif";
+x.fillText(r.sportName, 48, 64);
+x.fillStyle = "#c7cede"; x.font = "600 27px sans-serif"; x.textAlign = "right";
+x.fillText(CONFIG.appName, W - 48, 62);
+x.textAlign = "left";
+// チームカラーの帯
+x.fillStyle = r.teamColor; x.fillRect(0, 100, W, 10);
+// 順位ボックス（上部中央・大きく）
+var bw = 400, bh = 292, bx = (W - bw) / 2, by = 142;
+x.fillStyle = rankBoxBg;
+roundRectPath(x, bx, by, bw, bh, 18); x.fill();
+x.textAlign = "center";
+x.fillStyle = rankLabelColor; x.font = "bold 38px sans-serif";
+x.fillText("ド ラ フ ト", W / 2, by + 78);
+var rankStr = String(r.rank);
+var rSize = 190;
+x.font = "bold " + rSize + "px serif";
+while (x.measureText(rankStr).width > bw - 170 && rSize > 80){ rSize -= 10; x.font = "bold " + rSize + "px serif";}
+var rankW = x.measureText(rankStr).width;
+x.font = "bold 56px sans-serif";
+var unitW = x.measureText("位").width;
+var startX = (W - rankW - 10 - unitW) / 2;
+x.textAlign = "left"; x.fillStyle = rankNumColor;
+x.font = "bold " + rSize + "px serif";
+x.fillText(rankStr, startX, by + 248);
+x.font = "bold 56px sans-serif";
+x.fillText("位", startX + rankW + 10, by + 248);
+// チーム名（中央・大きく）
+x.textAlign = "center"; x.fillStyle = "#0a1128";
+fitCenterBold(x, r.teamName, W / 2, 538, W - 96, 68, "serif");
+x.fillStyle = accent; x.fillRect(W / 2 - 70, 562, 140, 6);
+// 名前（中央・最も大きく）
+x.fillStyle = "#0a1128";
+fitCenterBold(x, p.name, W / 2, 676, W - 96, 100, "serif");
+var yy = 676;
+// 所属先（任意）
+if ($("opt-affil").checked && p.affil){
+x.fillStyle = "#4a5872"; x.font = "38px sans-serif";
+fitTextC(x, p.affil, W / 2, yy + 62, W - 120, 38);
+yy += 62;
+}
+// ポジション・職種（チップ＋名前を中央に1行。長い場合はチップと名前を2段に分ける）
+var posY = yy + 44;
+var label = "ポジション・職種";
+x.font = "bold 28px sans-serif";
+var lw = x.measureText(label).width + 34;
+var posSize = 50;
+x.font = "bold " + posSize + "px sans-serif";
+while (x.measureText(r.positionName).width > (W - 96 - lw - 22) && posSize > 34){ posSize -= 2; x.font = "bold " + posSize + "px sans-serif";}
+var posW = x.measureText(r.positionName).width;
+if (lw + 22 + posW <= W - 96){
+var gx = (W - (lw + 22 + posW)) / 2;
+x.fillStyle = "#31406e"; roundRectPath(x, gx, posY, lw, 54, 8); x.fill();
+x.fillStyle = "#ffffff"; x.font = "bold 28px sans-serif"; x.textAlign = "left";
+x.fillText(label, gx + 17, posY + 38);
+x.fillStyle = accent; x.font = "bold " + posSize + "px sans-serif";
+x.fillText(r.positionName, gx + lw + 22, posY + 42);
+} else {
+x.fillStyle = "#31406e"; roundRectPath(x, (W - lw) / 2, posY, lw, 54, 8); x.fill();
+x.fillStyle = "#ffffff"; x.font = "bold 28px sans-serif"; x.textAlign = "center";
+x.fillText(label, W / 2, posY + 38);
+x.fillStyle = accent; x.textAlign = "center";
+fitCenterBold(x, r.positionName, W / 2, posY + 112, W - 96, 50);
+}
+// 下部：コメント帯
+x.fillStyle = "#f2f4f9"; x.fillRect(0, 896, W, 84);
+x.fillStyle = "#33415e"; x.textAlign = "center";
+fitTextC(x, rankComment(r), W / 2, 950, W - 120, 33);
+// フッター
+x.fillStyle = "#c9a227"; x.fillRect(W / 2 - 55, 1004, 110, 4);
+x.fillStyle = "#66739a"; x.font = "28px sans-serif";
+x.fillText(CONFIG.catchCopy + " ― " + CONFIG.appName, W / 2, 1050);
+x.textAlign = "left";
+return c;
+}
 function fitTextC(x, s, cx, y, maxW, base){
 var size = base;
 x.font = size + "px sans-serif";
@@ -1689,11 +2503,11 @@ x.fillText(s, cx, y);
 function canvasToBlob(c){ return new Promise(function(res){ c.toBlob(res, "image/png");});}
 
 async function saveImage(){
-var blob = await canvasToBlob(buildShareCanvas());
+var blob = await canvasToBlob(currentShareCanvas());
 if (!blob){ toast("画像の生成に失敗しました"); return;}
 var url = URL.createObjectURL(blob);
 var a = document.createElement("a");
-a.href = url; a.download = "draft-result.png";
+a.href = url; a.download = currentShareFilename();
 document.body.appendChild(a); a.click(); a.remove();
 setTimeout(function(){ URL.revokeObjectURL(url);}, 4000);
 toast("結果画像を保存しました");
@@ -1703,9 +2517,9 @@ var r = state.result, p = state.player;
 var text = CONFIG.shareText({ name: p.name, sportName: r.sportName, teamName: r.teamName, rank: r.rank, positionName: r.positionName});
 // 対応環境では画像つき共有（LINE・X・Threads・InstagramなどOS標準シート経由）
 try{
-var blob = await canvasToBlob(buildShareCanvas());
+var blob = await canvasToBlob(currentShareCanvas());
 if (blob && navigator.canShare){
-var file = new File([blob], "draft-result.png", { type: "image/png"});
+var file = new File([blob], currentShareFilename(), { type: "image/png"});
 if (navigator.canShare({ files: [file]})){
 await navigator.share({ files: [file], text: text});
 return;
@@ -1722,6 +2536,21 @@ await navigator.clipboard.writeText(text);
 toast("共有テキストをコピーしました");
 }catch(e){
 toast("共有できませんでした。画像保存をご利用ください");
+}
+}
+/* X（旧Twitter）専用：投稿文を自動で組み立てて、Xの投稿画面を開く（自動投稿はしません） */
+function shareToX(){
+var r = state.result, p = state.player;
+if (!r || !p) return;
+var text = p.name + "は「" + r.teamName + "」からドラフト" + r.rank + "位指名を受けました！\n#運命のドラフト指名\nhttps://flfuji2-web.github.io/unmei-draft-shimei/";
+var url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+var w = null;
+try{ w = window.open(url, "_blank", "noopener");}catch(e){ w = null;}
+if (!w){
+// ポップアップが開けない環境では、投稿文をコピーして案内する
+try{
+navigator.clipboard.writeText(text).then(function(){ toast("投稿文をコピーしました");}, function(){ toast("Xを開けませんでした");});
+}catch(e){ toast("Xを開けませんでした");}
 }
 }
 
@@ -1753,10 +2582,20 @@ state.seq++; var seq = state.seq;
 var done = await runAnnounce(seq);
 if (done && seq === state.seq) renderResult();
 });
+(function(){
+var fmtChips = document.querySelectorAll(".fmt-chip[data-share-format]");
+for (var i = 0; i < fmtChips.length; i++){
+(function(chip){
+chip.addEventListener("click", function(){ setShareFormat(chip.getAttribute("data-share-format"));});
+})(fmtChips[i]);
+}
+})();
 $("btn-save").addEventListener("click", saveImage);
 $("btn-share").addEventListener("click", shareResult);
+$("btn-x-share").addEventListener("click", shareToX);
 $("btn-again").addEventListener("click", function(){
 stopSpeech();
+stopWaitAmbience();
 state.seq++;
 state.suppressHistorySave = false;
 refreshHistoryUI();
@@ -1896,6 +2735,13 @@ var chips = document.querySelectorAll(".vs-chip[data-preset]");
 for (var i = 0; i < chips.length; i++){
 chips[i].classList.toggle("active", chips[i].getAttribute("data-preset") === voiceSettings.preset);
 }
+// 発表の音声（生成音声／ブラウザ読み上げ）のチップ表示
+// ※説明文（vs-proto-note）はクレジットを含むため常時表示する
+var mchips = document.querySelectorAll(".vs-chip[data-audiomode]");
+for (var mi = 0; mi < mchips.length; mi++){
+var mOn = (mchips[mi].getAttribute("data-audiomode") === "proto") === !!voiceSettings.proto;
+mchips[mi].classList.toggle("active", mOn);
+}
 }
 function markVoiceCustom(){
 voiceSettings.preset = "custom";
@@ -1933,26 +2779,30 @@ if (stopBtn) stopBtn.hidden = false;
 var nameEl = $("f-name"), readingEl = $("f-name-reading");
 var spokenName = "やまだたろう";
 var displayName = "山田太郎";
+var testReading = "やまだたろう";
 if (nameEl && nameEl.value.trim()){
 displayName = nameEl.value.trim();
-spokenName = (readingEl && readingEl.value.trim()) ? readingEl.value.trim() : displayName;
+testReading = (readingEl && readingEl.value.trim()) ? readingEl.value.trim() : "";
+spokenName = testReading || displayName;
 }
 try{ ensureAudio();}catch(e){}
 // speak() は opts 省略時に声の設定をそのまま使うため、テストでも本番と同じ声になる
-await speak("ドラフト、1位。");
+// 生成音声モードでは収録済みパーツ（順位・定型文・ポジション）が事前生成音声になり、
+// 名前は従来のブラウザ読み上げで読みます（テスト再生でも同様）
+await speakPart("ドラフト、1位。", null, PROTO_CLIPS.ranks[1]);
 if (token !== voiceTestToken) return;
 await sleep(Math.round(300 * (voiceSettings.pauseMs / 450)));
 if (token !== voiceTestToken) return;
-await speak(spokenName + "。");
+await speakPart(spokenName + "。", null, null);
 if (token !== voiceTestToken) return;
 await sleep(Math.round(350 * (voiceSettings.pauseMs / 450)));
 if (token !== voiceTestToken) return;
 // 本番と同じく、「ポジション」と言って少し間を空けてからポジション名を読む
-await speak("ポジション。");
+await speakPart("ポジション。", null, PROTO_CLIPS.intro);
 if (token !== voiceTestToken) return;
 await sleep(Math.round(600 * (voiceSettings.pauseMs / 450)));
 if (token !== voiceTestToken) return;
-await speak("しゅびのかなめ。");
+await speakPart("しゅびのかなめ。", null, PROTO_CLIPS.positions["しゅびのかなめ"]);
 if (token !== voiceTestToken) return;
 if (testBtn) testBtn.textContent = "テスト再生 ― サンプルを聞く";
 if (stopBtn) stopBtn.hidden = true;
@@ -2013,6 +2863,18 @@ for (var i = 0; i < chips.length; i++){
 chip.addEventListener("click", function(){ applyVoicePreset(chip.getAttribute("data-preset"));});
 })(chips[i]);
 }
+var mchips = document.querySelectorAll(".vs-chip[data-audiomode]");
+for (var mi = 0; mi < mchips.length; mi++){
+(function(chip){
+chip.addEventListener("click", function(){
+voiceSettings.proto = chip.getAttribute("data-audiomode") === "proto";
+// 生成音声を選んだら、音声がオフのままでは聞けないためオンに戻す
+if (voiceSettings.proto) voiceSettings.enabled = true;
+saveVoiceSettings();
+refreshVoiceUI();
+});
+})(mchips[mi]);
+}
 var testBtn = $("btn-voice-test");
 if (testBtn) testBtn.addEventListener("click", playVoiceTest);
 var stopBtn = $("btn-voice-stop");
@@ -2043,6 +2905,8 @@ show("scr-input");
 var det = $("voiceSettings");
 if (det){
 det.open = true;
+var det2 = $("voiceDetail");
+if (det2) det2.open = true;
 setTimeout(function(){
 try{ det.scrollIntoView({ behavior: "smooth", block: "start" });}catch(e){ det.scrollIntoView();}
 }, 60);
