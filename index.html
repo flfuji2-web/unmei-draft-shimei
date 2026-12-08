@@ -2931,5 +2931,16 @@ if (nameInput) nameInput.focus({ preventScroll: true });
 }
 }catch(e){ /* フォーカスできなくてもゲームは続行 */}
 </script>
+<script>
+/* PWA: サービスワーカー登録（sw.js は index.html と同じ階層に置きます）。
+   未対応ブラウザや、sw.js が置かれていない環境では何もしません。
+   ゲーム本体の動作には影響しません。 */
+"use strict";
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+window.addEventListener("load", function(){
+navigator.serviceWorker.register("sw.js").catch(function(){ /* 登録できなくてもゲームは続行 */ });
+});
+}
+</script>
 </body>
 </html>
